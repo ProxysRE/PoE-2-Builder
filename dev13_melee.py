@@ -72,9 +72,10 @@ def asc_options(prof,a):
         if good:out[tuple(good[0]['ids'])]=good[0]
     return list(out.values())
 def inc(lines,typ,fam,projectile,melee,area):
-    allowed={'damage','attack damage','damage with attacks',typ+' damage','damage with '+('daggers' if fam=='dagger' else 'swords')}
+    allowed={'damage','attack damage','damage with attacks',typ+' damage','damage with '+({'dagger':'daggers','talisman':'talismans'}.get(fam,'swords'))}
     if fam=='dagger':allowed|={'damage with one handed weapons','damage with one handed melee weapons'}
     else:allowed|={'damage with two handed weapons','damage with two handed melee weapons'}
+    if fam=='talisman':allowed|={'damage while shapeshifted','damage with shapeshifting skills','damage with shapeshift skills'}
     if area:allowed|={'area damage','attack area damage','area damage with attacks'}
     if melee:allowed|={'melee damage','melee attack damage'}
     if projectile:allowed|={'projectile damage','projectile attack damage'}
@@ -103,12 +104,13 @@ def flat_attr(cl,z,gs,req,n):
     if n<0:return None
     a['dexterity']+=5*n;alloc['dexterity']+=n
     return a,alloc
-def derive(fam,st,prof,a,plan,weapon,gear,policy):
+def derive(fam,st,prof,a,plan,weapon,gear,policy,custom_groups=None):
     key,lev,gem,points,n=ST[st];r,w=weapon;base=BASE[r['base_id']];gn,it,gs=gear
     route,lines,z,num=passive_stats(prof,a['class'],points,tuple(plan['ids']))
-    groups=supports(fam,st,policy);req=collections.Counter(dm.support_req(list(groups.values())))
+    groups=custom_groups if custom_groups is not None else supports(fam,st,policy);req=collections.Counter(dm.support_req(list(groups.values())))
     # Conservative gem base requirements; use actual eligible active gem tiers and no free req bypass.
     if fam=='dagger':req['dexterity']+=86;req['intelligence']+=86
+    elif fam=='talisman':req['strength']+=86;req['intelligence']+=86
     else:req['strength']+=86;req['dexterity']+=86
     # Leap L9 only: level 31, Dex 62 or lower; dagger already requires 86.
     secondary=None
@@ -139,7 +141,7 @@ def derive(fam,st,prof,a,plan,weapon,gear,policy):
     mana=(30+4*lev+2*attrs['intelligence']+gs['flat_mana']+z['flat_mana'])*(1+(gs['inc_mana']+z['inc_mana'])/100)
     regen=mana*.04*(1+(gs['inc_mana_regeneration_rate']+z['inc_mana_regeneration_rate'])/100)
     all_lines=lines+tuple(t.plain(s).strip() for x in it.values() for s in g.lines(x))
-    return {'name':a['name'],'class':a['class'],'family':fam,'profile':prof,'policy':policy,'stage':st,'gem':gem,'gear_template':gn,'gear':it,'weapon':{'base':r['base_name'],'id':r['base_id'],'mod_ids':w['mod_ids'],'mod_lines':w['mod_lines'],'stats':ss,'implicit_unapplied':r['implicit_unapplied']},'secondary':secondary,'passive_ids':route['node_ids'],'allocation_ids':route['allocation_ids'],'asc':plan,'attrs':attrs,'attr_alloc':alloc,'requirements':dict(req),'res':res,'mana':mana,'regen':regen,'mana_eff':z['inc_mana_cost_efficiency'],'mana_kill':gs['mana_on_kill']+z['mana_on_kill'],'life':(16+12*lev+2*attrs['strength']+gs['flat_life']+z['flat_life'])*(1+(gs['inc_life']+z['inc_life'])/100)*(1.15 if '12000' in an else 1),'evasion':(7+gs['gear_evasion_rating']+gs['flat_evasion_rating']+z['flat_evasion_rating'])*(1+(gs['inc_evasion_rating']+z['inc_evasion_rating'])/100),'es':(gs['gear_energy_shield']+gs['flat_energy_shield']+z['flat_energy_shield'])*(1+(gs['inc_energy_shield']+z['inc_energy_shield'])/100),'armour':(gs['gear_armour']+gs['flat_armour']+z['flat_armour'])*(1+(gs['inc_armour']+z['inc_armour'])/100),'groups':groups,'parts':parts,'speed_inc':speed,'crit':min(1,crit),'crit_bonus':bonus,'hit':min(1,rawhit),'inc':{f'{k}|{p}|{m}|{ar}':inc(all_lines,k,fam,p,m,ar) for k in parts for p,m,ar in [(True,False,True),(False,True,True),(False,True,False)]},'poison_mag':ailment(all_lines,'poison')+ss['ailment_magnitude'],'bleed_mag':ailment(all_lines,'bleeding')+ss['ailment_magnitude'],'ele_inc':vec[ws.K['ele_inc']],'mana_leech':ss['mana_leech'],'cdr':z['inc_cooldown_recovery_rate'],'ailment_rules':ailment_rules(all_lines),'notes':'No implicit, spirit, unparsed conditions, enemy exposure, penetration, shock, free dual-wield or dynamic nodes credited.'}
+    return {'name':a['name'],'class':a['class'],'family':fam,'profile':prof,'policy':policy,'stage':st,'gem':gem,'gear_template':gn,'gear':it,'weapon':{'base':r['base_name'],'id':r['base_id'],'mod_ids':w['mod_ids'],'mod_lines':w['mod_lines'],'stats':ss,'implicit_unapplied':r['implicit_unapplied']},'secondary':secondary,'passive_ids':route['node_ids'],'allocation_ids':route['allocation_ids'],'asc':plan,'attrs':attrs,'attr_alloc':alloc,'requirements':dict(req),'res':res,'mana':mana,'regen':regen,'mana_eff':z['inc_mana_cost_efficiency'],'mana_kill':gs['mana_on_kill']+z['mana_on_kill'],'life':(16+12*lev+2*attrs['strength']+gs['flat_life']+z['flat_life'])*(1+(gs['inc_life']+z['inc_life'])/100)*(1.15 if '12000' in an else 1),'evasion':(7+gs['gear_evasion_rating']+gs['flat_evasion_rating']+z['flat_evasion_rating'])*(1+(gs['inc_evasion_rating']+z['inc_evasion_rating'])/100),'es':(gs['gear_energy_shield']+gs['flat_energy_shield']+z['flat_energy_shield'])*(1+(gs['inc_energy_shield']+z['inc_energy_shield'])/100),'armour':(gs['gear_armour']+gs['flat_armour']+z['flat_armour'])*(1+(gs['inc_armour']+z['inc_armour'])/100),'groups':groups,'parts':parts,'speed_inc':speed,'crit':min(1,crit),'crit_bonus':bonus,'hit':min(1,rawhit),'inc':{f'{k}|{p}|{m}|{ar}':inc(all_lines,k,fam,p,m,ar) for k in parts for p,m,ar in [(True,False,True),(False,True,True),(False,True,False),(False,False,True),(True,False,False)]},'poison_mag':ailment(all_lines,'poison')+ss['ailment_magnitude'],'bleed_mag':ailment(all_lines,'bleeding')+ss['ailment_magnitude'],'ele_inc':vec[ws.K['ele_inc']],'mana_leech':ss['mana_leech'],'cdr':z['inc_cooldown_recovery_rate'],'ailment_rules':ailment_rules(all_lines),'notes':'No implicit, spirit, unparsed conditions, enemy exposure, penetration, shock, free dual-wield or dynamic nodes credited.'}
 def names(q,k):return {x['name'] for x in q['groups'][k]['supports']}
 def skill(q,k,md=1):
     ss=q['weapon']['stats'];sup=names(q,k)

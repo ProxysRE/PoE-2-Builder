@@ -67,3 +67,6 @@
 
 ## DEV0.13 (17.12.2026)
 См. DEV0.13_ANALYSIS_RU.md. Кинжалы Viper Strike / Pestilent Volley / Shroud, Leap или Fireball Infiltrator и меч Perforate / Haemorrhage. 41 895 комбинаций, 26 232 прошли ограничения, 42 финалиста, 1 344 контрольные абляции, 288 независимых grid-испытаний. Усложнённые ротации обычно проигрывают прямым в boss-сценарии. Сохранять альтернативы, не считать локальный результат глобальным победителем. Пересчёт: `python dev13_melee.py && python dev13_ablation.py && python -m unittest discover -v`.
+
+## DEV0.14 (17.12.2026)
+См. DEV0.14_ANALYSIS_RU.md — пять ротаций Blade Vortex/Impale и bear, wolf, wyvern. 46 506 комбинаций, 25 300 допустимых, 46 финалистов, 5 920 сценариев включая абляции, 23 восхождения. Конечные запасы клинков, Rage/Glory, power charges и paid channels; отдельный INT gear template. Witchhunter bear приблизился к арбалету на dense clear, но уступил на боссах. Расчёт: `python dev14_forms.py && python -m unittest discover -v`.

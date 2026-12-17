@@ -576,5 +576,23 @@
       "https://poe2db.tw/us/Shankgonne"
     ],
     "scope": "Subset of dagger/sword routes, finite synthetic encounters and ablation; not a full DPS or budget ranking"
+  },
+  "dev14": {
+    "sources": [
+      "https://poe2db.tw/us/Blade_Vortex",
+      "https://poe2db.tw/us/Impale",
+      "https://poe2db.tw/us/Whirling_Blades",
+      "https://poe2db.tw/us/Viper_Strike",
+      "https://poe2db.tw/us/Rage",
+      "https://poe2db.tw/us/Maul",
+      "https://poe2db.tw/us/Walking_Calamity",
+      "https://poe2db.tw/us/Shred",
+      "https://poe2db.tw/us/Lunar_Blessing",
+      "https://poe2db.tw/us/Rend",
+      "https://poe2db.tw/us/Flame_Breath",
+      "https://poe2db.tw/us/Devour",
+      "https://poe2db.tw/us/Belmund%27s_Bane"
+    ],
+    "scope": "Finite one-weapon Impale extraction, poison and Rage/Glory/Power Charge kernels for talisman forms; normal gear, fixed supports, synthetic geometry and scenario HP. Belmund unique effect reserved for later."
   }
 }

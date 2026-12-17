@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       recompute:
-        description: Recompute DEV0.12 and DEV0.13 screening and upload results
+        description: Recompute DEV0.12–DEV0.14 screening and upload results
         type: boolean
         default: true
 permissions:
@@ -32,11 +32,12 @@ jobs:
           python dev12_synergy_bounds.py
           python dev13_melee.py
           python dev13_ablation.py
+          python dev14_forms.py
           python -m unittest discover -v
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && inputs.recompute
         with:
-          name: dev013-screen
+          name: dev014-screen
           path: |
             coverage_DEV0.12.json
             coverage_queue_DEV0.12.csv
@@ -45,3 +46,4 @@ jobs:
             synergy_bounds_DEV0.12.json
             comparison_DEV0.13.json
             ablation_DEV0.13.json
+            comparison_DEV0.14.json
