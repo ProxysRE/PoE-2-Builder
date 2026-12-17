@@ -42,7 +42,7 @@ def trim(cl,initial,count,weight):
         if not leaves:raise ValueError('cannot trim')
         s.remove(min(leaves,key=lambda i:(weight(i),int(i))))
     return s-{root}
-def extend(cl,core,target,p,forbidden=()):
+def extend(cl,core,target,p,forbidden=(),weight=None):
     root,_,G=graph(cl);s=set(core)|{root};ban=set(forbidden)-s
     # Shortest path respecting forbidden nodes; preserves common connectivity.
     while len(s)-1<target:
@@ -52,7 +52,7 @@ def extend(cl,core,target,p,forbidden=()):
             if dist[u]>=min(10,left):continue
             for j in sorted(G[u],key=int):
                 if j in dist or j in ban:continue
-                dist[j]=dist[u]+1;prev[j]=u;gain[j]=gain[u]+node_weight(cl,p,j);queue.append(j)
+                dist[j]=dist[u]+1;prev[j]=u;gain[j]=gain[u]+(node_weight(cl,p,j) if weight is None else weight(j));queue.append(j)
                 key=(gain[j]/dist[j],-dist[j],-int(j))
                 if best is None or key>best[0]:best=(key,j)
         if best is None:return None

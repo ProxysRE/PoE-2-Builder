@@ -606,5 +606,16 @@
       "https://www.poe2wiki.net/wiki/Weapon_set"
     ],
     "scope": "Connected two-set passive search, shared attributes and gear, manual mark conditional persistence, paired bear/crossbow role specialization. Three-set validation only."
+  },
+  "dev16": {
+    "sources": [
+      "https://poe2db.tw/us/Elemental_Weakness",
+      "https://poe2db.tw/us/Curse",
+      "https://poe2db.tw/us/Charge_Regulation",
+      "https://poe2db.tw/us/Frenzy_Charge",
+      "https://poe2db.tw/us/Snipers_Mark",
+      "https://poe2db.tw/us/Eternal_Mark"
+    ],
+    "scope": "Timed Elemental Weakness with rarity and level constraints; Frenzy / Charge Regulation finite control and attribute-compatible auxiliary sets. Scenario simulation, not live DPS."
   }
 }

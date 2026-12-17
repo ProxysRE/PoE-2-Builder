@@ -1,8 +1,8 @@
-# PoE 2 Build Optimizer (DEV0.15)
+# PoE 2 Build Optimizer (DEV0.16)
 
 Independent build exploration for Path of Exile 2, using mathematical screening and bounded combat simulations, not copied build guides.
 
-See [Russian project documentation](README_RU.md) and [latest research checkpoint](DEV0.15_ANALYSIS_RU.md).
+See [Russian project documentation](README_RU.md) and [latest research checkpoint](DEV0.16_ANALYSIS_RU.md).
 
 ## Run
 Python 3.11+ (standard library).
@@ -17,6 +17,7 @@ python dev13_melee.py
 python dev13_ablation.py
 python dev14_forms.py
 python dev15_weapon_sets.py
+python dev16_utility.py
 ```
 
 Source code is tracked directly. Large normalized data tables and historic calculation outputs are stored as checksum-verified compressed packs in `data/`; restore them once after checkout. The intermediate `parts/` and `mode_parts/` fragments are redundant with the normalized snapshots and not required for tests or recomputation.

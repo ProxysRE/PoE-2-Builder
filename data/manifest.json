@@ -514,6 +514,32 @@
           "sha256": "7aad85aed94fff543a0d00af0ec247e77764219ebae487e9923122016dea1553"
         }
       ]
+    },
+    {
+      "name": "dev016",
+      "size": 158809,
+      "sha256": "c53322902dbf42ce6203e6ad5af1e5114144b1f117b00e48d735a1325d169877",
+      "parts": [
+        {
+          "path": "data/dev016.zip.part000",
+          "size": 158809,
+          "sha256": "c53322902dbf42ce6203e6ad5af1e5114144b1f117b00e48d735a1325d169877"
+        }
+      ],
+      "files": [
+        {
+          "name": "comparison_DEV0.16.json",
+          "sha256": "ce2676bd666f062500f288f218cb99f0436b8775977f0707d186b03f368231e4"
+        },
+        {
+          "name": "dev16_run.txt",
+          "sha256": "8f78c30e2a733fe3317f576397b8e05f9f137fb321ba4db17ebe5c4b236cfcb7"
+        },
+        {
+          "name": "test_results_DEV0.16.txt",
+          "sha256": "f08c33d6ed3cc08b85d38cb3d824ffc0aad510ab7453d5cc57622b840796818e"
+        }
+      ]
     }
   ],
   "note": "Source provenance in source_manifest.json; game data and upstream tools retain their respective rights. Packs are derived data and calculation checkpoints, not game media or binaries."

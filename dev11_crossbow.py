@@ -96,8 +96,8 @@ class Encounter(old.Encounter):
         if self.hp[i]<=0 or self.rng.random()>=cover:return False
         full=self.hp[i]>=self.initial-1e-6;low=self.hp[i]<=self.initial*.5
         exp=self.sc.get('ailments',True) and self.exposure_until[i]>self.time
-        cache=(key,exp,full,low)
-        if cache not in self.hit_cache:self.hit_cache[cache]=hit(self.q,key,self.sc.get('resistance',50),self.sc.get('evasion',1800),exp,full,low)
+        res=self.enemy_resistance(i);cache=(key,exp,full,low,res)
+        if cache not in self.hit_cache:self.hit_cache[cache]=hit(self.q,key,res,self.sc.get('evasion',1800),exp,full,low)
         h=self.hit_cache[cache]
         if self.rng.random()>=h['hit']:return False
         critical=self.rng.random()<h['crit'];vals=h['critical'] if critical else h['normal']
@@ -118,6 +118,8 @@ class Encounter(old.Encounter):
         val=min(40000,total)*typ/max(1e-8,total)*leech*self.sc.get('leech_retained',.25)
         if val>0 and (self.time>=self.leech_exp or val>=self.last_leech):self.last_leech=val;self.leech_exp=self.time+1
         return True
+    def enemy_resistance(self,i):return self.sc.get("resistance",50)
+    def attack_speed(self,idx,weak=0):return speed(self.q,idx,weak)
     def critical_event(self,i,h,vals):return vals
     def reload_background(self):
         for key,due in list(self.reload_due.items()):
@@ -127,20 +129,20 @@ class Encounter(old.Encounter):
         q=self.q;weak=self.weak()
         if self.pack:
             if not self.gal_clip:self.request_reload('gal',self.gal_reload)
-            else:self.start('gal',1/(4*speed(q,1,weak)),self.cross_cost['gal'])
+            else:self.start('gal',1/(4*self.attack_speed(1,weak)),self.cross_cost['gal'])
             return
         n=min(30,projectiles(q)*self.rotation['shots'])
         # Inflight sites are not yet available for detonation.
         if len(self.landed)+projectiles(q)*len(self.inflight)<n and not self.gal_attempts:
             if not self.storm_clip:self.request_reload('storm',self.reload)
-            else:self.start('bolt',1/speed(q,0,weak),self.cross_cost['bolt'])
+            else:self.start('bolt',1/self.attack_speed(0,weak),self.cross_cost['bolt'])
         elif self.inflight:return
         elif not self.landed:self.gal_attempts=0
         elif self.rotation['method']=='gal' and self.gal_attempts<self.rotation.get('max_gal_attempts',3):
             if not self.gal_clip:self.request_reload('gal',self.gal_reload)
-            else:self.start('gal',1/(4*speed(q,1,weak)),self.cross_cost['gal'])
+            else:self.start('gal',1/(4*self.attack_speed(1,weak)),self.cross_cost['gal'])
         elif not self.det_clip:self.request_reload('det',self.det_reload)
-        else:self.start('det',1/(.7*speed(q,2,weak)),self.cross_cost['det'])
+        else:self.start('det',1/(.7*self.attack_speed(2,weak)),self.cross_cost['det'])
     def explode(self,n,by_det):
         count=min(n,len(self.landed));self.landed=self.landed[count:];self.projectiles_detonated+=count
         # Each projectile can be consumed only once; independently sample geometry against boss.

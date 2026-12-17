@@ -73,3 +73,6 @@
 
 ## DEV0.15 (18.12.2026)
 См. DEV0.15_ANALYSIS_RU.md — общие/раздельные деревья 0/8/16/24, согласованные generic attributes, одинаковая nonweapon gear/ascendancy, locked weapon mark и bear/crossbow. 496 попыток сборок, 325 допустимых, 3779 сценариев, 166 тестов. Три набора пока только валидатор, не итоговая оптимизация Master at Arms; snapshot метки — отдельная чувствительность. Запуск: `python dev15_weapon_sets.py && python -m unittest discover -v`.
+
+## DEV0.16 (18.12.2026)
+См. DEV0.16_ANALYSIS_RU.md — конечные Elemental Weakness и Sniper's Mark + Charge Regulation, снаряжение с INT, 0/8/16/24 очков, абляции сохранения эффекта, 9186 сценариев и 174 теста. Curse выгоден ситуативно; Amazon +6% mobile boss с regulation, Witchhunter +0.7% (модельные оценки). Запуск: `python dev16_utility.py && python -m unittest discover -v`.
