@@ -104,9 +104,15 @@ def flat_attr(cl,z,gs,req,n):
     if n<0:return None
     a['dexterity']+=5*n;alloc['dexterity']+=n
     return a,alloc
-def derive(fam,st,prof,a,plan,weapon,gear,policy,custom_groups=None):
+def derive(fam,st,prof,a,plan,weapon,gear,policy,custom_groups=None,custom_route=None,custom_attrs=None,extra_req=None):
     key,lev,gem,points,n=ST[st];r,w=weapon;base=BASE[r['base_id']];gn,it,gs=gear
-    route,lines,z,num=passive_stats(prof,a['class'],points,tuple(plan['ids']))
+    if custom_route is None:
+        route,lines,z,num=passive_stats(prof,a['class'],points,tuple(plan['ids']))
+    else:
+        route=custom_route;start,nodes,graph=t.class_tree(a['class'])
+        assert len(route['node_ids'])==points and t.validate(graph,start,route['node_ids'])
+        texts=[l for i in route['node_ids'] for l in nodes[i]['stats']]+[l for i in plan['ids'] for l in t.NS[str(i)]['stats']]
+        lines=tuple(q.strip() for l in texts for q in t.plain(l).splitlines());z=g.stats(texts);num=sum(nodes[i]['attribute'] for i in route['node_ids'])
     groups=custom_groups if custom_groups is not None else supports(fam,st,policy);req=collections.Counter(dm.support_req(list(groups.values())))
     # Conservative gem base requirements; use actual eligible active gem tiers and no free req bypass.
     if fam=='dagger':req['dexterity']+=86;req['intelligence']+=86
@@ -120,7 +126,14 @@ def derive(fam,st,prof,a,plan,weapon,gear,policy,custom_groups=None):
         secondary={'id':second['id'],'name':second['name'],'req':second['req'],'aps':second['weapon']['AttackRateBase']}
     for k,j in zip(ATTR,('str','dex','int')):
         req[k]=max(req[k],base['req'].get(j,0),*(x['requirements'].get(j,0) for x in it.values()),secondary['req'].get(j,0) if secondary else 0)
-    attr=flat_attr(a['class'],z,gs,req,num)
+    for k,val in (extra_req or {}).items():req[k]=max(req[k],val)
+    if custom_attrs is None:attr=flat_attr(a['class'],z,gs,req,num)
+    else:
+        nodes=t.class_tree(a['class'])[1];generic={i for i in route['node_ids'] if nodes[i]['attribute']}
+        assert set(custom_attrs)==generic and set(custom_attrs.values())<=set(ATTR)
+        alloc=collections.Counter(custom_attrs.values());baseattr=next(x['base'] for x in t.META['classes'] if x['name']==a['class'])
+        attrs={k:baseattr[i]+z[k]+gs[k]+5*alloc[k] for i,k in enumerate(ATTR)}
+        attr=(attrs,dict(alloc)) if all(attrs[k]>=req[k] for k in ATTR) else None
     if not attr:return None
     attrs,alloc=attr
     res={k:gs[k+'_res']+z[k+'_res']-(45 if k!='chaos' else 0) for k in ('fire','cold','lightning','chaos')}

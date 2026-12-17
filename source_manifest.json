@@ -594,5 +594,17 @@
       "https://poe2db.tw/us/Belmund%27s_Bane"
     ],
     "scope": "Finite one-weapon Impale extraction, poison and Rage/Glory/Power Charge kernels for talisman forms; normal gear, fixed supports, synthetic geometry and scenario HP. Belmund unique effect reserved for later."
+  },
+  "dev15": {
+    "sources": [
+      "https://poe2db.tw/us/Weapon_Sets",
+      "https://poe2db.tw/us/Weapon_Set_Passive_Skill_Points",
+      "https://www.poe2wiki.net/wiki/Weapon",
+      "https://poe2db.tw/us/Snipers_Mark",
+      "https://poe2db.tw/us/Eternal_Mark",
+      "https://poe2db.tw/us/Master_at_Arms",
+      "https://www.poe2wiki.net/wiki/Weapon_set"
+    ],
+    "scope": "Connected two-set passive search, shared attributes and gear, manual mark conditional persistence, paired bear/crossbow role specialization. Three-set validation only."
   }
 }

@@ -100,7 +100,8 @@ class Encounter(old.Encounter):
         if cache not in self.hit_cache:self.hit_cache[cache]=hit(self.q,key,self.sc.get('resistance',50),self.sc.get('evasion',1800),exp,full,low)
         h=self.hit_cache[cache]
         if self.rng.random()>=h['hit']:return False
-        vals=h['critical'] if self.rng.random()<h['crit'] else h['normal']
+        critical=self.rng.random()<h['crit'];vals=h['critical'] if critical else h['normal']
+        if critical:vals=self.critical_event(i,h,vals)
         # Actual damage and shock chance are evaluated for this HIT, not the whole clip.
         if self.weak():mult*=1.5
         shock_dmg=vals['lightning']*mult*(1+self.shock_strength if self.shock_until[i]>self.time else 1)
@@ -117,6 +118,7 @@ class Encounter(old.Encounter):
         val=min(40000,total)*typ/max(1e-8,total)*leech*self.sc.get('leech_retained',.25)
         if val>0 and (self.time>=self.leech_exp or val>=self.last_leech):self.last_leech=val;self.leech_exp=self.time+1
         return True
+    def critical_event(self,i,h,vals):return vals
     def reload_background(self):
         for key,due in list(self.reload_due.items()):
             if self.time>=due:

@@ -70,3 +70,6 @@
 
 ## DEV0.14 (17.12.2026)
 См. DEV0.14_ANALYSIS_RU.md — пять ротаций Blade Vortex/Impale и bear, wolf, wyvern. 46 506 комбинаций, 25 300 допустимых, 46 финалистов, 5 920 сценариев включая абляции, 23 восхождения. Конечные запасы клинков, Rage/Glory, power charges и paid channels; отдельный INT gear template. Witchhunter bear приблизился к арбалету на dense clear, но уступил на боссах. Расчёт: `python dev14_forms.py && python -m unittest discover -v`.
+
+## DEV0.15 (18.12.2026)
+См. DEV0.15_ANALYSIS_RU.md — общие/раздельные деревья 0/8/16/24, согласованные generic attributes, одинаковая nonweapon gear/ascendancy, locked weapon mark и bear/crossbow. 496 попыток сборок, 325 допустимых, 3779 сценариев, 166 тестов. Три набора пока только валидатор, не итоговая оптимизация Master at Arms; snapshot метки — отдельная чувствительность. Запуск: `python dev15_weapon_sets.py && python -m unittest discover -v`.

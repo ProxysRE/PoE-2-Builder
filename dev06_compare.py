@@ -85,7 +85,7 @@ def oisin_groups(base,stage_name):
     gal['supports']=[v for v in gal['supports'] if v['name']!=replace]+[{'name':gem['name'],'effect':gem['effect'],'family':gem['family'],'tier':0,'applies_structurally_to':effects,'stats':row['stats'],'manaMultiplier':row['fields'].get('manaMultiplier',0)}]
     return groups,replace
 
-def derive(name,stage_name,it,route_variant='seeded',int_extra=0,oisin=False,support_groups=None):
+def derive(name,stage_name,it,route_variant='seeded',int_extra=0,oisin=False,support_groups=None,attribute_override=None,extra_req=None):
     s,cl,r,a,texts,z,f,groups,req0,gear,gs,dm,pen,generic=cfg(name,stage_name,route_variant)
     ws=g.stats(g.lines(it));w=g.weapon_stats(it,gs,'amazon_crossbow' if name=='Amazon' else 'crossbow')
     if oisin:
@@ -98,15 +98,22 @@ def derive(name,stage_name,it,route_variant='seeded',int_extra=0,oisin=False,sup
     for k,j in zip(ATTR,('str','dex','int')):
         req[k]=max(req.get(k,0),*(x['requirements'].get(j,0) for x in [*gear.values(),it]))
     for k in ATTR[:2]:req[k]=max(req[k],(70,80,86)[g.STAGES.index(s)])
+    for k,val in (extra_req or {}).items():req[k]=max(req.get(k,0),val)
     base=next(x['base'] for x in t.META['classes'] if x['name']==cl)
     attrs={k:base[i]+z[k]+gs[k]+ws[k] for i,k in enumerate(ATTR)}
-    n=len(generic);alloc=collections.Counter()
-    for k in ATTR:
-        need=min(n,max(0,math.ceil((req[k]-attrs[k])/5)));alloc[k]+=need;attrs[k]+=need*5;n-=need
-    if any(attrs[k]<req[k] for k in ATTR):return None
-    ni=min(n,int_extra);alloc['intelligence']+=ni;attrs['intelligence']+=ni*5;n-=ni
-    alloc['dexterity']+=n;attrs['dexterity']+=5*n
-    choices=dict(zip(generic,[k for k in ATTR for _ in range(alloc[k])]))
+    if attribute_override is not None:
+        assert set(attribute_override)==set(generic) and set(attribute_override.values())<=set(ATTR)
+        choices=dict(attribute_override)
+        for k in choices.values():attrs[k]+=5
+        if any(attrs[k]<req[k] for k in ATTR):return None
+    else:
+        n=len(generic);alloc=collections.Counter()
+        for k in ATTR:
+            need=min(n,max(0,math.ceil((req[k]-attrs[k])/5)));alloc[k]+=need;attrs[k]+=need*5;n-=need
+        if any(attrs[k]<req[k] for k in ATTR):return None
+        ni=min(n,int_extra);alloc['intelligence']+=ni;attrs['intelligence']+=ni*5;n-=ni
+        alloc['dexterity']+=n;attrs['dexterity']+=5*n
+        choices=dict(zip(generic,[k for k in ATTR for _ in range(alloc[k])]))
     acc=(6*(s['level']-1)+6*attrs['dexterity']+gs['flat_accuracy_rating']+z['flat_accuracy_rating']+w['weapon_local_accuracy'])*(1+(gs['inc_accuracy_rating']+z['inc_accuracy_rating'])/100)
     mana=(30+4*s['level']+2*attrs['intelligence']+gs['flat_mana']+z['flat_mana'])*(1+(5+gs['inc_mana']+z['inc_mana'])/100)
     regen=.04*mana*(1+(25+gs['inc_mana_regeneration_rate']+z['inc_mana_regeneration_rate'])/100)

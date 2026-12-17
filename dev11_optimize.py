@@ -7,13 +7,13 @@ ORIG=copy.deepcopy(v.ROUTES)
 FREE={r['class']:r for r in old.read('crossclass_routes_free.json') if r['profile']=='crossbow_lightning'}
 SC=old.SCENARIOS
 def names(q):return [x.group_names(z) for z in q['support_groups']]
-def derive(base,weapon=None,groups=None,route=None,gear=None,quality=20,rotation=None):
+def derive(base,weapon=None,groups=None,route=None,gear=None,quality=20,rotation=None,attribute_override=None,extra_req=None,check_defense=True):
     q0=base['q'];cl=v.CANDIDATES[q0['name']][0];stage=q0['stage'];gear=base['gear'] if gear is None else gear
     route=ORIG[cl] if route is None else route
     if v.ROUTES[cl] is not route or any(v.LOADS[stage]['items'].get(k)!=it for k,it in gear.items()):
         v.ROUTES[cl]=route;v.LOADS[stage]['items'].update(copy.deepcopy(gear));v.cfg.cache_clear()
     groups=groups or q0['support_groups']
-    q=v.derive(q0['name'],stage,weapon or q0['weapon'],int_extra=list(q0['attribute_choices'].values()).count('intelligence'),support_groups=groups)
+    q=v.derive(q0['name'],stage,weapon or q0['weapon'],int_extra=list(q0['attribute_choices'].values()).count('intelligence'),support_groups=groups,attribute_override=attribute_override,extra_req=extra_req)
     if not q:return None
     f=v.cfg(q['name'],stage)[6]
     q['shock_chance']=f['shock_chance'];q['shock_mag']=f['shock_mag']
@@ -23,7 +23,7 @@ def derive(base,weapon=None,groups=None,route=None,gear=None,quality=20,rotation
     q['skill_levels']=[19+off,19+off,17+off]
     q['quality']=[quality]*3;q['rotation']=rotation or q0.get('rotation',{'shots':5,'method':'det'})
     if any(q['res'][k]<75 for k in ('fire','cold','lightning')):return None
-    if rank.defense(q)<rank.defense(q0)*.85:return None
+    if check_defense and rank.defense(q)<rank.defense(q0)*.85:return None
     return dict(name=base['name'],kind='crossbow',stage=base['stage'],gear=gear,q=q,arch=False)
 def proxy(row):
     q=row['q'];rot=q['rotation'];n=rot['shots']
