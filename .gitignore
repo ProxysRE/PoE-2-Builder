@@ -87,3 +87,10 @@ __pycache__/
 /weapon_screen_DEV0.12.json
 /weapon_screen_DEV0.12.txt
 /wind_screen_DEV0.9.txt
+
+# DEV0.13 checkpoint
+/comparison_DEV0.13.json
+/ablation_DEV0.13.json
+/dev13_run.txt
+/dev13_ablation_run.txt
+/test_results_DEV0.13.txt

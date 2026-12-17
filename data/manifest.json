@@ -1,6 +1,6 @@
 {
-  "version": "DEV0.12",
-  "source_commit": "8a26fae8fdb6fe04d3464d1c4fea45fe74ed5486",
+  "version": "DEV0.13",
+  "source_commit": "a3a09afe8642dfe4acdf63219f5867b024fe015f",
   "packs": [
     {
       "name": "baseline",
@@ -426,6 +426,40 @@
         {
           "name": "weapon_screen_DEV0.12.txt",
           "sha256": "359d174810e0c56ca971f8d2ba2d9b1094d4369730e0e01b70288425dfe408cf"
+        }
+      ]
+    },
+    {
+      "name": "dev013",
+      "sha256": "494320eb00671d3b8333a02621dba1480211bb1948ce6d5eafa2d7d594385fb1",
+      "size": 70514,
+      "parts": [
+        {
+          "path": "data/dev013.zip.part000",
+          "size": 70514,
+          "sha256": "494320eb00671d3b8333a02621dba1480211bb1948ce6d5eafa2d7d594385fb1"
+        }
+      ],
+      "files": [
+        {
+          "name": "comparison_DEV0.13.json",
+          "sha256": "865e5b7682d17126061f57ed630f27b5287893fc141a9133fa5c6c7bc1d1dc19"
+        },
+        {
+          "name": "ablation_DEV0.13.json",
+          "sha256": "883779c2dd14a767a5aca97fc17ff21dc64785dd18848a7dfb8c8779ac292451"
+        },
+        {
+          "name": "dev13_run.txt",
+          "sha256": "f7397f4d07f4d8091b7727401c811c1fd90962ada741737140bb9c9571414881"
+        },
+        {
+          "name": "dev13_ablation_run.txt",
+          "sha256": "68cba61c8f78ecf26b8b25ced13681dbae7eed05900771180d50df3c014778e1"
+        },
+        {
+          "name": "test_results_DEV0.13.txt",
+          "sha256": "672a4f4599fedad09bfd5558c32225dfbaa4edfb66d9ef83b2209d16de60e703"
         }
       ]
     }

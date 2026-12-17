@@ -553,5 +553,28 @@
       "https://poe2db.tw/us/Walking_Calamity"
     ],
     "tests": 133
+  },
+  "dev13": {
+    "inputs": "DEV0.12 pinned tables + DEV0.10 scenarios + DEV0.11 references",
+    "outputs": [
+      "comparison_DEV0.13.json",
+      "ablation_DEV0.13.json"
+    ],
+    "sources": [
+      "https://poe2db.tw/us/Pestilent_Volley",
+      "https://poe2db.tw/us/Viper_Strike",
+      "https://poe2db.tw/us/Shroud",
+      "https://poe2db.tw/us/Explosive_Retreat",
+      "https://poe2db.tw/us/Necrotic_Poison",
+      "https://poe2db.tw/us/Infiltrator",
+      "https://poe2db.tw/us/Fireball",
+      "https://poe2db.tw/us/Perforate",
+      "https://poe2db.tw/us/Haemorrhage",
+      "https://poe2db.tw/us/Bleeding",
+      "https://poe2db.tw/us/Ruptured_Bleeding",
+      "https://poe2db.tw/us/Poison",
+      "https://poe2db.tw/us/Shankgonne"
+    ],
+    "scope": "Subset of dagger/sword routes, finite synthetic encounters and ablation; not a full DPS or budget ranking"
   }
 }

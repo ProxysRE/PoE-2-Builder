@@ -64,3 +64,6 @@
 
 ## DEV0.12 (17.12.2026)
 См. DEV0.12_ANALYSIS_RU.md: 290 активных камней, 27 восхождений, 53 838 структурных кандидатов в очереди, 685 ID баз, 955 940 комбинаций выбранных групп обычных аффиксов, 11 043 локальных числовых оценок, 450 маршрутных пар и 197 010 проверок комбинаций ordinary notable. 238 конечных ресурсных сценариев и 133 теста. Это широкий предварительный отбор, не завершённый глобальный рейтинг. Локальный Git и CI подготовлены. Запуск новых стадий: `python dev12_catalog.py && python dev12_weapon_screen.py && python dev12_routes.py && python dev12_synergy_bounds.py && python -m unittest discover -v`.
+
+## DEV0.13 (17.12.2026)
+См. DEV0.13_ANALYSIS_RU.md. Кинжалы Viper Strike / Pestilent Volley / Shroud, Leap или Fireball Infiltrator и меч Perforate / Haemorrhage. 41 895 комбинаций, 26 232 прошли ограничения, 42 финалиста, 1 344 контрольные абляции, 288 независимых grid-испытаний. Усложнённые ротации обычно проигрывают прямым в boss-сценарии. Сохранять альтернативы, не считать локальный результат глобальным победителем. Пересчёт: `python dev13_melee.py && python dev13_ablation.py && python -m unittest discover -v`.
