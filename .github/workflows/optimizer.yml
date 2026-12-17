@@ -1,0 +1,43 @@
+name: Optimizer checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      recompute:
+        description: Recompute DEV0.12 screening and upload results
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore and verify data
+        run: python restore_data.py
+      - name: Validate stored results
+        run: python -m unittest discover -v
+      - name: Recompute new screening stages
+        if: github.event_name == 'workflow_dispatch' && inputs.recompute
+        run: |
+          python dev12_catalog.py
+          python dev12_weapon_screen.py
+          python dev12_routes.py
+          python dev12_synergy_bounds.py
+          python -m unittest discover -v
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.recompute
+        with:
+          name: dev012-screen
+          path: |
+            coverage_DEV0.12.json
+            coverage_queue_DEV0.12.csv
+            weapon_screen_DEV0.12.json
+            routes_DEV0.12.json
+            synergy_bounds_DEV0.12.json

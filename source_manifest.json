@@ -1,0 +1,557 @@
+{
+  "captured": "2026-12-17",
+  "game": "Target: 1.0.0c; data: 1.0.0 release snapshot, selective hotfix audit",
+  "repository": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+  "ref": "v0.26.0",
+  "releaseCommit": "3d6df1a",
+  "officialTree": {
+    "repo": "https://github.com/grindinggear/poe2-skilltree-export",
+    "ref": "1.0.0",
+    "path": "data.json",
+    "sha": "6f16e7be770d4de3afacd0962a3177099e817019"
+  },
+  "sources": [
+    {
+      "path": "src/Data/Skills/act_str.lua",
+      "sha": "525cd4e34df27b1b7cb7a586a570886acb15b7de"
+    },
+    {
+      "path": "src/Data/Skills/act_dex.lua",
+      "sha": "79be0546424954893948398a0ab8038965c8fb3e"
+    },
+    {
+      "path": "src/Data/Skills/act_int.lua",
+      "sha": "97871079a2cc07297b3f413548933a16020907de"
+    },
+    {
+      "path": "src/Data/Skills/other.lua",
+      "sha": "e5b250ffbb281e9e0e7b9e65678d326aa14c0be8"
+    },
+    {
+      "path": "src/Data/Skills/sup_str.lua",
+      "sha": "812a0afd7f827f5ef64f0b14d313d7abbcedb030"
+    },
+    {
+      "path": "src/Data/Skills/sup_dex.lua",
+      "sha": "f668aa1ce2723c9da7af1ee45ec9f6ff15611272"
+    },
+    {
+      "path": "src/Data/Skills/sup_int.lua",
+      "sha": "feafd39a199207c35cb196b5fbd946a386e52d15"
+    },
+    {
+      "path": "src/Data/Gems.lua",
+      "sha": "e4cbb7da271bd4e809f63b14b80cf83ede310f68"
+    },
+    {
+      "path": "src/TreeData/1_0/tree.lua",
+      "sha": "2c4c1778727b01d2938fb8af369210d368759d5f"
+    },
+    {
+      "path": "src/Modules/Data.lua",
+      "sha": "3e01b61e1fb098702c28dc455f28038d81af6ad8"
+    },
+    {
+      "path": "src/HeadlessWrapper.lua",
+      "sha": "5fcf3aee6ac82474b8f3ca08e9f0bfdc0dd6325b"
+    },
+    {
+      "path": "src/Data/ModCorrupted.lua",
+      "chars": 47713,
+      "sha": "d9365f7bbcb055da36f96276f441cc6f8b6fd82b"
+    },
+    {
+      "path": "src/Data/ModJewel.lua",
+      "chars": 159273,
+      "sha": "46c6480f43042f6c7274642605de8c2de9832c75"
+    },
+    {
+      "path": "src/Data/Skills/minion.lua",
+      "chars": 136846,
+      "sha": "87fa65a535a4ac7bc14e47401bec7c98e5f19328"
+    },
+    {
+      "path": "src/Data/ModRunes.lua",
+      "chars": 335913,
+      "sha": "688d41aba2b282f45e1e98755e2c214126a1e6c4"
+    },
+    {
+      "path": "src/Data/Skills/spectre.lua",
+      "chars": 314090,
+      "sha": "0a031c1bb418e1d27bb2078c5c43679eedd2c3b4"
+    },
+    {
+      "path": "src/Data/ModVeiled.lua",
+      "chars": 209417,
+      "sha": "75636a3fd61cd60ace8fd63e4a4bd368fdcc8d51"
+    },
+    {
+      "path": "src/Data/ModItem.lua",
+      "chars": 1118485,
+      "sha": "3cfb0828bc15c19613de0aaa78da9dcadbdb57a5"
+    },
+    {
+      "path": "src/Data/ModItemExclusive.lua",
+      "chars": 2183764,
+      "sha": "0f7cf0064f4b5620bf18d40bf5213da5267606a9"
+    },
+    {
+      "path": "src/Data/Uniques/claw.lua",
+      "chars": 66,
+      "sha": "920c8637876691b76b7dc789b3057560fcdd002f"
+    },
+    {
+      "path": "src/Data/Bases/bow.lua",
+      "chars": 18149,
+      "sha": "eb91bbece797770bd850f7edef3aed52498e0578"
+    },
+    {
+      "path": "src/Data/Bases/claw.lua",
+      "chars": 5735,
+      "sha": "c9097efe7df828632912063492105de3696c140f"
+    },
+    {
+      "path": "src/Data/Uniques/bow.lua",
+      "chars": 3838,
+      "sha": "f10018b7d9f4bd244f6d5eb9d746f7e02730169b"
+    },
+    {
+      "path": "src/Data/QuestRewards.lua",
+      "chars": 7183,
+      "sha": "0bef14f902e3d9b7073b7e3a689753b9f09da5f4"
+    },
+    {
+      "path": "src/Data/Bases/axe.lua",
+      "chars": 12539,
+      "sha": "5806db0595c2aedcef1078d6d4e6a3a7550927ca"
+    },
+    {
+      "path": "src/Data/Uniques/axe.lua",
+      "chars": 103,
+      "sha": "53e3f006df0b182ad9d3961506c464b943c17c7a"
+    },
+    {
+      "path": "src/Data/Misc.lua",
+      "chars": 30942,
+      "sha": "09c292a24e8997ab75a8ccc764d563858cbe6d38"
+    },
+    {
+      "path": "src/Data/Uniques/crossbow.lua",
+      "chars": 1931,
+      "sha": "00e3d088d068adf42f93e5fc7266541809c328f2"
+    },
+    {
+      "path": "src/Data/Bases/coin.lua",
+      "chars": 494,
+      "sha": "95a68f1ff4ee9748e7716df7a75696e1a6f77110"
+    },
+    {
+      "path": "src/Data/Bases/dagger.lua",
+      "chars": 12356,
+      "sha": "3d2855a5891ca50ee77826f0058aca42c7d3fd6f"
+    },
+    {
+      "path": "src/Data/Uniques/fishing.lua",
+      "chars": 73,
+      "sha": "f46fcf609e22d2d377677e6b1014a1688ecfd7d2"
+    },
+    {
+      "path": "src/Data/Uniques/dagger.lua",
+      "chars": 68,
+      "sha": "48d36ef0478286bdff56e36eaa6f7cfd47388a16"
+    },
+    {
+      "path": "src/Data/Uniques/coin.lua",
+      "chars": 69,
+      "sha": "a631c04fd56e6f1affcb1f2d7ae32f7743aa7391"
+    },
+    {
+      "path": "src/Data/Bases/fishing.lua",
+      "chars": 515,
+      "sha": "e3a19b7d73c904a74c8dc3fd6a5ef764f3c5c7a8"
+    },
+    {
+      "path": "src/Data/Bases/crossbow.lua",
+      "chars": 21271,
+      "sha": "e274237f7a356eccba07abb22ab153cca386d475"
+    },
+    {
+      "path": "src/Data/Bases/mace.lua",
+      "chars": 45048,
+      "sha": "8801917a7646f0c5a3c920cc329fc6aa300c1799"
+    },
+    {
+      "path": "src/Data/Bases/focus.lua",
+      "chars": 18048,
+      "sha": "35ef73bf5d8c4eef70002ddb85fd0e7003b5df6c"
+    },
+    {
+      "path": "src/Data/Uniques/spear.lua",
+      "chars": 4115,
+      "sha": "7befda35cf7b9f451c95078b2e74d0c9363ea48c"
+    },
+    {
+      "path": "src/Data/Bases/spear.lua",
+      "chars": 20623,
+      "sha": "c63180fbf1cc5d7a8fbb0a3398a887ef430f2d17"
+    },
+    {
+      "path": "src/Data/Uniques/focus.lua",
+      "chars": 2691,
+      "sha": "ccb4bc9a1c40cc131cb6f55799e797fc6ab810e6"
+    },
+    {
+      "path": "src/Data/Uniques/mace.lua",
+      "chars": 8914,
+      "sha": "9c638a7a80f07408bf61f7601e9fb679ee23e418"
+    },
+    {
+      "path": "src/Data/Uniques/flail.lua",
+      "chars": 67,
+      "sha": "663aa64cccee6df88b7a1e7b44bc259e258ac8bb"
+    },
+    {
+      "path": "src/Data/Bases/flail.lua",
+      "chars": 5976,
+      "sha": "1ffa2f9624f13a9b4b2c09f7d2eddf181a1ba78c"
+    },
+    {
+      "path": "src/Data/Uniques/sceptre.lua",
+      "chars": 4190,
+      "sha": "2b6c3c8a7c59f4d3998e51c3f9dcf0def3cd93ac"
+    },
+    {
+      "path": "src/Data/Uniques/sword.lua",
+      "chars": 135,
+      "sha": "f5f6b5ac5d2c52eb998f411bbc5e1d49b8e473a3"
+    },
+    {
+      "path": "src/Data/Bases/sceptre.lua",
+      "chars": 6013,
+      "sha": "784306b13e97a0b67ca1435e252b7a6af092614c"
+    },
+    {
+      "path": "src/Data/Uniques/staff.lua",
+      "chars": 8142,
+      "sha": "64f729e360287af9aa9d61e15124d8fdbdb02a89"
+    },
+    {
+      "path": "src/Data/Uniques/talisman.lua",
+      "chars": 2056,
+      "sha": "ef7e993c3b315e1ac54f4b8c90c3888f031e988b"
+    },
+    {
+      "path": "src/Data/Bases/talisman.lua",
+      "chars": 16023,
+      "sha": "f81b756709f1f02d9a14067e0b487a83a70668cd"
+    },
+    {
+      "path": "src/Data/Bases/staff.lua",
+      "chars": 28465,
+      "sha": "d4eadea566595008951691d31940be74d1f16c9f"
+    },
+    {
+      "path": "src/Data/Bases/sword.lua",
+      "chars": 34067,
+      "sha": "8edac2b7e05624fb5f30994fcba207d4f86d05c8"
+    },
+    {
+      "path": "src/Data/Uniques/wand.lua",
+      "chars": 2581,
+      "sha": "b3e16489c27ad0a060e9d1491831076fcfe6158e"
+    },
+    {
+      "path": "src/Data/Bases/gloves.lua",
+      "chars": 81513,
+      "sha": "971abcb96e56961b152d6724a9250822a8b9f9cb"
+    },
+    {
+      "path": "src/Data/Bases/wand.lua",
+      "chars": 7538,
+      "sha": "02783d547c7220db472c2b94429769c403cfd047"
+    },
+    {
+      "path": "src/Data/Uniques/body.lua",
+      "chars": 27775,
+      "sha": "1ec1683e396d657d6f3d8a4180ad35e7c05ec25d"
+    },
+    {
+      "path": "src/Data/Uniques/gloves.lua",
+      "chars": 11978,
+      "sha": "80f77df9118b7538c13d48aaff831a4e12a52c16"
+    },
+    {
+      "path": "src/Data/Uniques/helmet.lua",
+      "chars": 16775,
+      "sha": "377d7623d1e9c9bfb5538c753a74fce3e789dcf8"
+    },
+    {
+      "path": "src/Data/Bases/helmet.lua",
+      "chars": 105422,
+      "sha": "cc8116c4e8c2cfedca1e93ac77edb9b431ea4588"
+    },
+    {
+      "path": "src/Data/Bases/body.lua",
+      "chars": 173504,
+      "sha": "4424893848d7e15d33ba0bf5ddb4fe3d29a89d98"
+    },
+    {
+      "path": "src/Data/Uniques/quiver.lua",
+      "chars": 3148,
+      "sha": "cdaf492c81aa76127d9c99a475bb60881058a56d"
+    },
+    {
+      "path": "src/Data/Bases/boots.lua",
+      "chars": 76760,
+      "sha": "7d51d344e109944adc8fba60229d902973143af3"
+    },
+    {
+      "path": "src/Data/Bases/quiver.lua",
+      "chars": 3110,
+      "sha": "fe02077ce08ee2ab9bfdcfba10d1e66aa565602d"
+    },
+    {
+      "path": "src/Data/Bases/shield.lua",
+      "chars": 102088,
+      "sha": "7406f34d94cf287cdb964bf64dd0a21255c7fad3"
+    },
+    {
+      "path": "src/Data/Uniques/boots.lua",
+      "chars": 8092,
+      "sha": "29e5c32f9ed91fb5ef4304e977cca9d5107bdc21"
+    },
+    {
+      "path": "src/Data/Uniques/amulet.lua",
+      "chars": 9761,
+      "sha": "f7d21f9e163430fa3671b3851cdedb1daf4417ec"
+    },
+    {
+      "path": "src/Data/Bases/amulet.lua",
+      "chars": 11717,
+      "sha": "a35516bbefdc335e718613bb99ffb38a3d9b3a23"
+    },
+    {
+      "path": "src/Data/Uniques/shield.lua",
+      "chars": 12511,
+      "sha": "ce6db1a1d2d66b15cfbe015769e3b9f6f2b407a3"
+    },
+    {
+      "path": "src/Data/Bases/belt.lua",
+      "chars": 8214,
+      "sha": "9c23e0c1467e4e330cffbd132bd669611973f2c4"
+    },
+    {
+      "path": "src/Data/Uniques/flask.lua",
+      "chars": 5366,
+      "sha": "45b48a490d008a2c4e2112fdc1d89b16a8751eda"
+    },
+    {
+      "path": "src/Data/Uniques/jewel.lua",
+      "chars": 3938,
+      "sha": "5a9667e37be3ef6277fd50caff147e3d97e6808f"
+    },
+    {
+      "path": "src/Data/Bases/flask.lua",
+      "chars": 11201,
+      "sha": "034be5d39ac44300846c279a0f4de4755350b90d"
+    },
+    {
+      "path": "src/Data/Uniques/ring.lua",
+      "chars": 14756,
+      "sha": "c511da221459fcbb17ba3fd55179316e2daeaf82"
+    },
+    {
+      "path": "src/Data/Bases/jewel.lua",
+      "chars": 2341,
+      "sha": "7aace4248c5d5168535ae03d1878c84840fd5efd"
+    },
+    {
+      "path": "src/Data/Uniques/belt.lua",
+      "chars": 8506,
+      "sha": "05fbca7c0c00748a71e650fcf2ad2e2d939b3ab2"
+    },
+    {
+      "path": "src/Data/Bases/ring.lua",
+      "chars": 9615,
+      "sha": "1e5c90f1cc9f6278578b14798c1bac1e703ed915"
+    },
+    {
+      "path": "src/Data/Uniques/incursionlimb.lua",
+      "chars": 71,
+      "sha": "9bbfb09533254a2fa3892fd7164dfd824399f4c2"
+    },
+    {
+      "path": "src/Data/Uniques/Special/Generated.lua",
+      "chars": 10163,
+      "sha": "f1806fbe9d94507e17667cc064ebc7345354c7f4"
+    },
+    {
+      "path": "src/Data/Bases/incursionlimb.lua",
+      "chars": 3434,
+      "sha": "d40421a800130dcef64d668ad5d31dc2ae38c14a"
+    },
+    {
+      "path": "src/Data/Uniques/Special/New.lua",
+      "chars": 110,
+      "sha": "14948a716a98e093b353e3cdbded59cd3c3dc10b"
+    },
+    {
+      "path": "src/Data/Uniques/traptool.lua",
+      "chars": 70,
+      "sha": "3457b32ea0050a8aedbc2b689ece515bf224ad0f"
+    },
+    {
+      "path": "src/Data/Bases/traptool.lua",
+      "chars": 11885,
+      "sha": "0da9bef62c28443b400c9dbea56afc6e02bba837"
+    },
+    {
+      "path": "src/Modules/CalcDefence.lua",
+      "sha": "a6d4c381bba3d2a85030088a6d03c15313734afa"
+    },
+    {
+      "path": "src/Modules/CalcOffence.lua",
+      "sha": "135828ef01d7b9990002bf3ff122c6283d0eab18"
+    },
+    {
+      "path": "src/Modules/CalcSetup.lua",
+      "sha": "c6bfef6b6a1e3349d7944db4ce2d45a6dc1cfacc"
+    },
+    {
+      "path": "src/Modules/CalcPerform.lua",
+      "sha": "3f658981d5523b43b709b79429a9ec1dfe39b7d5"
+    },
+    {
+      "path": "src/Data/Bases/spear.lua",
+      "sha": "c63180fbf1cc5d7a8fbb0a3398a887ef430f2d17"
+    }
+  ],
+  "notes": [
+    "Source file fingerprints only. No raw files included; index is a derived screening dataset. Unique items' historical variants and generated special items require availability checks.",
+    "Retrieved as individual files; full repository and LuaJIT engine not installed."
+  ],
+  "numericAnalysis": {
+    "codeSources": [
+      "src/Modules/CalcTools.lua",
+      "src/Modules/CalcActiveSkill.lua",
+      "src/Modules/CalcOffence.lua",
+      "src/Data/Misc.lua"
+    ],
+    "hotfixOfficial": "https://pathofexile2.com/community/post/12865",
+    "hotfixTextMirror": "https://titanquisitor.com/2026/12/16/path-of-exile-2-update-1-0-0c-patch-notes/",
+    "snapshotWarning": "Not a complete 1.0.0c data refresh; selective manual checks."
+  },
+  "dev04": {
+    "official_future_changes": "https://pathofexile2.com/community/post/11223/comment/15475",
+    "gear": "Selected base/mod/gem records in gear_data.json derived from PoB v0.26.0. Quest rewards definition partly stale; campaign rewards assumptions documented in DEV0.4_ANALYSIS_RU.md. New trap changes announced 16 Dec excluded from current combat math."
+  },
+  "dev05": {
+    "sources": [
+      "https://poe2db.tw/us/Stormblast_Bolts",
+      "https://poe2db.tw/us/Galvanic_Rounds",
+      "https://poe2db.tw/us/Explosive_Shot",
+      "https://poe2db.tw/us/Storm_Lance",
+      "https://poe2db.tw/us/Stormweaver",
+      "https://poe2db.tw/us/Combat_Frenzy",
+      "https://www.poe2wiki.net/wiki/Shock",
+      "https://poe2db.tw/us/Blade_Vortex",
+      "https://poe2db.tw/us/Whirling_Blades",
+      "https://poe2db.tw/us/Impale",
+      "https://poe2db.tw/us/Excision",
+      "https://poe2db.tw/us/Witchhunter",
+      "https://poe2db.tw/us/Concentration",
+      "https://poe2db.tw/us/Decimating_Strike"
+    ],
+    "snapshot_disagreement": "Stormblast 347% vs patch history 632%, Galvanic 109% vs 190% at level 20; table+PoB numeric baseline used, not patch prose. Pending in-game verify.",
+    "ordinary_asc": "26 standard roots; 27 catalog rows includes alternate Abyssal Lich. Dynamic branch selections not enumerated."
+  },
+  "dev07": {
+    "source": "See DEV0.7_ANALYSIS_RU.md, §5.",
+    "trap_limit_mod": "src/Data/ModItem.lua, TrapGlobalLimit1 / TrapGlobalLimit2; ilvl50/70",
+    "market_snapshot": "17 Dec 2026 10:00 UTC, Greater 3.38 EX, Perfect 191 EX",
+    "candidate_count": 8520,
+    "sensitivity_count": 5616,
+    "snapshot_warning": "No live client data; conditional overlaps and cooldowns, future trap changes excluded."
+  },
+  "dev08": {
+    "source": "See DEV0.8_ANALYSIS_RU.md",
+    "data_tag": "v0.26.0",
+    "files": {
+      "src/Data/Bases/staff.lua": "d4eadea566595008951691d31940be74d1f16c9f",
+      "src/Data/Bases/wand.lua": "02783d547c7220db472c2b94429769c403cfd047",
+      "src/Data/Bases/focus.lua": "35ef73bf5d8c4eef70002ddb85fd0e7003b5df6c",
+      "src/Data/ModItem.lua": "3cfb0828bc15c19613de0aaa78da9dcadbdb57a5",
+      "src/Modules/CalcOffence.lua": "135828ef01d7b9990002bf3ff122c6283d0eab18"
+    },
+    "crit_note": "Inevitable critical hits penalty accumulates additively per reroll (PoB lines 4072–4097).",
+    "ordinary_pool": "Exclude Genesis-tree-only affixes.",
+    "market_snapshot": "17 Dec 2026 10:00 UTC, Greater 3.38 EX, Perfect 191 EX, uncut lv19 25.2 EX, lv20 2.81 Divine"
+  },
+  "dev09": {
+    "source": "DEV0.9_ANALYSIS_RU.md",
+    "data_tag": "v0.26.0",
+    "files": {
+      "src/Data/Bases/bow.lua": "eb91bbece797770bd850f7edef3aed52498e0578",
+      "src/Data/Bases/quiver.lua": "fe02077ce08ee2ab9bfdcfba10d1e66aa565602d",
+      "src/Data/Bases/sceptre.lua": "784306b13e97a0b67ca1435e252b7a6af092614c",
+      "src/Data/ModItem.lua": "3cfb0828bc15c19613de0aaa78da9dcadbdb57a5",
+      "src/Data/Minions.lua": "d437060f3b3b9aaa44e3be7d68752467eb821848",
+      "src/Data/Misc.lua": "09c292a24e8997ab75a8ccc764d563858cbe6d38"
+    },
+    "screened_configurations": 28650,
+    "sensitivity_and_bounds": 3388,
+    "tests": 85,
+    "coverage": "Poison, baseline skeletons, Siege Ballista, Spell Totem resource bounds, Twister; no live client or current rare prices"
+  },
+  "dev10": {
+    "source": "DEV0.10_ANALYSIS_RU.md",
+    "data_tag": "v0.26.0",
+    "scenario_count": 460,
+    "timed_trials": 5520,
+    "decay_bounds": 60,
+    "main_configurations": 40,
+    "upgrade_configurations": 32,
+    "tests": 100,
+    "market_snapshot": "17 Dec 2026 10:00 UTC earlier snapshot; Oisin ~7.9 Ex 17 Dec separate day observation",
+    "warning": "No verified rare gear listings or game-client benchmarks; stage-relative 165 proxy points, missing 25 equipment availability."
+  },
+  "dev11": {
+    "source": "DEV0.11_ANALYSIS_RU.md",
+    "data_tag": "v0.26.0 + external PoE2DB descriptions checked 17 Dec 2026",
+    "screen_counts": {
+      "weapon": 14400,
+      "support": 667,
+      "tree": 1119,
+      "gear": 579
+    },
+    "finalists": 8,
+    "holdout_ordinary_trials": 1536,
+    "sensitivity_trials": 672,
+    "special_and_gal_trials": 864,
+    "tests": 115,
+    "warning": "No client or rare-market validation; coefficient discrepancy handled conservatively, special base excluded from ordinary ranking.",
+    "external_special_base": "https://poe2db.tw/us/Runemastered_Dyad_Crossbow"
+  },
+  "dev12": {
+    "scope": "Broad structural coverage, ordinary weapon affix screen, connected heuristic routing and finite mechanic bounds; not full DPS or rankings",
+    "normalized_data": [
+      "dev12_weapon_catalog.json",
+      "dev12_weapon_mods.json"
+    ],
+    "preserved_pob_ref": "v0.26.0",
+    "outputs": [
+      "coverage_DEV0.12.json",
+      "coverage_queue_DEV0.12.csv",
+      "weapon_screen_DEV0.12.json",
+      "routes_DEV0.12.json",
+      "synergy_bounds_DEV0.12.json"
+    ],
+    "skill_text_checks": [
+      "https://poe2db.tw/us/Pestilent_Volley",
+      "https://poe2db.tw/us/Blade_Vortex",
+      "https://poe2db.tw/Ruptured_Bleeding",
+      "https://poe2db.tw/us/Walking_Calamity"
+    ],
+    "tests": 133
+  }
+}

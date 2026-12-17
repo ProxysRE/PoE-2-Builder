@@ -1,0 +1,60 @@
+# DEV0.3 — от числового скрининга к пяти эндгейм-конфигурациям
+Срез 17.12.2026, релиз 1.0.0, частичная сверка 1.0.0c. Не готовые импортируемые PoB-билды. Цель: босс 60, зачистка 60, доступность 25, удобство 25, защита 20. Приоритет — эффективность после актов, с доступного редкого оружия до дорогого. Ниже не присваиваются мнимые оценки из 190 — пока отсутствуют измерения по каждому критерию.
+
+## Что сделано
+* Дерево GGG с классоспецифическими заменами узлов в tree_meta.json. Генератор tree_plan.py формирует вложенные связные последовательности на 98, 108, 113 очков (уровни 75,85,90 при 24 квестовых дополнительных очках). 5 профилей, 15 маршрутов. Это эвристический жадный поиск, не глобальная оптимизация, не доказанная достижимость всех требований к атрибутам. Исключены masteries, keystones и special/unlock nodes. Фактический уровень, доступность камней и экипировку нужно проверить отдельно. Попутные узлы не обязательно полезны. Варианты классов отражены в allocation_ids.
+* build_configs.json: четыре конфигурации Shadow, 20 групп поддержки, 8 очков восхождения каждая, ID вариантов, примеры редких оружий из диапазонов PoB v0.26.0. Поддержка проверена на типах навыков, семействе и количестве сокетов, не на реальном клиенте. Разные группы — альтернативы, не утверждение, что всё можно вставить одновременно.
+* weapon_affixes.json: 65 избранных аффиксов из src/Data/ModItem.lua, сохранены группы, уровни, веса/теги. Значение min_affix_item_level не является требуемым уровнем базы. Masterwork Trap требует lvl 78. Не проведён полный аудит пула предметных модов, цены неизвестны. Для ловушек теги two_hand_weapon подтверждены базой данных; редкие предметы с этими сочетаниями пока пример, а не проверенный лот.
+* extended_scenarios.json: 96 условных сценариев и числовые допущения. amazon_crossbow.json: ещё 54 сценария дебаффа и 60 комбинаций префиксов, плюс 4 группы поддержки, 8 очков Amazon. Всего 150 сценариев и 60 комбинаций префиксов.
+* 28 автоматических тестов. Только проверка числовой/структурной модели, не проверка игрового поведения.
+
+## Главный кандидат — Shadow / Infiltrator, Poison Trap + Fire Trap + Izaro's Prototype
+Не просто poison DoT. Poison Trap оставляет горючий газ, а при детонации имеет отдельный высокий hit (634% оружия на L20, 100% конверсия физического урона в огонь). Fire Trap — Detonator, 398% на L20, сама конвертирует физику в огонь. Izaro удерживает hazards, пульсом триггерит и перевзводит, с 30% less damage. Базовый период 2.5 s; в модели 38% глобального CDR из ascendancy + 40% поддержкой самого Izaro + 15% деревом = 1.295 s; локальный CDR броска в это число не входит.
+Ascendancy Labyrinth -> Grand Heist (Izaro variant 42117), Expert Planning, Leave No Trace. Leave No Trace добавляет 20% more к взрыву уже существующего непостоянного огненного эффекта при выполнении условий; считать это лишь условием модели. Проверить порядок и реальные теги газового взрыва.
+Дерево: Clever Construction (+1 global trap limit и +1 level trap), Engineering Enigma (+1 use), Catalytic Trigger (восстановление при убийстве цели с ailment — не на одиночной цели), Escalating Mayhem. На 113 очках 21 notable, 32 generic attribute nodes.
+Оружие Masterwork Trap (+1 limit) даёт условный лимит 5+1+1=7 одновременно. Ранняя подходящая база Refined Trap lvl61. Примеры: физический % и плоская физика; +4 trap gem levels на ilvl55 / +5 на ilvl81; скорость; 24–31% local throwing cooldown recovery на ilvl66 / 32–38% на ilvl80. Проверять уровень самой базы и требования Dex/Int.
+Зачистка: Weaver's Trap с Poison Trap, Fire Trap, Elemental Armament II, Cooldown Recovery II, Fire Attunement при пяти сокетах (2 active + 3 support). Дешёвый вариант с одним-двумя support в 3/4 сокетах. Weaver бросает доступные ловушки, но не гарантирует порядок срабатывания под внешним Izaro. Для испытания на боссах ставить Poison до Fire вручную. Тест 5 Poison + 2 Fire (пятая Poison может потребовать ожидания recharge); затем 6+1 против 4+2. При необходимости подбирать реальный порядок отдельно.
+Альтернативная база для карт: Amphora Trap, Release Toxins — встроенный эффект, срабатывающий перед trap того же сета (data flag). 490% на L20, 4s CDR; проверить, взрывает ли Fire Trap этот газ автоматически и сколько раз (теоретически 4.9*1.2+3.98=9.86 W за пару попаданий). Не считать гарантированным и не подменять им Masterwork в boss model. Heavy Trap имеет собственный 4s rearm; не считать, что Izaro обходит его. Mechanised Trap — больше stored uses, меньше trap limit.
+Пример L23 (камень18 +4 оружие +1 дерево), W=192.585 среднего физического оружейного попадания, с двумя предположительно применимыми огненными support (1.25*1.25), 80% условной активности: 0/1/2/5 взрывов газа в цель при 5+2 = 6.525/12.759/18.992/37.693 W/s. Считаем оба direct Fire Trap hits. Это не DPS персонажа и не прогноз фактического overlap; при одной общей облачной области многократное перекрытие может быть невозможно. Мана мета-умения ~82 за пару ДО множителей поддержки; локальное recovery только для броска (1.247 s Poison, 2.495 s Fire при иллюстративных 140.5% CDR), важно проверить заполнение/замену ловушек и ману на карте. Izaro стоит 10s до модификаторов длительности, требует перестановок.
+Шанс критов не основной масштабировщик, не считаем гарантированные криты.
+
+## Альтернатива — Infiltrator / Shrapnel + Freezing + Concussive
+Maligaro's Workshop вместо Leave No Trace. Shrapnel Trap накладывает 5 Impales за попадание с повышенной величиной; Freezing Trap извлекает Impale и может запускать отдельные Ice Fragments. Concussive Trap деревом/качеством проверять на длительных целях, ледяной взрыв при снятии Freeze имеет 1217% на lvl20. Specialty Sapper позволяет дополнительно потребить Freeze, наложенную Hazards; Avalanche +1 projectile для Fragment skills. Отдельная стадия: 1 Shrapnel + 4 Freezing + 2 Concussive. Spectral Impale считать 30% от premitigate physical hit, 150% more величины Shrapnel; максимум 20, при извлечении 60% extra unscalable Chaos, не применять повторно глобальные множители. Не считать Neurotoxin/Poison (разногласие тултипов и stat data).
+С 80% активности, L23 и 93% CDR:
+* без вторичных попаданий, извлечений и ледяных взрывов: 7.13 W/s без support, 8.28 с выбранными;
+* 2 small explosions, 2 fragment hits, 2 извлечения, 0 ice blast: 10.44 / 12.50 W/s;
+* 6 small hits, 1 ice blast, 3 fragment hits и 3 извлечения: 19.57 / 23.95 W/s;
+* 8 small hits, 2 ice blast, 6 fragment hits, 5 извлечений: 30.58 / 37.80 W/s.
+Это условные counts, НЕ факт повторной заморозки босса или попадания осколками. Модель stage0 предполагает support 25% more elemental для холодных компонентов и 30% more physical для Shrapnel/его хранения. Не включены Cold Attunement, crit, дальность, шансы статусов, неизвестная фактическая зависимость уровня встроенного Shrapnel Trap от +level, разное число попаданий. Сравнение fire/frost только ориентир. Weaver Freezing+Concussive для карт, Shrapnel отдельно.
+ 
+## Остальные три кандидата
+Spearfield + Izaro: Heavy Swing, Brutality II, Magnified Area II; advanced Pure Brutality/Pursuit III если надежно прокает projectile hit. Pursuit III 35% more melee, не приписывать постоянный uptime. На L21, 93% CDR, 80% uptime, 3/5/10 попаданий на пульс = 5.008/8.346/16.692 W/s при 35% и 30% more условных support. Clear Glacial Lance, Combat Frenzy 6.1s recovery (не бесконечные Frenzy), Sniper's Mark зависит от крита. Stolen Sight бонусы только при blind. При смене Magnified Area на Concentrated Area дополнительный hit multiplier не компенсирует падение числа попаданий более ~23%.
+Gas Arrow + Leave No Trace: огонь и физика оружия, 1.2s на детонацию и L21, 80% uptime. 1 облако без мультишота 7.513 W/s; Multishot II с 1/2/3 реально попавшими облаками 5.150/10.300/15.450. Не считать сам факт 3 projectiles тройным дамагом. Fireball низкого уровня — отдельная проверяемая детонация. Birth of Fury Flamewalker имеет Persistent tag, поэтому его взаимодействие с Leave No Trace требует проверки. Также такая общая идея уже встречается в публичных билдах, не претензия на уникальность; расчёты здесь из данных механик, не из готового гайда.
+Amazon / crossbow: Penetrate прибавляет физику =25% локальной Accuracy оружия, не умножать её на local phys%; Critical Strike конвертирует 25% излишка chance to hit сверх 100% в крит, без гарантии crit cap. Вариант asc: оба этих notable, Predatory Instinct, In for the Kill; последние только при открытой слабости.
+Intricate Crossbow топовые illustrative mid rolls: local %phys, flat phys, pure accuracy = 499.43 среднего физического попадания с Penetrate; local %phys, flat phys, hybrid %phys/acc =494.16. Без утверждения цены/доступности трёх топ-префиксов. На слабых illustrative mid inputs — 318.50 vs 314.75. Дешевизна accuracy не измерялась. Дерево Huntress, Specialised Shots, Rapid Reload, Full Salvo (условные бонусы Full Salvo НЕ учтены), 100% increased reload speed, 113 очков. Armour Piercing Rounds -> High Velocity Rounds (HVR, 580% vs Fully Broken Armour L20) -> Rapid Shot (94% на hit, 550% base attack speed, магазин 100, 60% phys to fire). Riven Armour сохраняет 5% premit physical hit и добавляет неизменяемую физическую прибавку к следующим attack hits. В 10s условном окне (фактическая длительность зависит от Full Armour Break), 1.3 HVR множителе, 1/2/3s подготовке, при базовом APS и 100% reload speed — прирост коэффициента относительно Rapid Shot без setup ~27/20/11%. Прямой урон подготовки, heat spending, изменение armor и скорость от дерева не включены, полные магазины на старте цикла — оптимизация. Нельзя считать 5% добавки повторно умножаемой. Зачистка через Galvanic Rounds гипотеза, проверить shock и цепи. При стабильном hit данный вариант проще моделировать, однако многокнопочный боссинг может не понравиться.
+Brinerot пересчитан с лимитом 10 hit и развёртыванием раз в 6s: 3.12 W/s для одной независимой дуги, 6.23 для двух вместо мгновенного 12.47/24.93. Если восстановление/расход durability не так работает, нужна другая модель; отложить.
+
+## Решение для следующего этапа
+Первая проверка Fire/Poison/Izaro — имеет лучший перспективный баланс простоты зачистки, скорости и потолка boss damage при умеренных требованиях к редкому оружию. Это приоритет исследования, а НЕ доказанный победитель. Провал при overlap=0 и медленном перевзводе может свести преимущество на нет. Frost — конкурент, но зависит от Freeze и порядка извлечения; Amazon — контроль низкой зависимости от перекрытия. Spear и Gas Bow сохраняются.
+1. Получить или запустить PoB 0.26+ с точным релизным деревом, собрать в нём два trap и Amazon с экипировкой, проверить legal affix pool, требования, effective hit/crit, EHP, resistances, ману (на target boss), физику/конверсию.
+2. Полевой тест на дешёвой базе: один Fire и один Poison trap, затем 2/3/5 Poison; порядок установки, величина delta одного пульса, rearm после пульса, поведение газа; сравнить Weaver и отдельный бросок. Frost — тест 1/2 freeze consumption, extraction count, fragment hits и время до freeze на boss.
+3. Подобрать одинаковые ценовые корзины из актуального рынка (не запрашиваем цены, пока не знаем league и platform точно), снять время зачистки T15, boss TTK, расход маны, жизнестойкость, количество кнопок. Только затем присвоить баллы по весам.
+4. Финал: проверенные деревья под lvl75/85/90/95, бюджетная/средняя/дорогая экипировка, камни и ротации, экспорт PoB. 
+## Источники
+Оригинальный PoB v0.26.0: https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/v0.26.0
+Дерево: https://github.com/grindinggear/poe2-skilltree-export/tree/1.0.0
+https://poe2db.tw/us/Izaros_Prototype
+https://poe2db.tw/us/Poison_Trap
+https://poe2db.tw/us/Fire_Trap
+https://poe2db.tw/us/Traps
+https://poe2db.tw/us/Freezing_Trap
+https://poe2db.tw/us/Shrapnel_Trap
+https://poe2db.tw/us/Concussive_Trap
+https://poe2db.tw/us/Weavers_Trap
+https://poe2db.tw/us/Rearming_Hazards
+https://poe2db.tw/us/Clever_Construction
+https://poe2db.tw/Crossbows
+https://poe2db.tw/us/Riven_Armour
+https://poe2db.tw/us/High_Velocity_Rounds
+https://poe2db.tw/us/Rapid_Shot
+https://poe2db.tw/us/Ascendancy_class

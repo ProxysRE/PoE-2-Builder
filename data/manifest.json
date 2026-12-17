@@ -1,0 +1,434 @@
+{
+  "version": "DEV0.12",
+  "source_commit": "8a26fae8fdb6fe04d3464d1c4fea45fe74ed5486",
+  "packs": [
+    {
+      "name": "baseline",
+      "sha256": "13149d5e371bd03d32bc962f2aacaabdc299040aba4bef296a3a80f6e3c851b1",
+      "size": 3214953,
+      "parts": [
+        {
+          "path": "data/baseline.zip.part000",
+          "size": 262144,
+          "sha256": "95f7eeecb9fb8d0dc61ebd35eb372645fa13fe265c1e788de0dd92af3e30f613"
+        },
+        {
+          "path": "data/baseline.zip.part001",
+          "size": 262144,
+          "sha256": "af3f331438dec60c02efccf52318934478b73a7efcf6d198d0ca98081cb2bb89"
+        },
+        {
+          "path": "data/baseline.zip.part002",
+          "size": 262144,
+          "sha256": "78bf1b6263c192312c4ecbe2103b0146867cc1c413038718d704b30acd21fb00"
+        },
+        {
+          "path": "data/baseline.zip.part003",
+          "size": 262144,
+          "sha256": "860ab7f2cca6bd614dd80617c0e69571bf4fec6d7817bb4a70318d82c3922a7a"
+        },
+        {
+          "path": "data/baseline.zip.part004",
+          "size": 262144,
+          "sha256": "ea44e0a2f6861b2f8ee155f7fc956dfa14ccc59f5b9548f2a9b9e0e31805a5b9"
+        },
+        {
+          "path": "data/baseline.zip.part005",
+          "size": 262144,
+          "sha256": "7a11da5b441f1d79ab9299049609b5f160bb922fdf703610ac5d44cda89454fe"
+        },
+        {
+          "path": "data/baseline.zip.part006",
+          "size": 262144,
+          "sha256": "def0962dad9bd13f10916b4e004e59719f496bb6217198a99b5270bc137ecd1b"
+        },
+        {
+          "path": "data/baseline.zip.part007",
+          "size": 262144,
+          "sha256": "f3ef471d874a75575a8be31c486205c25db6a6403455fc0c31231e86751170d8"
+        },
+        {
+          "path": "data/baseline.zip.part008",
+          "size": 262144,
+          "sha256": "a1ec46622e8decc1543df80524722092fde722d6c15313e6ea8aad53e44d671d"
+        },
+        {
+          "path": "data/baseline.zip.part009",
+          "size": 262144,
+          "sha256": "bced7899947b6510c4284e8a286e3528348603f1c94e9f89023a298c5b0bc27c"
+        },
+        {
+          "path": "data/baseline.zip.part010",
+          "size": 262144,
+          "sha256": "0d599f513b8482ccbeaac407fc010a73543e745a701605edbfcbe2cf76ccf33a"
+        },
+        {
+          "path": "data/baseline.zip.part011",
+          "size": 262144,
+          "sha256": "61b5bea8b1ea999f862a1c81a11e07760d527f7d587799a385d3a1b910144f91"
+        },
+        {
+          "path": "data/baseline.zip.part012",
+          "size": 69225,
+          "sha256": "9c2ec1767fc468a754603d11f023402f7406b7e6841f423e0803a2e3847442c1"
+        }
+      ],
+      "files": [
+        {
+          "name": "amazon_crossbow.json",
+          "sha256": "0391d4d0d0200b6503cb82be590bfb1331d2266569ce171056ffc4b8e5cab5d7"
+        },
+        {
+          "name": "amazon_results.txt",
+          "sha256": "8e6231ca2e6d8ef48cca55f41055ac06415bb211b49188c5b5a748ac77f55944"
+        },
+        {
+          "name": "ascendancy_routes.json",
+          "sha256": "3a28c07b2da966272a0f80f7eb8bc719ba3ea947f63cdaf9697d92f853dfe672"
+        },
+        {
+          "name": "build_configs.json",
+          "sha256": "9f4048a88c81140fedf8354ca40caba19fa4ababb34f2565292c1bde3a081b29"
+        },
+        {
+          "name": "candidate_scenarios.json",
+          "sha256": "28edec35cc2fc5c60d76451250073216b6afd0cc17e7f6d02cbc84116cf2bc0f"
+        },
+        {
+          "name": "caster_budget_DEV0.8.txt",
+          "sha256": "90d187f71311f06b299569b46928eb4f72749aacd8e758e6a418823cea8bbc97"
+        },
+        {
+          "name": "caster_gear_data.json",
+          "sha256": "7596fa5163b0598225587a18f1567f306974b5fbc617636355754ae7c630a11a"
+        },
+        {
+          "name": "caster_refine_DEV0.8.txt",
+          "sha256": "2990f41f602a5be457983f3b3c45a45deb22a554bb2542a0cf0fc42ad6902511"
+        },
+        {
+          "name": "caster_routes.json",
+          "sha256": "122589c22040291c1be189687133cd93ed830bae5032b495445ad2d7c1027f35"
+        },
+        {
+          "name": "caster_screen_DEV0.8.txt",
+          "sha256": "52fae621d35c9f0118cda550503ac2a835897b3815c5859afe24abb72b6fa8d9"
+        },
+        {
+          "name": "combat_scenarios_DEV0.4.json",
+          "sha256": "45742eb606bbb3ff2c9056b965a291ab55ebce6c04a58cd08f46140e35c089eb"
+        },
+        {
+          "name": "comparison_DEV0.10.json",
+          "sha256": "b953c3283b0607fd880429a7963373c091315ea0048d107587af30d5e05c1ecf"
+        },
+        {
+          "name": "comparison_DEV0.6.json",
+          "sha256": "0189a038d7559550c0660ca7009d6ccf1cb8dc5008df2402265280a292f74b53"
+        },
+        {
+          "name": "comparison_DEV0.7.json",
+          "sha256": "4347525deddfe0cbfaf888ab2acd89bf555406487166e498c96842cb0c8a3c17"
+        },
+        {
+          "name": "comparison_DEV0.8.json",
+          "sha256": "5a665de79b6b671bddd6999bac9b0b134b93d734816696685e4541b4e8680d0d"
+        },
+        {
+          "name": "comparison_minion_DEV0.9.json",
+          "sha256": "36cb138d990d23f1cbd75c09ca47ed2a45be2565e6d2e3461a9a0c1bff00a5f0"
+        },
+        {
+          "name": "comparison_poison_DEV0.9.json",
+          "sha256": "04c032d9bcdfb68206baa73380d260be7b12ea05d3eec7307443aac70c9ca72d"
+        },
+        {
+          "name": "comparison_totem_DEV0.9.json",
+          "sha256": "505abf736833ca2fb26682e0db8606f9c18583bdcc93612f60d1d718322dbe40"
+        },
+        {
+          "name": "comparison_wind_DEV0.9.json",
+          "sha256": "2484471dcc1933e5e46921655b3f0ea0994cb072cbc732187bf1e34c81db12dd"
+        },
+        {
+          "name": "crossbow_ladder_DEV0.10.json",
+          "sha256": "d38475aeb970ba2387af4e03d27fd4e48ce1811288fbe7513e5b2f6144982aad"
+        },
+        {
+          "name": "crossbow_ladder_DEV0.10.txt",
+          "sha256": "6cc2cb172cd83b902f85f698e56fcf3308e38f2cf53a6cffeba2d5830c9f49de"
+        },
+        {
+          "name": "crossbow_refinement_DEV0.11.json",
+          "sha256": "8fc2c048b6add98b75f19d20124e681e69a24442cf49a2c02eb93b64aee41e9f"
+        },
+        {
+          "name": "crossclass_results.txt",
+          "sha256": "3c72060cb60c9504315ee8f7cba1c678497b6f2a67944bf6bab8328b1e1d1f3c"
+        },
+        {
+          "name": "crossclass_routes.json",
+          "sha256": "a504e908ebe0bf36d11558783094f9a256a8dcaab6845249bd80d9217b89950a"
+        },
+        {
+          "name": "crossclass_routes_free.json",
+          "sha256": "edcda597632128dee37a5cc448bc5225eb76e09a056adcfbb17b3328af1447a6"
+        },
+        {
+          "name": "dev09_data.json",
+          "sha256": "28cd8a167e487201c7cb263fecf85ee64611bdf8db0a072bb8260bc3e2479824"
+        },
+        {
+          "name": "dev09_routes.json",
+          "sha256": "35ba9770f28acc394e6a18d5751b83b34718b7ed1e116762ffcc0e10aa56a3d3"
+        },
+        {
+          "name": "dev09_routes_results.txt",
+          "sha256": "2f3b56b01e98dc30911e3544d8af2dcd92ada8ee8dd4a14ce860811fecdf6484"
+        },
+        {
+          "name": "direct_pairs.csv",
+          "sha256": "0a380136545da7029be02303f583992aa0d72883af36d04c04523054c8d4a7ce"
+        },
+        {
+          "name": "extended_scenarios.json",
+          "sha256": "053cc5126b4f97f46513341cb110a511794d395f0345e88287e5fc75f7e09fcd"
+        },
+        {
+          "name": "finite_caster_checks_DEV0.8.json",
+          "sha256": "dd882f3c8f9b2d77e0164d4dd342ac1c9d6aa4036b99d5a1aacbc07090923518"
+        },
+        {
+          "name": "gear_data.json",
+          "sha256": "cd49c04391ed154c0e12de72f14816fa107103490dcf05d1ace9b919aa8d9ad9"
+        },
+        {
+          "name": "gear_loadouts.json",
+          "sha256": "901a1b6719ff05127e3b319f6d548c3b3ec60966deaf87f5cec24d3d41661f08"
+        },
+        {
+          "name": "hypotheses_results.json",
+          "sha256": "68c6981caa1b9107a643d3e88f2c1c8fe729c97cad08610ea87ddbe238fd6207"
+        },
+        {
+          "name": "index.json",
+          "sha256": "84a59110ce29cb4b691f3ecb0213a8d41e303c0c6389cd82b508ef656410d417"
+        },
+        {
+          "name": "mechanic_watchlist.json",
+          "sha256": "2ea6e9ec4b400d7e10cba11e1e3830e3574970ca899040243e5371fad453b2c6"
+        },
+        {
+          "name": "mechanics_DEV0.5.json",
+          "sha256": "9643c6fd8ec2811920fb59312dc2a2c667f1a6e06e87dfe0d9d9f4f65b4b0405"
+        },
+        {
+          "name": "mechanics_DEV0.5_results.txt",
+          "sha256": "557f55c367c9a18cb99fb3a262b30d5a7125ddbf0de4e71af73a888615d51468"
+        },
+        {
+          "name": "minion_screen_DEV0.9.txt",
+          "sha256": "13cc58a5b555bdaeeb0d674c202242c7059ba508eb9b675140de89288e65391d"
+        },
+        {
+          "name": "numeric_modes.jsonl",
+          "sha256": "c60d834a181a10879e40a9594f5581ff040b4307c06ee596ad0b52a12a1ca584"
+        },
+        {
+          "name": "oracle_budget_DEV0.8.json",
+          "sha256": "5172d97c196cf945c4474e1b51735c5a91dfe513420dacec5704d22375c47204"
+        },
+        {
+          "name": "oracle_refinement_DEV0.8.json",
+          "sha256": "f8f88a0b8adab9b3635ec386f18c73950fb6a6c9d6b10b6975da2f4132674135"
+        },
+        {
+          "name": "poison_screen_DEV0.9.txt",
+          "sha256": "786bab8af56426dbe44360364bdd313e304768282b1f3354920f9e5cd86aebc0"
+        },
+        {
+          "name": "ranking_DEV0.10.json",
+          "sha256": "e4e58e493ae10158961e140fe2b6071339dc173819d51bd7915d5ce1807cdcf6"
+        },
+        {
+          "name": "ranking_DEV0.11.json",
+          "sha256": "2bdb577b63b59df13537d71be66dd6fff57aa1bdd4c802236c5a7c8bd48b17a1"
+        },
+        {
+          "name": "ranking_screen_DEV0.10.txt",
+          "sha256": "02ea315324a7f47070f74a5f09ce5b00a5831b0263194ec4cfd2a69fcef33538"
+        },
+        {
+          "name": "raw_mode_screen.csv",
+          "sha256": "a321b4203766865b5e73686d1363ef379db47ee285c691400f35ad0677247a5d"
+        },
+        {
+          "name": "screen_DEV0.10.txt",
+          "sha256": "1ec73d331781c0bcfaf41df363ffad9e54a6d8c6dd9b5f06b9ea25774fd783de"
+        },
+        {
+          "name": "screen_DEV0.11.txt",
+          "sha256": "e26f036e23b07dfdc61de00e8b9ef23c1c8da3eee454d3cee0e623331b675d00"
+        },
+        {
+          "name": "screen_numeric_results.txt",
+          "sha256": "76adfd655d4f90849f25eb5aa9d8cc4ecfc30021b20f96127024230e8d75849e"
+        },
+        {
+          "name": "screen_results.json",
+          "sha256": "f981f8038bbe4177929bf6c52e5719793da5b3b38879cb7ed262ee41026445a2"
+        },
+        {
+          "name": "spear_bases.json",
+          "sha256": "c83d81f6ec4cd1a565e4eb780163b306266d28fe7c2749f7767333012c9e5769"
+        },
+        {
+          "name": "special_crossbow_sensitivity_DEV0.11.json",
+          "sha256": "030137fbd5e04f6cceebe2a384cc9ca269930c3ab082c621d50edda766ebcd75"
+        },
+        {
+          "name": "special_screen_DEV0.11.txt",
+          "sha256": "bb3163959abd8c157d260733d73afbb4c4d54169dcb7ae13bf2fe0f7bb89b727"
+        },
+        {
+          "name": "stormweaver_refinement_DEV0.8.json",
+          "sha256": "ab30ee4c0e23dcc538983b5704b9fd377458f9d370a78ea29e88838362263118"
+        },
+        {
+          "name": "test_results_DEV0.10.txt",
+          "sha256": "79f48fb9f8ef921c5c16509105f9022fa3f622ce55c40a7e526ac21e969afabb"
+        },
+        {
+          "name": "test_results_DEV0.11.txt",
+          "sha256": "5f139f47768ca912aa8db06756ecde85445d13b41bf105703805851dc473136f"
+        },
+        {
+          "name": "test_results_DEV0.3.txt",
+          "sha256": "91db95df09db7a698ae157580a24641eb63873d76b8a0504eb9d468517ee5930"
+        },
+        {
+          "name": "test_results_DEV0.4.txt",
+          "sha256": "d0a1ece7e03760c5abd9b8e238bf7092460d70465c0c1158b1563f49eddda971"
+        },
+        {
+          "name": "test_results_DEV0.5.txt",
+          "sha256": "5f08beee028b28ed76f996c04e43ddfa71e00d97ca7f8a6bae699500209e19d8"
+        },
+        {
+          "name": "test_results_DEV0.6.txt",
+          "sha256": "4a7d13a5f916224e260779b595467476ef7f9928759070df90476c225ea51832"
+        },
+        {
+          "name": "test_results_DEV0.7.txt",
+          "sha256": "8e7e8568e0d75869f2cd2875044bcd416de7e770271d12cf41cf5f3a5fcb6a1f"
+        },
+        {
+          "name": "test_results_DEV0.8.txt",
+          "sha256": "a543282a6a8c8c90f7b70a6ab3d8a00d21ee4b20a577daa63dbeab78e2350a19"
+        },
+        {
+          "name": "test_results_DEV0.9.txt",
+          "sha256": "4e4115d2a0241dad2f326a726f2d228f91a1c12a2d55181ee4502584f65a8c86"
+        },
+        {
+          "name": "totem_screen_DEV0.9.txt",
+          "sha256": "412bfc2985e70780f0873e39a8744e8b975cecfd0c4670a7ec72d948b3c5a56c"
+        },
+        {
+          "name": "tree_meta.json",
+          "sha256": "af6e72d9994dc7d8e2fa2572a3083788d0329a9f89ccbc88d5aaa714bf132dc8"
+        },
+        {
+          "name": "tree_plan_results.txt",
+          "sha256": "23ee990828db4f1183102bccf9c112578309c0f9c62fa36100eddd3ff5083024"
+        },
+        {
+          "name": "tree_plans.json",
+          "sha256": "8f3f2f4feaeb679816f04b93ccfc35956fdd035a8d793cb4cdb0c798eeddfd52"
+        },
+        {
+          "name": "weapon_affixes.json",
+          "sha256": "f2052289bbd01978d4569a9dfa8d23324c8a931dba716cf14e0da9c093f34a0d"
+        },
+        {
+          "name": "wind_screen_DEV0.9.txt",
+          "sha256": "b096c86008eaac95fff1362ba812d781753bcd8895ac1ad0b1daaf138c5a41f1"
+        }
+      ]
+    },
+    {
+      "name": "dev012",
+      "sha256": "19f0a7c50ec5de6d6664db51b951bf42217796e7052167353d9d6dc999682851",
+      "size": 807018,
+      "parts": [
+        {
+          "path": "data/dev012.zip.part000",
+          "size": 262144,
+          "sha256": "3f730ef9937b35fb4eedd09eac123fd2b0ecf33a2082e5f579862f5dd44e855c"
+        },
+        {
+          "path": "data/dev012.zip.part001",
+          "size": 262144,
+          "sha256": "4bc086ed4b7e0c0dca81a54b9494e45a9286340451c734c0f7ced70c1214ffbf"
+        },
+        {
+          "path": "data/dev012.zip.part002",
+          "size": 262144,
+          "sha256": "62693049426c235fabc1b4c137ea8d087c5095c220306c9a1860434da67ad25a"
+        },
+        {
+          "path": "data/dev012.zip.part003",
+          "size": 20586,
+          "sha256": "eea0eb4190084b60d011026ba452e870592afdd07789ea3cfaedb908f5e80194"
+        }
+      ],
+      "files": [
+        {
+          "name": "coverage_DEV0.12.json",
+          "sha256": "830de7a07959fb90698beda90ecdef4a7c7204ed171d4e0c6aa9a17fed3c41f1"
+        },
+        {
+          "name": "coverage_DEV0.12.txt",
+          "sha256": "f03bc9a39201218b518c2555428dc35f633afa54076d70e38f8e222c4278a717"
+        },
+        {
+          "name": "coverage_queue_DEV0.12.csv",
+          "sha256": "31dae8c61abb567b5e921f4605f1c47d6ec82d6484c8aeffefe763cdadf41c2b"
+        },
+        {
+          "name": "dev12_weapon_catalog.json",
+          "sha256": "11bf73643dea1118df8bce6604120395d371b3cd68629c5a1b5d462d064dafc2"
+        },
+        {
+          "name": "dev12_weapon_mods.json",
+          "sha256": "881970a45e892808110a97c08a3f7fe1af37f860b9f201e0b61093563263f5f8"
+        },
+        {
+          "name": "route_screen_DEV0.12.txt",
+          "sha256": "f99edd5811863705daeea687cfe99b10129440097e52f17a1e1cc16161f11dde"
+        },
+        {
+          "name": "routes_DEV0.12.json",
+          "sha256": "5ce26998a02c426004e641af824e1a9faf7caf821fce911def0478bbcb6425d8"
+        },
+        {
+          "name": "synergy_bounds_DEV0.12.json",
+          "sha256": "f440aee1542645ddb098b4624e234726cceac541c2ef9d12f0475161416403c4"
+        },
+        {
+          "name": "test_results_DEV0.12.txt",
+          "sha256": "2c5ed65c6ad14b958f631fad66a01ffc2c6d100c49e9fc565a5972363d3f29c2"
+        },
+        {
+          "name": "weapon_screen_DEV0.12.json",
+          "sha256": "51c261e7fab6f694717cf30027002b815af52f8f0ab752d03513d05b140b6527"
+        },
+        {
+          "name": "weapon_screen_DEV0.12.txt",
+          "sha256": "359d174810e0c56ca971f8d2ba2d9b1094d4369730e0e01b70288425dfe408cf"
+        }
+      ]
+    }
+  ],
+  "note": "Source provenance in source_manifest.json; game data and upstream tools retain their respective rights. Packs are derived data and calculation checkpoints, not game media or binaries."
+}
