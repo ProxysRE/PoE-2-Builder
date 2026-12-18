@@ -1,0 +1,40 @@
+screen 139 hold 64 runs 1068
+SCREEN vortex Infiltrator none rage 3 183695.737
+SCREEN vortex Infiltrator swarm rage 3 300234.778
+SCREEN vortex Infiltrator both rage 8 397840.646
+SCREEN vortex Pathfinder none rage 3 101024.144
+SCREEN vortex Pathfinder swarm rage 3 129740.551
+SCREEN vortex Pathfinder both rage 8 160619.188
+SCREEN shooter Infiltrator none rage 16 160672.914
+SCREEN shooter Infiltrator swarm rage 8 255527.202
+SCREEN shooter Infiltrator both rage 3 213257.06
+SCREEN strike Infiltrator none old 3 82619.95
+SCREEN strike Infiltrator swarm old 3 95672.594
+SCREEN strike Pathfinder none old 3 34676.148
+SCREEN strike Pathfinder swarm old 3 30695.267
+HOLD vortex Infiltrator none 30 177232 10189 117979 600 0 0 11 48
+HOLD vortex Infiltrator none 120 228386 10189 117979 600 0 0 38 202
+HOLD vortex Infiltrator swarm 30 304703 14201 179335 600 0 0 16 86
+HOLD vortex Infiltrator swarm 120 388496 14201 179335 600 0 0 59 356
+HOLD vortex Infiltrator both 30 407859 14035 276609 492 11 320 20 99
+HOLD vortex Infiltrator both 120 494802 14035 276609 299 46 1387 88 400
+HOLD vortex Pathfinder none 30 97773 3843 60234 600 0 0 20 90
+HOLD vortex Pathfinder none 120 123298 3843 60234 600 0 0 72 407
+HOLD vortex Pathfinder swarm 30 126042 5301 83305 600 0 0 25 137
+HOLD vortex Pathfinder swarm 120 159296 5301 83305 600 0 0 93 616
+HOLD vortex Pathfinder both 30 158816 9990 117762 491 11 318 20 174
+HOLD vortex Pathfinder both 120 191244 9990 117762 295 46 1380 92 705
+HOLD shooter Infiltrator none 30 171503 12007 130937 600 0 0 13 44
+HOLD shooter Infiltrator none 120 221817 12007 130937 600 0 0 53 176
+HOLD shooter Infiltrator swarm 30 233273 25730 170483 600 0 0 21 36
+HOLD shooter Infiltrator swarm 120 298417 25730 170483 600 0 0 83 158
+HOLD shooter Infiltrator both 30 211300 25394 146033 500 11 312 15 21
+HOLD shooter Infiltrator both 120 295899 25394 146033 383 43 1354 60 88
+HOLD strike Infiltrator none 30 81322 21632 65015 600 0 0 0 77
+HOLD strike Infiltrator none 120 94826 21632 65015 600 0 0 0 322
+HOLD strike Infiltrator swarm 30 93422 18046 70421 600 0 0 0 98
+HOLD strike Infiltrator swarm 120 113878 18046 70421 600 0 0 0 407
+HOLD strike Pathfinder none 30 34811 12843 29172 600 0 0 0 91
+HOLD strike Pathfinder none 120 37511 12843 29172 600 0 0 0 372
+HOLD strike Pathfinder swarm 30 32831 11473 27830 600 0 0 0 141
+HOLD strike Pathfinder swarm 120 35358 11473 27830 600 0 0 0 580
