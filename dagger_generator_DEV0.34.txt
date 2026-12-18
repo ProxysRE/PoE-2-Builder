@@ -1,0 +1,21 @@
+runs 1920
+{'policy': 'vortex', 'generator': 'wb', 'jagged': True, 'link': 0.0, 'threshold': 3, 'delay': 3} 20 53926 472816 612405 0
+{'policy': 'vortex', 'generator': 'wb', 'jagged': True, 'link': 0.0, 'threshold': 3, 'delay': 3} 24 63671 549394 711534 0
+{'policy': 'vortex', 'generator': 'wb', 'jagged': True, 'link': 1.0, 'threshold': 3, 'delay': 3} 20 57534 527021 689195 0
+{'policy': 'vortex', 'generator': 'wb', 'jagged': True, 'link': 1.0, 'threshold': 3, 'delay': 3} 24 68034 614350 803372 0
+{'policy': 'shoot', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 3, 'delay': 3} 20 47911 252843 345228 0
+{'policy': 'shoot', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 3, 'delay': 3} 24 51152 260158 352946 0
+{'policy': 'shoot', 'generator': 'ek', 'jagged': True, 'link': 1.0, 'threshold': 3, 'delay': 3} 20 49488 264369 361041 0
+{'policy': 'shoot', 'generator': 'ek', 'jagged': True, 'link': 1.0, 'threshold': 3, 'delay': 3} 24 53003 273737 371574 0
+{'policy': 'hybrid', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 16, 'delay': 3} 20 45522 418696 569989 0
+{'policy': 'hybrid', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 16, 'delay': 3} 24 53877 486823 658477 0
+{'policy': 'hybrid', 'generator': 'ek', 'jagged': True, 'link': 1.0, 'threshold': 16, 'delay': 3} 20 50633 467520 642730 0
+{'policy': 'hybrid', 'generator': 'ek', 'jagged': True, 'link': 1.0, 'threshold': 16, 'delay': 3} 24 59875 545066 745419 0
+{'policy': 'direct', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 3, 'delay': 3} 20 32898 158124 224690 0
+{'policy': 'direct', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 3, 'delay': 3} 24 41417 200163 284657 0
+{'policy': 'direct', 'generator': 'wb', 'jagged': True, 'link': 1.0, 'threshold': 16, 'delay': 3} 20 68785 535324 812143 0
+{'policy': 'direct', 'generator': 'wb', 'jagged': True, 'link': 1.0, 'threshold': 16, 'delay': 3} 24 82970 640613 972141 0
+{'policy': 'directshoot', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 16, 'delay': 3} 20 28095 199687 227882 0
+{'policy': 'directshoot', 'generator': 'ek', 'jagged': True, 'link': 0.0, 'threshold': 16, 'delay': 3} 24 31407 223009 273011 0
+{'policy': 'directshoot', 'generator': 'wb', 'jagged': True, 'link': 1.0, 'threshold': 16, 'delay': 3} 20 29782 405211 721423 0
+{'policy': 'directshoot', 'generator': 'wb', 'jagged': True, 'link': 1.0, 'threshold': 16, 'delay': 3} 24 34637 467244 854125 0
