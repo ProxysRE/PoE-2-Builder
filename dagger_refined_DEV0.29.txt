@@ -1,0 +1,18 @@
+refined 144 holdout 64 runs 1088
+best constrained {'family': 'vortex', 'asc': 'Infiltrator', 'generator': 'knives', 'level': 26, 'duration': 30, 'raw': 152.061625, 'aps': 2.0, 'inc': 3.87, 'speed': 0.79, 'poison_inc': 1.65, 'impale_inc': 0.24, 'poison_duration': 8.36, 'poison_fast': 0.05, 'impale_cap': 22, 'poison_cap': 3, 'contact': 0.8, 'projectile_overlap': 0.35, 'orbit_contact': 0.65, 'extra_extract': 0.95, 'durability': True, 'excision': True, 'deadly': True, 'swift': True, 'spectral_combo': True, 'quality_extract': 0.3, 'mana_recovery': 160.0, 'threshold': 200000.0, 'target_armour': 9000.0, 'chaos_res': 0.3, 'impale_expiry': 8.0, 'swarm': True, 'swarm_hits': 2.0, 'bite_impale': True, 'bite_poison': True, 'target_blades': 8, 'arm': True, 'instilled': True, 'despair': 0.245, 'serpent_impale': False, 'swarm_impale': True} {'serpents': 33.5, 'converted': 113.5, 'swarm': 8.417, 'peak_blades': 5, 'normal_poison': 13625.992, 'mana': 120.993, 'bite': 3336.486, 'nec_peak': 73.75, 'impale_extracted': 121.5, 'vortex_hit': 1394.258, 'blade_gen': 8, 'dps': 272908.436, 'necrotic_poison': 248228.374, 'impale': 3263.33, 'impale_explosion': 0.495, 'serpent': 3042.036, 'extraction_hit': 9.048, 'blade_hits': 83.75}
+HOLD 30.0 0.65 0.4 200000.0 214010.379
+HOLD 30.0 0.65 0.4 1000000.0 244665.093
+HOLD 30.0 0.65 0.8 200000.0 248200.203
+HOLD 30.0 0.65 0.8 1000000.0 255796.822
+HOLD 30.0 1.0 0.4 200000.0 364808.344
+HOLD 30.0 1.0 0.4 1000000.0 371945.497
+HOLD 30.0 1.0 0.8 200000.0 373503.218
+HOLD 30.0 1.0 0.8 1000000.0 425923.031
+HOLD 120.0 0.65 0.4 200000.0 252247.839
+HOLD 120.0 0.65 0.4 1000000.0 299879.823
+HOLD 120.0 0.65 0.8 200000.0 273129.048
+HOLD 120.0 0.65 0.8 1000000.0 307586.834
+HOLD 120.0 1.0 0.4 200000.0 417352.134
+HOLD 120.0 1.0 0.4 1000000.0 445534.665
+HOLD 120.0 1.0 0.8 200000.0 423476.577
+HOLD 120.0 1.0 0.8 1000000.0 501002.345
