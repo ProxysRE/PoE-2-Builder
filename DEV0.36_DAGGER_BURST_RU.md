@@ -1,0 +1,26 @@
+# DEV0.36 — назад к кинжалам: прямой Spectral Impale и оплаченный Stealth
+18.12.2026. Сохраняем 60/20/60/25/25, T15+, умеренный бюджет, два одноручных кинжала. Amazon отложена по выбору пользователя, не доказано что все мечи слабы.
+## Источники и обновления
+- https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide — SSF Infiltrator, автор сообщает о быстрых убийствах боссов T15/T16 (заявление автора, не замер); WB для карт, Viper Strike для боссов.
+- https://mobalytics.gg/poe-2/profile/waggle/builds/1-0-impale-daggers-infiltrator — WB, Blade of Night, Shadow Assault, Ravenous Swarm, Excision, Ricochet, Chain.
+- https://mobalytics.gg/poe-2/builds/pueget2-shadow-league-starter — автоматизированное извлечение и Eclipse, Withering Disintegration + Blighted Blade, дорогие опции не брать за бюджет.
+- https://poe2db.tw/us/Withering_Disintegration — Wither распространяется на chaos hits, DoT запрещён. https://poe2db.tw/us/Withered — 5%/stack, cap 10. https://poe2db.tw/us/Blighted_Blade — 50% on hit с Ambushing Dagger Skills, 4s.
+- https://poe2db.tw/us/Darkness — 2% more за потраченный Darkness, базовый cap30; Rage конкурирует. https://poe2skills.com/support/conceal — +10 Darkness на входе в stealth, 120% cost. https://poe2k.com/db/gems/supports/beguiling-shades — жертвует Shade для 1s защиты от обнаружения, 110% cost. https://poe2db.tw/us/Shroud — 9s cooldown (Q20 20% recovery), level1 cost12.
+- https://poe2db.tw/us/Ethereal_Knives — stealth EK не наносит hit, Q20 +3 projectiles, 50% more Impale; стандартный Q20 3x magnitude. https://poe2db.tw/us/Whirling_Blades — Q20 25 projectiles, 6x magnitude; Ambush +1 projectile per Darkness, затем 35% more dual wield. https://poe2db.tw/us/Eclipse — requires 100 Glory; не выдавать бесплатный Eclipse.
+## Исследование A (упрощённый hit-only)
+Строго изолированный тест генерации/извлечения, НЕ полный билд с духом, Eclipse, Shallow Assault/shades, новой оптимизацией пассивок или альтернативными критами. Существующее дерево с poison points намеренно сохранено для оценки механики; путь к keystone/Blighted Blade не оплачен. Гипотеза target-side Wither на unscalable damage сравнивается с отключением; собственную величину Impale не умножаем второй раз. Spectral magnitude .3, extraction 1.6 суммарно, получатель 30% chaos res, условная броня 9000. Два физических кинжала той же условной мощности 608.2465 raw DPS или mid-gear (не равная стоимость). 2.0 crit multiplier, crit15/35% — сценарий, не выведен из дерева; по stealth EK крит не начисляем. Impale lifetime 8s proxy, cap from tree. Excision+arm+Cin как 3 дополнительных извлечения (условно), rune при этом не бесплатна. 600 mana/100 recovery, factor 1.2 на damage links, Brutality II 1.3 на phys, Shroud 12*1.2*1.1, прерывание stealth после амбуша; предел stealth 1s как допущение, cooldown paused на действие. No poison/DoT, no free preloading, no direct minion damage. Pure route не является честным сравнением готовых билдов.
+Screen 24*8, holdout 48*16, 2*32 additional =1024. При overlap .35, 35% crit, matched, WB->Strike: 44.3/39.5/36.7k (5/15/30s) с Wither; без Wither 33.9/34.5/33.2k. При .55 overlap: 63.2/51.3/46.5k. Mid weapon .35: 65.8/58.6/54.5k. Вывод узкий: простая ручная замена яда на hit-only недостаточна. Требуется отдельная модель Eclipse/Shadow Assault и автоматического извлечения прямо во время WB, плюс hit-optimized tree, precision gear/crit. Не исключать полностью до этого.
+## Исследование B (предыдущий яд + paid opener)
+DEV0.34 same gear, same 89+24+24 tree, L24, finite Ward/mana160, skills contact and overlap inherited. Cold, no prior resources, delay curse6, threshold8. Shroud lvl1 paid, Q20 cooldown, Conceal 10 Darkness; no free Rage, one or repeated opener, 1s stealth proxy. Spectral EK 1.5x quality and its separate coefficient, no direct hit. WB gains projectiles and 2% more per spent Darkness only on generator; no doubling stored damage on payoff. Remaining Darkness on melee consumed without damage bonus (lower-bound), bounded nova. Cooldown paused during stealth actions. Other unknown mechanics inherited DEV0.34. 40 cases*16=640 runs.
+Matched nominal raw weapon 608.2465 (not equal item price):
+| policy | opener | link | DPS5 | DPS15 | DPS30 |
+|---|---|---|---:|---:|---:|
+| direct | none | 1 |81.3k|365.5k|552.6k|
+| direct | Shroud->EK | 1 |114.6k|447.9k|572.1k|
+| direct | Shroud->WB | 1 |125.3k|423.6k|556.7k|
+| direct | none | 0 |28.8k|94.1k|138.7k|
+| direct | Shroud->WB | 0 |30.3k|94.5k|135.5k|
+| vortex | none | 0 |42.3k|299.0k|468.2k|
+| vortex | Shroud->WB | 0 |51.7k|311.5k|457.0k|
+link=1 assumes extracted damage contributes to new poison, not independently verified. link0 excludes it. Single Shroud opener raises early model direct dps5 by54% conditional, but not comparable to actual Fubgun gameplay. Under repeating Shroud vortex falls to416k DPS30 vs457k once, direct WB ~570k vs557k once. Current poison setup remains leading modeled candidate; next remove link uncertainty and test first 10–15s including real Eclipse if earned, automated extraction with Swarm supported by Excision, Whirling Blades clear and alternate hit-only tree. No new complete build, prices, or weighted ranking yet.
+6 tests added; conservation, no free Darkness, no hit spectral EK, Wither target scaling, finite mana.
