@@ -1,0 +1,17 @@
+................................................................................................................................................................/workspace/scratch/cc336737435a/poe2_optimizer/test_dev17.py:62: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/cc336737435a/poe2_optimizer/charge_catalog_DEV0.17.json' mode='r' encoding='UTF-8'>
+  j=json.load(open(s.ROOT/'charge_catalog_DEV0.17.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./workspace/scratch/cc336737435a/poe2_optimizer/test_dev17.py:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/cc336737435a/poe2_optimizer/comparison_DEV0.17.json' mode='r' encoding='UTF-8'>
+  cls.report=json.load(open(s.ROOT/'comparison_DEV0.17.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......./workspace/scratch/cc336737435a/poe2_optimizer/test_dev18.py:6: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/cc336737435a/poe2_optimizer/comparison_DEV0.18.json' mode='r' encoding='UTF-8'>
+  cls.j=json.load(open(b.ROOT/'comparison_DEV0.18.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................................................................................................../workspace/scratch/cc336737435a/poe2_optimizer/dev29_dagger_refine.py:8: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/cc336737435a/poe2_optimizer/dagger_trees_DEV0.29.json' mode='r' encoding='UTF-8'>
+  p=next(x for x in json.load(open(ROOT/'dagger_trees_DEV0.29.json')) if x['cls']=='Shadow' and x['mode']=='vortex')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................................
+----------------------------------------------------------------------
+Ran 310 tests in 9.832s
+
+OK
