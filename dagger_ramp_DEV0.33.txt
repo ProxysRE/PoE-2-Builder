@@ -1,0 +1,11 @@
+runs 2508
+{'mode': 'rare', 'policy': 'legacy', 'threshold': 3, 'target': 8, 'delay': 0} {'dps5': 37202.1, 'dps15': 361724.53, 'dps': 542554.61, 'first_blade': 2.02, 'first_nec': 3.09, 'swaps': 18.42, 'overflow': 0.92}
+{'mode': 'rare', 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 6} {'dps5': 39325.51, 'dps15': 328887.99, 'dps': 532975.68, 'first_blade': 1.99, 'first_nec': 0.84, 'swaps': 18.67, 'overflow': 1.33}
+{'mode': 'rare', 'policy': 'frontload', 'threshold': 3, 'target': 8, 'delay': 6} {'dps5': 56054.06, 'dps15': 360497.62, 'dps': 540798.3, 'first_blade': 1.23, 'first_nec': 2.11, 'swaps': 18, 'overflow': 1.25}
+{'mode': 'rare', 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 31175.7, 'dps15': 375502.46, 'dps': 534907.6, 'first_blade': 1.99, 'first_nec': 0.84, 'swaps': 18.08, 'overflow': 1.75}
+{'mode': 'one', 'policy': 'legacy', 'threshold': 3, 'target': 8, 'delay': 0} {'dps5': 34178.67, 'dps15': 333616.74, 'dps': 458263.06, 'first_blade': 2.12, 'first_nec': 3.41, 'swaps': 19.67, 'overflow': 74.83}
+{'mode': 'one', 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 35459.26, 'dps15': 339079.02, 'dps': 479839.88, 'first_blade': 1.26, 'first_nec': 1.6, 'swaps': 20.58, 'overflow': 65.42}
+{'mode': 'one', 'policy': 'frontload', 'threshold': 8, 'target': 8, 'delay': 6} {'dps5': 47445.67, 'dps15': 333676.21, 'dps': 472140.73, 'first_blade': 1.4, 'first_nec': 2.62, 'swaps': 20.42, 'overflow': 78.25}
+{'mode': 'two', 'policy': 'legacy', 'threshold': 3, 'target': 8, 'delay': 0} {'dps5': 30508.95, 'dps15': 250248.14, 'dps': 355718.37, 'first_blade': 2.2, 'first_nec': 3.58, 'swaps': 18.25, 'overflow': 175.5}
+{'mode': 'two', 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 36699.06, 'dps15': 280867.3, 'dps': 363024.14, 'first_blade': 1.02, 'first_nec': 2.29, 'swaps': 20.5, 'overflow': 143.75}
+{'mode': 'two', 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 6} {'dps5': 41606.32, 'dps15': 259272.72, 'dps': 352956.58, 'first_blade': 1.02, 'first_nec': 2.29, 'swaps': 22, 'overflow': 144.92}
