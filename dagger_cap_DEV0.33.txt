@@ -1,0 +1,7 @@
+runs 816
+{'mode': 'rare', 'cap_bonus': 0, 'policy': 'frontload', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 42901.57, 'dps15': 417180.37, 'dps': 557859.89, 'overflow': 0.69, 'first_blade': 1.23}
+{'mode': 'rare', 'cap_bonus': 25, 'policy': 'frontload', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 42901.57, 'dps15': 417180.37, 'dps': 557859.89, 'overflow': 0, 'first_blade': 1.23}
+{'mode': 'one', 'cap_bonus': 0, 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 38078.28, 'dps15': 333274.69, 'dps': 456460.61, 'overflow': 59.88, 'first_blade': 1.08}
+{'mode': 'one', 'cap_bonus': 25, 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 38078.28, 'dps15': 333274.69, 'dps': 456460.61, 'overflow': 4.38, 'first_blade': 1.08}
+{'mode': 'two', 'cap_bonus': 0, 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 34583.24, 'dps15': 273710.4, 'dps': 363545.26, 'overflow': 149.25, 'first_blade': 1.05}
+{'mode': 'two', 'cap_bonus': 25, 'policy': 'bite', 'threshold': 3, 'target': 8, 'delay': 3} {'dps5': 34583.24, 'dps15': 273710.4, 'dps': 363545.26, 'overflow': 148.81, 'first_blade': 1.05}
