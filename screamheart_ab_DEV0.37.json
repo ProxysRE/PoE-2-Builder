@@ -1,0 +1,59 @@
+{
+  "source": "https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide",
+  "variant": "💀Maps - 1 SHOT T15 BOSSES! Shadow/Dag",
+  "scenarios_per_link": 432,
+  "support_scenarios": {
+    "Magnified Area II": {
+      "min_pct": 100.0,
+      "max_pct": 100.0,
+      "central_pct": 100.0
+    },
+    "Chaos Attunement": {
+      "min_pct": 105.0,
+      "max_pct": 114.99999999999999,
+      "central_pct": 110.00000000000001
+    },
+    "Close Combat II": {
+      "min_pct": 101.05,
+      "max_pct": 122.50000000000001,
+      "central_pct": 112.75
+    },
+    "Heavy Swing": {
+      "min_pct": 101.27999999999999,
+      "max_pct": 126.25000000000001,
+      "central_pct": 109.47
+    },
+    "Poison III": {
+      "min_pct": 100.0,
+      "max_pct": 114.99999999999999,
+      "central_pct": 105.0
+    }
+  },
+  "weapon_local": {
+    "baseline": {
+      "avg": 224.25,
+      "aps": 2.205,
+      "pdps": 494.47125,
+      "pdps_pct": 100.0
+    },
+    "phys_275": {
+      "avg": 243.75,
+      "aps": 2.205,
+      "pdps": 537.46875,
+      "pdps_pct": 108.69565217391303
+    },
+    "flat_32_52": {
+      "avg": 248.4,
+      "aps": 2.205,
+      "pdps": 547.722,
+      "pdps_pct": 110.76923076923077
+    },
+    "speed_32": {
+      "avg": 224.25,
+      "aps": 2.31,
+      "pdps": 518.0175,
+      "pdps_pct": 104.76190476190477
+    }
+  },
+  "warning": "Conditional normalized 15s damage sensitivity; no actual boss DPS, no clear weighting, no extraction scaling, no actual price. Gear is Weapon2 only, other dagger unspecified."
+}
