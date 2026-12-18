@@ -1,0 +1,38 @@
+ROWS 120 RUNS 720
+Ranger normal Deadeye boss 524164.3374 0.0 29.435 67.2479
+Ranger normal Deadeye map 8240.4154 224.0833 28.2278 25.1044
+Huntress normal Amazon boss 609911.8476 0.0 29.4534 82.1924
+Huntress normal Amazon map 8312.5833 226.4167 28.2055 25.1867
+Duelist normal neutral boss 330988.6827 0.0 29.3466 72.6399
+Duelist normal neutral map 8192.4156 223.0 28.2783 29.7348
+Mercenary normal Witchhunter boss 364411.6686 0.0 29.2801 72.7114
+Mercenary normal Witchhunter map 8760.8598 238.75 28.3683 32.2355
+Warrior normal Warbringer boss 343133.9102 0.0 29.2929 72.8932
+Warrior normal Warbringer map 8075.8333 220.25 27.7213 32.553
+Shadow normal Assassin boss 423558.5458 0.0 29.4229 72.8794
+Shadow normal Assassin map 8091.3197 220.4167 28.3632 25.0101
+Monk normal neutral boss 357870.0573 0.0 29.3803 74.6064
+Monk normal neutral map 8134.3503 221.5 28.2387 25.1546
+Druid normal neutral boss 269729.5099 0.0 29.5337 54.0986
+Druid normal neutral map 7663.4238 208.5833 28.7334 19.7302
+Witch normal neutral boss 309592.5603 0.0 29.417 63.6769
+Witch normal neutral map 7864.1309 214.0833 28.0522 20.7425
+Sorceress normal neutral boss 309592.5603 0.0 29.417 63.6769
+Sorceress normal neutral map 7864.1309 214.0833 28.0522 20.7425
+Duelist master neutral boss 309051.4236 0.0 29.332 72.7573
+Duelist master neutral map 7966.8272 216.9167 28.5834 30.5368
+Mercenary witchhunter Witchhunter boss 127444.0815 0.0 24.9235 33.438
+Mercenary witchhunter Witchhunter map 8087.1766 220.4167 4.1267 32.5042
+Ranger mark_split Deadeye boss 156013.9723 0.0 26.5944 28.7485
+Ranger mark_split Deadeye map 7927.2002 215.9167 7.9499 25.7679
+Huntress mark_split Amazon boss 177240.6707 0.0 27.4897 31.333
+Huntress mark_split Amazon map 8193.8989 223.3333 6.7695 24.3808
+Warrior Titan_partial Titan boss 318358.6614 0.0 29.2479 72.6822
+Warrior Titan_partial Titan map 8272.6126 225.25 28.4459 32.8987
+SENSITIVITY 24 RUNS 144
+Ranger 1 400535.9638 175
+Ranger 3 524164.3374 132.5
+Huntress 1 382394.4658 227.5
+Huntress 3 609911.8476 164
+Mercenary 1 242329.4284 155.3333
+Mercenary 3 364411.6686 112
