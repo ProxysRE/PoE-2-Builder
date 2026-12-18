@@ -76,3 +76,6 @@
 
 ## DEV0.16 (18.12.2026)
 См. DEV0.16_ANALYSIS_RU.md — конечные Elemental Weakness и Sniper's Mark + Charge Regulation, снаряжение с INT, 0/8/16/24 очков, абляции сохранения эффекта, 9186 сценариев и 174 теста. Curse выгоден ситуативно; Amazon +6% mobile boss с regulation, Witchhunter +0.7% (модельные оценки). Запуск: `python dev16_utility.py && python -m unittest discover -v`.
+
+## DEV0.17 (18.12.2026)
+См. DEV0.17_ANALYSIS_RU.md — Eviscerate на отдельном мече, Charge Inhibitor вместо существующей поддержки, конечные Frenzy, 67 числовых charge-режимов. 1960 sword attempts, 1319 допустимых; 336 допустимых support swaps, 6347 сценариев, 182 теста. Witchhunter Stormblast Inhibitor +4.3% mobile boss, но хуже rare packs; меч не окупается. Пересчёт: `python dev17_charge_catalog.py && python dev17_spenders.py && python dev17_inhibitor_extend.py && python -m unittest discover -v`.

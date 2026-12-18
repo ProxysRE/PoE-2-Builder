@@ -540,6 +540,36 @@
           "sha256": "f08c33d6ed3cc08b85d38cb3d824ffc0aad510ab7453d5cc57622b840796818e"
         }
       ]
+    },
+    {
+      "name": "dev017",
+      "size": 194038,
+      "sha256": "83ddb4c14361df18281b0cd5035ac55e66080dc22756dbe8c77677578f501992",
+      "parts": [
+        {
+          "path": "data/dev017.zip.part000",
+          "size": 194038,
+          "sha256": "83ddb4c14361df18281b0cd5035ac55e66080dc22756dbe8c77677578f501992"
+        }
+      ],
+      "files": [
+        {
+          "name": "comparison_DEV0.17.json",
+          "sha256": "fa4966cba66f4b427acf82011a5137ec8d144a58b0a34d0209cbe17d7cd284df"
+        },
+        {
+          "name": "dev17_run.txt",
+          "sha256": "c66c5582a34cc5254d56fe8da60b2204c5460005baef69489b8ceff0d194068d"
+        },
+        {
+          "name": "dev17_inhibitor_run.txt",
+          "sha256": "a6cdfd89c686ad466a3823fbbbbb89e3fdad8820fb538151639bc1fb719b472f"
+        },
+        {
+          "name": "test_results_DEV0.17.txt",
+          "sha256": "cc5ea4bf7521fc9552e3936463aeb2c1134945517421ff251fb535a7736ec11b"
+        }
+      ]
     }
   ],
   "note": "Source provenance in source_manifest.json; game data and upstream tools retain their respective rights. Packs are derived data and calculation checkpoints, not game media or binaries."

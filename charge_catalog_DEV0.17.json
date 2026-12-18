@@ -1,0 +1,1106 @@
+{
+  "scope": "explicit tokens in pinned numeric mode table; includes supports, child and monster modes; not a legal player-skill count",
+  "counts": {
+    "endurance": 28,
+    "frenzy": 32,
+    "power": 37
+  },
+  "rows": [
+    {
+      "id": "AncestralCryPlayer",
+      "name": "Ancestral Cry",
+      "mode": 1,
+      "weapons": [
+        "Claw",
+        "Dagger",
+        "Flail",
+        "None",
+        "One Hand Axe",
+        "One Hand Mace",
+        "One Hand Sword",
+        "Spear",
+        "Staff",
+        "Talisman",
+        "Two Hand Axe",
+        "Two Hand Mace",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "ancestral_cry_duration_+%_final_per_removable_endurance_charge"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "AncestralWarriorTotemPlayer",
+      "name": "Ancestral Warrior Totem",
+      "mode": 1,
+      "weapons": [
+        "One Hand Mace",
+        "Two Hand Mace"
+      ],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "active_skill_requires_X_endurance_charges"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "BoneshatterPlayer",
+      "name": "Boneshatter",
+      "mode": 1,
+      "weapons": [
+        "One Hand Mace",
+        "Two Hand Mace"
+      ],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "skill_grant_X_endurance_charges_against_normal_and_magic_monsters",
+        "skill_grant_X_endurance_charges_against_rare_monsters",
+        "skill_grant_X_endurance_charges_against_unique_monsters"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "GeminiSurgePlayer",
+      "name": "Gemini Surge",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "GeminiSurgePlayer",
+      "name": "Gemini Surge",
+      "mode": 2,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "MagmaBarrierPlayer",
+      "name": "Magma Barrier",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "igneous_shield_gain_endurance_charge_on_block"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "OilBarragePlayer",
+      "name": "Oil Barrage",
+      "mode": 1,
+      "weapons": [
+        "Talisman"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "electric_spit_empowered_channel_consume_power_charge_per_X_ms"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "OilBarragePlayer",
+      "name": "Oil Barrage",
+      "mode": 3,
+      "weapons": [
+        "Talisman"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "cannot_gain_power_charges_during_skill",
+        "electric_spit_empowered_channel_consume_power_charge_per_X_ms"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SummonMetaTotemSpellTotemPlayer",
+      "name": "Spell Totem",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "active_skill_requires_X_power_or_endurance_charges",
+        "spell_totem_damage_+%_final_per_power_charge_consumed",
+        "spell_totem_maximum_life_+%_final_per_endurance_charge_consumed",
+        "spell_totem_totem_duration_+%_final_per_endurance_charge_consumed"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "WingBlastPlayer",
+      "name": "Wing Blast",
+      "mode": 1,
+      "weapons": [
+        "Talisman"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "wing_blast_chance_to_gain_power_charge_on_stun_%"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "WingBlastPlayer",
+      "name": "Wing Blast",
+      "mode": 2,
+      "weapons": [
+        "Talisman"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "wing_blast_chance_to_gain_power_charge_on_stun_%"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "BloodRagePlayer",
+      "name": "Blood Rage",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "EchoingStrikesPlayer",
+      "name": "Echoing Strikes",
+      "mode": 1,
+      "weapons": [
+        "One Hand Sword",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "active_skill_requires_X_frenzy_charges",
+        "skill_echoing_strikes_spawn_x_duplicants_per_frenzy_charge_consumed"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "EngagePlayer",
+      "name": "Engage",
+      "mode": 1,
+      "weapons": [
+        "One Hand Sword",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "EngagePlayer",
+      "name": "Engage",
+      "mode": 2,
+      "weapons": [
+        "One Hand Sword",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "EvisceratePlayer",
+      "name": "Eviscerate",
+      "mode": 1,
+      "weapons": [
+        "One Hand Sword",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "active_skill_requires_X_frenzy_charges",
+        "cannot_gain_frenzy_charges_during_skill",
+        "eviscerate_number_of_flickers_per_frenzy_charges_consumed"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "RendingDashPlayer",
+      "name": "Rending Dash",
+      "mode": 1,
+      "weapons": [
+        "One Hand Sword",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "skill_grant_X_frenzy_charges_against_normal_and_magic_monsters",
+        "skill_grant_X_frenzy_charges_against_rare_monsters",
+        "skill_grant_X_frenzy_charges_against_unique_monsters"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SlicingWindsPlayer",
+      "name": "Slicing Winds",
+      "mode": 1,
+      "weapons": [
+        "One Hand Sword",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "active_skill_requires_X_frenzy_charges"
+      ],
+      "source": "act_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "BarragePlayer",
+      "name": "Barrage",
+      "mode": 1,
+      "weapons": [
+        "Bow",
+        "Spear"
+      ],
+      "types": [
+        "frenzy",
+        "power"
+      ],
+      "tokens": [
+        "empower_barrage_number_of_barrage_repeats_per_frenzy_charge"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "CullTheWeakPlayer",
+      "name": "Cull the Weak",
+      "mode": 1,
+      "weapons": [
+        "Spear"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "skill_grant_X_frenzy_charges_against_normal_and_magic_monsters",
+        "skill_grant_X_frenzy_charges_against_rare_monsters",
+        "skill_grant_X_frenzy_charges_against_unique_monsters"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "DisengagePlayer",
+      "name": "Disengage",
+      "mode": 1,
+      "weapons": [
+        "Spear"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "DisengagePlayer",
+      "name": "Disengage",
+      "mode": 2,
+      "weapons": [
+        "Spear"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportMirageArcherPlayer",
+      "name": "SupportMirageArcherPlayer",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "RainOfArrowsPlayer",
+      "name": "Rain of Arrows",
+      "mode": 1,
+      "weapons": [
+        "Bow"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "rain_of_arrows_projectile_count_multiplier_per_frenzy_charge"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SpiralVolleyPlayer",
+      "name": "Spiral Volley",
+      "mode": 1,
+      "weapons": [
+        "Bow"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "spiral_volley_X_chains_per_frenzy_charge_consumed",
+        "spiral_volley_damage_+%_final_per_frenzy_charge_consumed",
+        "spiral_volley_damage_+%_final_when_frenzy_charges_consumed"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "WindSerpentsFuryPlayer",
+      "name": "Wind Serpent's Fury",
+      "mode": 1,
+      "weapons": [
+        "Spear"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "active_skill_requires_X_frenzy_charges"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "WindSerpentsFuryPlayer",
+      "name": "Wind Serpent's Fury",
+      "mode": 2,
+      "weapons": [
+        "Spear"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "active_skill_requires_X_frenzy_charges"
+      ],
+      "source": "act_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "BonestormPlayer",
+      "name": "Bonestorm",
+      "mode": 2,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "bone_spear_power_charged_aoe_+",
+        "bone_spear_power_charged_aoe_+%_final_per_additional_power_charge"
+      ],
+      "source": "act_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "ChargeRegulationPlayer",
+      "name": "Charge Regulation",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges",
+        "charge_mastery_crit_chance_+%_with_power_charges",
+        "charge_mastery_skill_speed_+%_with_frenzy_charges",
+        "consume_frenzy_power_and_endurance_charge_every_x_ms"
+      ],
+      "source": "act_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "ChargedStaffPlayer",
+      "name": "Charged Staff",
+      "mode": 1,
+      "weapons": [
+        "Staff"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "active_skill_requires_X_power_charges"
+      ],
+      "source": "act_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "FallingThunderPlayer",
+      "name": "Falling Thunder",
+      "mode": 2,
+      "weapons": [
+        "Staff"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "lightning_strike_base_number_of_projectiles_per_power_charge",
+        "lightning_strike_damage_+%_final_per_power_charge",
+        "zero_projectiles_if_no_power_charges"
+      ],
+      "source": "act_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "FlickerStrikePlayer",
+      "name": "Flicker Strike",
+      "mode": 1,
+      "weapons": [
+        "Staff"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "cannot_gain_power_charges_during_skill",
+        "flicker_strike_additional_flickers_from_power_charges"
+      ],
+      "source": "act_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "KillingPalmPlayer",
+      "name": "Killing Palm",
+      "mode": 1,
+      "weapons": [
+        "Staff"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "skill_grant_X_power_charges_against_normal_and_magic_monsters",
+        "skill_grant_X_power_charges_against_rare_monsters",
+        "skill_grant_X_power_charges_against_unique_monsters"
+      ],
+      "source": "act_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "RaiseZombiePlayer",
+      "name": "Raise Zombie",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "power_charged_zombie_damage_taken_-%_final",
+        "power_charged_zombie_hit_damage_+%_final",
+        "power_charged_zombie_movement_speed_+%_final"
+      ],
+      "source": "act_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "ChaosSpearTriggerChaosSurgePlayer",
+      "name": "Chaotic Surge",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "AmazonTriggerElementalSurgePlayer",
+      "name": "Elemental Surge",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "AmazonTriggerElementalSurgePlayer",
+      "name": "Elemental Surge",
+      "mode": 2,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "AmazonTriggerElementalSurgePlayer",
+      "name": "Elemental Surge",
+      "mode": 3,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "MetaHollowFormPlayer",
+      "name": "Hollow Form",
+      "mode": 1,
+      "weapons": [
+        "Claw",
+        "Dagger",
+        "Flail",
+        "One Hand Axe",
+        "One Hand Mace",
+        "One Hand Sword",
+        "Spear",
+        "Staff",
+        "Talisman",
+        "Two Hand Axe",
+        "Two Hand Mace",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "cannot_gain_power_charges_during_skill",
+        "mantra_of_illusions_bonus_illusions_when_consuming_power_charge"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportHollowFormPlayer",
+      "name": "SupportHollowFormPlayer",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportMirageDeadeyePlayer",
+      "name": "SupportMirageDeadeyePlayer",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "PinnacleOfPowerPlayer",
+      "name": "Pinnacle of Power",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "elemental_power_elemental_damage_+%_final_per_power_charge",
+        "quality_stat_elemental_power_elemental_damage_+%_final_per_power_charge_is_gem"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "TriggeredBuriedBladeFromFrenzyChargePlayer",
+      "name": "Buried Blade",
+      "mode": 1,
+      "weapons": [
+        "Claw",
+        "Dagger",
+        "Flail",
+        "One Hand Axe",
+        "One Hand Mace",
+        "One Hand Sword",
+        "Spear",
+        "Staff",
+        "Talisman",
+        "Two Hand Axe",
+        "Two Hand Mace",
+        "Two Hand Sword"
+      ],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "triggered_buried_blade_on_hit_from_frenzy_charge_spent"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "TriggeredCraterFromEnduranceChargePlayer",
+      "name": "Crater",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "triggered_crater_on_slam_landing_from_endurance_charge_spent"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "TriggeredMoonbeamFromPowerChargePlayer",
+      "name": "Moonbeam",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "triggered_moonbeam_on_hit_from_power_charge_spent"
+      ],
+      "source": "other.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportArmourBreakPlayer",
+      "name": "Armour Break",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportArmourBreakPlayerTwo",
+      "name": "Armour Break II",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportArmourBreakPlayerThree",
+      "name": "Armour Break III",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportHeavyStunEndurancePlayerOne",
+      "name": "Enduring Impact I",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportHeavyStunEndurancePlayerTwo",
+      "name": "Enduring Impact II",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportEnragedWarcryPlayer",
+      "name": "Enraged Warcry I",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportEnragedWarcryPlayerTwo",
+      "name": "Enraged Warcry II",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "warcry_bypass_cooldown_spending_X_rage_instead_of_endurance_charge"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportJaggedGroundPlayer",
+      "name": "Jagged Ground",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "support_consume_X_endurance_charges_on_use",
+        "support_create_jagged_ground_if_consumed_endurance_charge"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportSevirasWrathPlayer",
+      "name": "Greatwolf's Bane",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "support_on_endurance_charge_gain_next_X_attacks_trigger_seviras_wrath_beam_on_use"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportNgamahusFirePlayer",
+      "name": "Ngamahu's Fire",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "spells_consume_x_endurance_charges_to_become_ancestrally_boosted"
+      ],
+      "source": "sup_str.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportAilithLineagePlayer",
+      "name": "Ailith's Chimes",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "chance_%_to_gain_a_power_charge_per_combo_spent"
+      ],
+      "source": "sup_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportFerocityPlayer",
+      "name": "Ferocity",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "skill_cannot_generate_frenzy_charges",
+        "skill_consume_frenzy_charge_to_gain_skill_speed_+%_final"
+      ],
+      "source": "sup_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportFrenziedRipostePlayer",
+      "name": "Frenzied Riposte",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
+      ],
+      "source": "sup_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportChargeInhibitionPlayer",
+      "name": "Charge Inhibitor",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power",
+        "endurance"
+      ],
+      "tokens": [
+        "cannot_consume_power_frenzy_endurance_charges"
+      ],
+      "source": "sup_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportPerfectEndurancePlayer",
+      "name": "Perfected Endurance",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "endurance"
+      ],
+      "tokens": [
+        "chance_to_gain_endurance_charge_on_perfect_timing_hit_%"
+      ],
+      "source": "sup_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportFrenzyOnDismemberPlayer",
+      "name": "Frenzied Slicing",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "support_gain_X_frenzy_charges_on_dismembering_killing_blow"
+      ],
+      "source": "sup_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportQuenchPlayer",
+      "name": "Quench",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy"
+      ],
+      "tokens": [
+        "support_buried_blade_%_damage_to_gain_as_cold_when_consuming_frenzy_charges_for_chilled_ground",
+        "support_consume_X_frenzy_charge_to_create_chilled_ground_around_buried_blades"
+      ],
+      "source": "sup_dex.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportAbidingHexPlayer",
+      "name": "Abiding Hex",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "support_consume_power_charge_to_gain_curse_duration_+%_final"
+      ],
+      "source": "sup_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportCreepingChillPlayer",
+      "name": "Creeping Chill",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "support_creeping_chill_consume_X_power_charges_to_trigger_on_ice_crystals"
+      ],
+      "source": "sup_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportEmpoweredSparksPlayer",
+      "name": "Charged Sparks",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
+      ],
+      "source": "sup_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportEmpoweredSparksPlayerTwo",
+      "name": "Polar Sparks",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "power"
+      ],
+      "tokens": [
+        "support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use"
+      ],
+      "source": "sup_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    },
+    {
+      "id": "SupportLunarBombardmentPlayer",
+      "name": "Lunar Bombardment",
+      "mode": 1,
+      "weapons": [],
+      "types": [
+        "frenzy",
+        "power"
+      ],
+      "tokens": [
+        "support_on_frenzy_charge_gain_next_X_attacks_trigger_empowered_moonbeam_on_use"
+      ],
+      "source": "sup_int.lua",
+      "status": "numeric token; inspect actual description before credit"
+    }
+  ]
+}
