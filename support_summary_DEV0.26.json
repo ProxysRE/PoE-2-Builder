@@ -1,0 +1,1778 @@
+[
+  {
+    "skill": "Ice Nova",
+    "skill_id": "Metadata/Items/Gems/SkillGemIceNova",
+    "group": "weapon_unspecified",
+    "direct": 223,
+    "tier0": 75,
+    "derived": 17
+  },
+  {
+    "skill": "Detonate Dead",
+    "skill_id": "Metadata/Items/Gems/SkillGemDetonateDead",
+    "group": "weapon_unspecified",
+    "direct": 214,
+    "tier0": 74,
+    "derived": 26
+  },
+  {
+    "skill": "Volatile Dead",
+    "skill_id": "Metadata/Items/Gems/SkillGemVolatileDead",
+    "group": "weapon_unspecified",
+    "direct": 217,
+    "tier0": 74,
+    "derived": 22
+  },
+  {
+    "skill": "Raise Zombie",
+    "skill_id": "Metadata/Items/Gems/SkillGemRaiseZombie",
+    "group": "weapon_unspecified",
+    "direct": 235,
+    "tier0": 67,
+    "derived": 22
+  },
+  {
+    "skill": "Spark",
+    "skill_id": "Metadata/Items/Gems/SkillGemSpark",
+    "group": "weapon_unspecified",
+    "direct": 239,
+    "tier0": 79,
+    "derived": 28
+  },
+  {
+    "skill": "Frost Wall",
+    "skill_id": "Metadata/Items/Gems/SkillGemFrostWall",
+    "group": "weapon_unspecified",
+    "direct": 225,
+    "tier0": 73,
+    "derived": 22
+  },
+  {
+    "skill": "Enervating Nova",
+    "skill_id": "Metadata/Items/Gems/SkillGemEnervatingNova",
+    "group": "weapon_unspecified",
+    "direct": 215,
+    "tier0": 74,
+    "derived": 22
+  },
+  {
+    "skill": "Temporal Chains",
+    "skill_id": "Metadata/Items/Gems/SkillGemTemporalChains",
+    "group": "weapon_unspecified",
+    "direct": 56,
+    "tier0": 16,
+    "derived": 14
+  },
+  {
+    "skill": "Enfeeble",
+    "skill_id": "Metadata/Items/Gems/SkillGemEnfeeble",
+    "group": "weapon_unspecified",
+    "direct": 56,
+    "tier0": 16,
+    "derived": 14
+  },
+  {
+    "skill": "Sniper's Mark",
+    "skill_id": "Metadata/Items/Gems/SkillGemSnipersMark",
+    "group": "weapon_unspecified",
+    "direct": 42,
+    "tier0": 12,
+    "derived": 0
+  },
+  {
+    "skill": "Despair",
+    "skill_id": "Metadata/Items/Gems/SkillGemDespair",
+    "group": "weapon_unspecified",
+    "direct": 57,
+    "tier0": 16,
+    "derived": 13
+  },
+  {
+    "skill": "Lightning Warp",
+    "skill_id": "Metadata/Items/Gems/SkillGemLightningWarp",
+    "group": "weapon_unspecified",
+    "direct": 225,
+    "tier0": 77,
+    "derived": 17
+  },
+  {
+    "skill": "His Vile Intrusion",
+    "skill_id": "Metadata/Items/Gems/SkillGemVileDisruption",
+    "group": "weapon_unspecified",
+    "direct": 214,
+    "tier0": 73,
+    "derived": 17
+  },
+  {
+    "skill": "Firestorm",
+    "skill_id": "Metadata/Items/Gems/SkillGemFirestorm",
+    "group": "weapon_unspecified",
+    "direct": 225,
+    "tier0": 76,
+    "derived": 22
+  },
+  {
+    "skill": "Power Siphon",
+    "skill_id": "Metadata/Items/Gems/SkillGemPowerSiphon",
+    "group": "weapon_unspecified",
+    "direct": 203,
+    "tier0": 70,
+    "derived": 26
+  },
+  {
+    "skill": "Discipline",
+    "skill_id": "Metadata/Items/Gems/SkillGemDiscipline",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Shockwave Totem",
+    "skill_id": "Metadata/Items/Gems/SkillGemShockwaveTotem",
+    "group": "explicit_sword",
+    "direct": 41,
+    "tier0": 15,
+    "derived": 2
+  },
+  {
+    "skill": "Valako's Charge",
+    "skill_id": "Metadata/Items/Gems/SkillGemValakosCharge",
+    "group": "weapon_unspecified",
+    "direct": 175,
+    "tier0": 62,
+    "derived": 15
+  },
+  {
+    "skill": "Arc",
+    "skill_id": "Metadata/Items/Gems/SkillGemArc",
+    "group": "weapon_unspecified",
+    "direct": 235,
+    "tier0": 79,
+    "derived": 32
+  },
+  {
+    "skill": "Arctic Armour",
+    "skill_id": "Metadata/Items/Gems/SkillGemArcticArmour",
+    "group": "spirit",
+    "direct": 186,
+    "tier0": 63,
+    "derived": 19
+  },
+  {
+    "skill": "Elemental Weakness",
+    "skill_id": "Metadata/Items/Gems/SkillGemElementalWeakness",
+    "group": "weapon_unspecified",
+    "direct": 59,
+    "tier0": 16,
+    "derived": 14
+  },
+  {
+    "skill": "Incinerate",
+    "skill_id": "Metadata/Items/Gems/SkillGemIncinerate",
+    "group": "weapon_unspecified",
+    "direct": 226,
+    "tier0": 73,
+    "derived": 17
+  },
+  {
+    "skill": "Soul Extraction",
+    "skill_id": "Metadata/Items/Gems/SkillGemSoulExtraction",
+    "group": "weapon_unspecified",
+    "direct": 61,
+    "tier0": 12,
+    "derived": 8
+  },
+  {
+    "skill": "Purity of Fire",
+    "skill_id": "Metadata/Items/Gems/SkillGemPurityOfFire",
+    "group": "spirit",
+    "direct": 36,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Purity of Ice",
+    "skill_id": "Metadata/Items/Gems/SkillGemPurityOfIce",
+    "group": "spirit",
+    "direct": 36,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Purity of Lightning",
+    "skill_id": "Metadata/Items/Gems/SkillGemPurityOfLightning",
+    "group": "spirit",
+    "direct": 36,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Impurity",
+    "skill_id": "Metadata/Items/Gems/SkillGemImpurity",
+    "group": "spirit",
+    "direct": 36,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Flameblast",
+    "skill_id": "Metadata/Items/Gems/SkillGemFlameblast",
+    "group": "weapon_unspecified",
+    "direct": 211,
+    "tier0": 71,
+    "derived": 26
+  },
+  {
+    "skill": "Ball Lightning",
+    "skill_id": "Metadata/Items/Gems/SkillGemBallLightning",
+    "group": "weapon_unspecified",
+    "direct": 250,
+    "tier0": 82,
+    "derived": 17
+  },
+  {
+    "skill": "Bone Offering",
+    "skill_id": "Metadata/Items/Gems/SkillGemBoneOffering",
+    "group": "weapon_unspecified",
+    "direct": 176,
+    "tier0": 58,
+    "derived": 19
+  },
+  {
+    "skill": "Herald of Ash",
+    "skill_id": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+    "group": "spirit",
+    "direct": 209,
+    "tier0": 69,
+    "derived": 15
+  },
+  {
+    "skill": "Herald of Ice",
+    "skill_id": "Metadata/Items/Gems/SkillGemHeraldOfIce",
+    "group": "spirit",
+    "direct": 208,
+    "tier0": 68,
+    "derived": 15
+  },
+  {
+    "skill": "Herald of Thunder",
+    "skill_id": "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+    "group": "spirit",
+    "direct": 209,
+    "tier0": 69,
+    "derived": 15
+  },
+  {
+    "skill": "Blasphemy",
+    "skill_id": "Metadata/Items/Gems/SkillGemBlasphemy",
+    "group": "spirit",
+    "direct": 39,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Infernal Cry",
+    "skill_id": "Metadata/Items/Gems/SkillGemInfernallCry",
+    "group": "weapon_unspecified",
+    "direct": 53,
+    "tier0": 16,
+    "derived": 19
+  },
+  {
+    "skill": "Righteous Descent",
+    "skill_id": "Metadata/Items/Gems/SkillGemRighteousDescent",
+    "group": "weapon_unspecified",
+    "direct": 265,
+    "tier0": 90,
+    "derived": 23
+  },
+  {
+    "skill": "Frost Bomb",
+    "skill_id": "Metadata/Items/Gems/SkillGemFrostBomb",
+    "group": "weapon_unspecified",
+    "direct": 229,
+    "tier0": 75,
+    "derived": 14
+  },
+  {
+    "skill": "Orb of Storms",
+    "skill_id": "Metadata/Items/Gems/SkillGemOrbOfStorms",
+    "group": "weapon_unspecified",
+    "direct": 227,
+    "tier0": 77,
+    "derived": 22
+  },
+  {
+    "skill": "Contagion",
+    "skill_id": "Metadata/Items/Gems/SkillGemContagion",
+    "group": "weapon_unspecified",
+    "direct": 58,
+    "tier0": 12,
+    "derived": 8
+  },
+  {
+    "skill": "Wither",
+    "skill_id": "Metadata/Items/Gems/SkillGemWither",
+    "group": "weapon_unspecified",
+    "direct": 40,
+    "tier0": 10,
+    "derived": 8
+  },
+  {
+    "skill": "Essence Drain",
+    "skill_id": "Metadata/Items/Gems/SkillGemEssenceDrain",
+    "group": "weapon_unspecified",
+    "direct": 238,
+    "tier0": 77,
+    "derived": 28
+  },
+  {
+    "skill": "Frostbolt",
+    "skill_id": "Metadata/Items/Gems/SkillGemFrostBolt",
+    "group": "weapon_unspecified",
+    "direct": 236,
+    "tier0": 79,
+    "derived": 26
+  },
+  {
+    "skill": "Skeletal Reaver",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalReaver",
+    "group": "spirit",
+    "direct": 217,
+    "tier0": 67,
+    "derived": 21
+  },
+  {
+    "skill": "Skeletal Brute",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalBrute",
+    "group": "spirit",
+    "direct": 228,
+    "tier0": 68,
+    "derived": 18
+  },
+  {
+    "skill": "Skeletal Sniper",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
+    "group": "spirit",
+    "direct": 229,
+    "tier0": 72,
+    "derived": 6
+  },
+  {
+    "skill": "Skeletal Frost Mage",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalFrostMage",
+    "group": "spirit",
+    "direct": 231,
+    "tier0": 71,
+    "derived": 11
+  },
+  {
+    "skill": "Skeletal Storm Mage",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
+    "group": "spirit",
+    "direct": 183,
+    "tier0": 62,
+    "derived": 6
+  },
+  {
+    "skill": "Skeletal Arsonist",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+    "group": "spirit",
+    "direct": 218,
+    "tier0": 70,
+    "derived": 15
+  },
+  {
+    "skill": "Skeletal Cleric",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+    "group": "spirit",
+    "direct": 37,
+    "tier0": 11,
+    "derived": 32
+  },
+  {
+    "skill": "Azmerian Wolf",
+    "skill_id": "Metadata/Items/Gems/SkillGemAzmerianWolf",
+    "group": "spirit",
+    "direct": 256,
+    "tier0": 79,
+    "derived": 12
+  },
+  {
+    "skill": "Mist Raven",
+    "skill_id": "Metadata/Items/Gems/SkillGemMistRaven",
+    "group": "spirit",
+    "direct": 234,
+    "tier0": 74,
+    "derived": 5
+  },
+  {
+    "skill": "Spiralling Conspiracy",
+    "skill_id": "Metadata/Items/Gems/SkillGemSpiralingConspiracy",
+    "group": "spirit",
+    "direct": 208,
+    "tier0": 69,
+    "derived": 39
+  },
+  {
+    "skill": "Vulnerability",
+    "skill_id": "Metadata/Items/Gems/SkillGemVulnerability",
+    "group": "weapon_unspecified",
+    "direct": 57,
+    "tier0": 16,
+    "derived": 14
+  },
+  {
+    "skill": "Soulrend",
+    "skill_id": "Metadata/Items/Gems/SkillGemSoulrend",
+    "group": "weapon_unspecified",
+    "direct": 237,
+    "tier0": 77,
+    "derived": 28
+  },
+  {
+    "skill": "Plague Bearer",
+    "skill_id": "Metadata/Items/Gems/SkillGemPlagueBearer",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Seismic Cry",
+    "skill_id": "Metadata/Items/Gems/SkillGemSeismicCry",
+    "group": "weapon_unspecified",
+    "direct": 213,
+    "tier0": 74,
+    "derived": 18
+  },
+  {
+    "skill": "Sigil of Power",
+    "skill_id": "Metadata/Items/Gems/SkillGemSigilOfPower",
+    "group": "weapon_unspecified",
+    "direct": 43,
+    "tier0": 12,
+    "derived": 0
+  },
+  {
+    "skill": "Rite of Restoration",
+    "skill_id": "Metadata/Items/Gems/SkillGemSigilOfLife",
+    "group": "weapon_unspecified",
+    "direct": 43,
+    "tier0": 12,
+    "derived": 0
+  },
+  {
+    "skill": "Flame Wall",
+    "skill_id": "Metadata/Items/Gems/SkillGemFlameWall",
+    "group": "weapon_unspecified",
+    "direct": 225,
+    "tier0": 75,
+    "derived": 27
+  },
+  {
+    "skill": "Hexblast",
+    "skill_id": "Metadata/Items/Gems/SkillGemHexblast",
+    "group": "weapon_unspecified",
+    "direct": 209,
+    "tier0": 73,
+    "derived": 26
+  },
+  {
+    "skill": "Exsanguinate",
+    "skill_id": "Metadata/Items/Gems/SkillGemExsanguinate",
+    "group": "weapon_unspecified",
+    "direct": 204,
+    "tier0": 72,
+    "derived": 32
+  },
+  {
+    "skill": "Reap",
+    "skill_id": "Metadata/Items/Gems/SkillGemReap",
+    "group": "weapon_unspecified",
+    "direct": 207,
+    "tier0": 70,
+    "derived": 22
+  },
+  {
+    "skill": "Eye of Winter",
+    "skill_id": "Metadata/Items/Gems/SkillGemEyeOfWinter",
+    "group": "weapon_unspecified",
+    "direct": 229,
+    "tier0": 77,
+    "derived": 32
+  },
+  {
+    "skill": "Tornado",
+    "skill_id": "Metadata/Items/Gems/SkillGemTornado",
+    "group": "weapon_unspecified",
+    "direct": 64,
+    "tier0": 13,
+    "derived": 8
+  },
+  {
+    "skill": "Lightning Conduit",
+    "skill_id": "Metadata/Items/Gems/SkillGemLightningConduit",
+    "group": "weapon_unspecified",
+    "direct": 202,
+    "tier0": 71,
+    "derived": 26
+  },
+  {
+    "skill": "Galvanic Field",
+    "skill_id": "Metadata/Items/Gems/SkillGemGalvanicField",
+    "group": "weapon_unspecified",
+    "direct": 215,
+    "tier0": 73,
+    "derived": 22
+  },
+  {
+    "skill": "Comet",
+    "skill_id": "Metadata/Items/Gems/SkillGemComet",
+    "group": "weapon_unspecified",
+    "direct": 211,
+    "tier0": 73,
+    "derived": 26
+  },
+  {
+    "skill": "Consecrate",
+    "skill_id": "Metadata/Items/Gems/SkillGemStaffConsecrate",
+    "group": "weapon_unspecified",
+    "direct": 45,
+    "tier0": 13,
+    "derived": 8
+  },
+  {
+    "skill": "Mana Tempest",
+    "skill_id": "Metadata/Items/Gems/SkillGemManaTempest",
+    "group": "weapon_unspecified",
+    "direct": 40,
+    "tier0": 15,
+    "derived": 4
+  },
+  {
+    "skill": "Volcano",
+    "skill_id": "Metadata/Items/Gems/SkillGemVolcano",
+    "group": "weapon_unspecified",
+    "direct": 246,
+    "tier0": 78,
+    "derived": 22
+  },
+  {
+    "skill": "Wolf Pack",
+    "skill_id": "Metadata/Items/Gems/SkillGemWolfPack",
+    "group": "spirit",
+    "direct": 216,
+    "tier0": 69,
+    "derived": 21
+  },
+  {
+    "skill": "Earthrend",
+    "skill_id": "Metadata/Items/Gems/SkillGemEarthrend",
+    "group": "explicit_sword",
+    "direct": 290,
+    "tier0": 94,
+    "derived": 35
+  },
+  {
+    "skill": "Lightning Bolt",
+    "skill_id": "Metadata/Items/Gems/SkillGemLightningBolt",
+    "group": "weapon_unspecified",
+    "direct": 210,
+    "tier0": 74,
+    "derived": 26
+  },
+  {
+    "skill": "Unleash",
+    "skill_id": "Metadata/Items/Gems/SkillGemUnleash",
+    "group": "weapon_unspecified",
+    "direct": 38,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Thunderstorm",
+    "skill_id": "Metadata/Items/Gems/SkillGemThunderstorm",
+    "group": "weapon_unspecified",
+    "direct": 218,
+    "tier0": 75,
+    "derived": 22
+  },
+  {
+    "skill": "Cast on Elemental Ailment",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnElementalAilment",
+    "group": "spirit",
+    "direct": 43,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Cast on Melee Kill",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnMeleeKill",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Cast on Critical",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnCriticalStrike",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Barrier Invocation",
+    "skill_id": "Metadata/Items/Gems/SkillGemBarrierInvocation",
+    "group": "spirit",
+    "direct": 44,
+    "tier0": 15,
+    "derived": 4
+  },
+  {
+    "skill": "Cast on Dodge",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnDodge",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Cast on Melee Stun",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnMeleeStun",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Lingering Illusion",
+    "skill_id": "Metadata/Items/Gems/SkillGemLingeringIllusion",
+    "group": "spirit",
+    "direct": 55,
+    "tier0": 17,
+    "derived": 0
+  },
+  {
+    "skill": "Ghost Dance",
+    "skill_id": "Metadata/Items/Gems/SkillGemGhostDance",
+    "group": "spirit",
+    "direct": 41,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Spell Totem",
+    "skill_id": "Metadata/Items/Gems/SkillGemMetaSpellTotem",
+    "group": "weapon_unspecified",
+    "direct": 40,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Pain Offering",
+    "skill_id": "Metadata/Items/Gems/SkillGemPainOffering",
+    "group": "weapon_unspecified",
+    "direct": 43,
+    "tier0": 12,
+    "derived": 14
+  },
+  {
+    "skill": "Chaos Bolt",
+    "skill_id": "Metadata/Items/Gems/SkillGemChaosbolt",
+    "group": "weapon_unspecified",
+    "direct": 229,
+    "tier0": 77,
+    "derived": 32
+  },
+  {
+    "skill": "Bonestorm",
+    "skill_id": "Metadata/Items/Gems/SkillGemBonestorm",
+    "group": "weapon_unspecified",
+    "direct": 240,
+    "tier0": 77,
+    "derived": 24
+  },
+  {
+    "skill": "Bone Cage",
+    "skill_id": "Metadata/Items/Gems/SkillGemBoneCage",
+    "group": "weapon_unspecified",
+    "direct": 214,
+    "tier0": 73,
+    "derived": 22
+  },
+  {
+    "skill": "Unearth",
+    "skill_id": "Metadata/Items/Gems/SkillGemUnearth",
+    "group": "weapon_unspecified",
+    "direct": 289,
+    "tier0": 84,
+    "derived": 25
+  },
+  {
+    "skill": "Firebolt",
+    "skill_id": "Metadata/Items/Gems/SkillGemFirebolt",
+    "group": "weapon_unspecified",
+    "direct": 237,
+    "tier0": 79,
+    "derived": 26
+  },
+  {
+    "skill": "Fireball",
+    "skill_id": "Metadata/Items/Gems/SkillGemFireball",
+    "group": "weapon_unspecified",
+    "direct": 241,
+    "tier0": 79,
+    "derived": 26
+  },
+  {
+    "skill": "Snap",
+    "skill_id": "Metadata/Items/Gems/SkillGemSnap",
+    "group": "weapon_unspecified",
+    "direct": 216,
+    "tier0": 74,
+    "derived": 26
+  },
+  {
+    "skill": "Mana Remnants",
+    "skill_id": "Metadata/Items/Gems/SkillGemManaRemnants",
+    "group": "spirit",
+    "direct": 45,
+    "tier0": 16,
+    "derived": 4
+  },
+  {
+    "skill": "Sanguine Revelry",
+    "skill_id": "Metadata/Items/Gems/SkillGemSanguineRevelry",
+    "group": "spirit",
+    "direct": 45,
+    "tier0": 16,
+    "derived": 4
+  },
+  {
+    "skill": "Freezing Shards",
+    "skill_id": "Metadata/Items/Gems/SkillGemFreezingShards",
+    "group": "weapon_unspecified",
+    "direct": 230,
+    "tier0": 78,
+    "derived": 32
+  },
+  {
+    "skill": "Rhoa Mount",
+    "skill_id": "Metadata/Items/Gems/SkillGemRhoaMount",
+    "group": "spirit",
+    "direct": 242,
+    "tier0": 75,
+    "derived": 21
+  },
+  {
+    "skill": "Decompose",
+    "skill_id": "Metadata/Items/Gems/SkillGemCorpseCloud",
+    "group": "weapon_unspecified",
+    "direct": 220,
+    "tier0": 73,
+    "derived": 17
+  },
+  {
+    "skill": "Raging Spirits",
+    "skill_id": "Metadata/Items/Gems/SkillGemRagingSpirits",
+    "group": "spirit",
+    "direct": 245,
+    "tier0": 71,
+    "derived": 17
+  },
+  {
+    "skill": "Wind Dancer",
+    "skill_id": "Metadata/Items/Gems/SkillGemWindDancer",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Profane Ritual",
+    "skill_id": "Metadata/Items/Gems/SkillGemProfaneRitual",
+    "group": "weapon_unspecified",
+    "direct": 73,
+    "tier0": 15,
+    "derived": 8
+  },
+  {
+    "skill": "Soul Offering",
+    "skill_id": "Metadata/Items/Gems/SkillGemSoulOffering",
+    "group": "weapon_unspecified",
+    "direct": 39,
+    "tier0": 12,
+    "derived": 6
+  },
+  {
+    "skill": "Dark Effigy",
+    "skill_id": "Metadata/Items/Gems/SkillGemDarkEffigy",
+    "group": "weapon_unspecified",
+    "direct": 38,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Skeletal Warrior",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkeletalWarrior",
+    "group": "spirit",
+    "direct": 212,
+    "tier0": 65,
+    "derived": 21
+  },
+  {
+    "skill": "Grim Feast",
+    "skill_id": "Metadata/Items/Gems/SkillGemGrimFeast",
+    "group": "spirit",
+    "direct": 49,
+    "tier0": 16,
+    "derived": 4
+  },
+  {
+    "skill": "Cast on Minion Death",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnMinionDeath",
+    "group": "spirit",
+    "direct": 45,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Scavenged Plating",
+    "skill_id": "Metadata/Items/Gems/SkillGemScavengedPlating",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Mana Drain",
+    "skill_id": "Metadata/Items/Gems/SkillGemManaDrain",
+    "group": "weapon_unspecified",
+    "direct": 26,
+    "tier0": 9,
+    "derived": 4
+  },
+  {
+    "skill": "Bone Blast",
+    "skill_id": "Metadata/Items/Gems/SkillGemBoneBlast",
+    "group": "weapon_unspecified",
+    "direct": 214,
+    "tier0": 73,
+    "derived": 22
+  },
+  {
+    "skill": "Blink",
+    "skill_id": "Metadata/Items/Gems/SkillGemBlinkReservation",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Black Powder Blitz",
+    "skill_id": "Metadata/Items/Gems/SkillGemBlackPowderBlitzReservation",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Malice",
+    "skill_id": "Metadata/Items/Gems/SkillGemMalice",
+    "group": "spirit",
+    "direct": 39,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Living Bomb",
+    "skill_id": "Metadata/Items/Gems/SkillGemLivingBombPlayer",
+    "group": "weapon_unspecified",
+    "direct": 221,
+    "tier0": 74,
+    "derived": 22
+  },
+  {
+    "skill": "Ember Fusillade",
+    "skill_id": "Metadata/Items/Gems/SkillGemEmberFusillade",
+    "group": "weapon_unspecified",
+    "direct": 245,
+    "tier0": 79,
+    "derived": 22
+  },
+  {
+    "skill": "His Scattering Calamity",
+    "skill_id": "Metadata/Items/Gems/SkillGemScatteringCalamity",
+    "group": "weapon_unspecified",
+    "direct": 241,
+    "tier0": 80,
+    "derived": 22
+  },
+  {
+    "skill": "Sword Slash",
+    "skill_id": "Metadata/Items/Gems/SkillGemPlayerDefault1HSword",
+    "group": "explicit_sword",
+    "direct": 297,
+    "tier0": 93,
+    "derived": 38
+  },
+  {
+    "skill": "Sword Slash",
+    "skill_id": "Metadata/Items/Gems/SkillGemPlayerDefaultSwordShield",
+    "group": "explicit_sword",
+    "direct": 297,
+    "tier0": 93,
+    "derived": 38
+  },
+  {
+    "skill": "Sword Slash",
+    "skill_id": "Metadata/Items/Gems/SkillGemPlayerDefaultSwordSword",
+    "group": "explicit_sword",
+    "direct": 297,
+    "tier0": 93,
+    "derived": 38
+  },
+  {
+    "skill": "Decompose",
+    "skill_id": "Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud",
+    "group": "weapon_unspecified",
+    "direct": 184,
+    "tier0": 60,
+    "derived": 6
+  },
+  {
+    "skill": "War Banner",
+    "skill_id": "Metadata/Items/Gems/SkillGemWarBanner",
+    "group": "spirit",
+    "direct": 46,
+    "tier0": 14,
+    "derived": 0
+  },
+  {
+    "skill": "Defiance Banner",
+    "skill_id": "Metadata/Items/Gems/SkillGemDefianceBanner",
+    "group": "spirit",
+    "direct": 46,
+    "tier0": 14,
+    "derived": 0
+  },
+  {
+    "skill": "Dread Banner",
+    "skill_id": "Metadata/Items/Gems/SkillGemDreadBanner",
+    "group": "spirit",
+    "direct": 46,
+    "tier0": 14,
+    "derived": 0
+  },
+  {
+    "skill": "Freezing Mark",
+    "skill_id": "Metadata/Items/Gems/SkillGemFreezingMark",
+    "group": "weapon_unspecified",
+    "direct": 37,
+    "tier0": 11,
+    "derived": 0
+  },
+  {
+    "skill": "Voltaic Mark",
+    "skill_id": "Metadata/Items/Gems/SkillGemVoltaicMark",
+    "group": "weapon_unspecified",
+    "direct": 37,
+    "tier0": 11,
+    "derived": 0
+  },
+  {
+    "skill": "Time of Need",
+    "skill_id": "Metadata/Items/Gems/SkillGemTimeOfNeed",
+    "group": "spirit",
+    "direct": 41,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Elemental Invocation",
+    "skill_id": "Metadata/Items/Gems/SkillGemElementalInvocation",
+    "group": "spirit",
+    "direct": 47,
+    "tier0": 15,
+    "derived": 4
+  },
+  {
+    "skill": "Attrition",
+    "skill_id": "Metadata/Items/Gems/SkillGemAttrition",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Elemental Conflux",
+    "skill_id": "Metadata/Items/Gems/SkillGemElementalConflux",
+    "group": "spirit",
+    "direct": 42,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Charge Regulation",
+    "skill_id": "Metadata/Items/Gems/SkillGemChargeRegulation",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Overwhelming Presence",
+    "skill_id": "Metadata/Items/Gems/SkillGemOverwhelmingPresence",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Alchemist's Boon",
+    "skill_id": "Metadata/Items/Gems/SkillGemAlchemistsBoon",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Reaper's Invocation",
+    "skill_id": "Metadata/Items/Gems/SkillGemReapersInvocation",
+    "group": "spirit",
+    "direct": 44,
+    "tier0": 15,
+    "derived": 4
+  },
+  {
+    "skill": "Sacrifice",
+    "skill_id": "Metadata/Items/Gems/SkillGemSacrifice",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Archmage",
+    "skill_id": "Metadata/Items/Gems/SkillGemArchmage",
+    "group": "spirit",
+    "direct": 36,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Berserk",
+    "skill_id": "Metadata/Items/Gems/SkillGemBerserk",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Herald of Plague",
+    "skill_id": "Metadata/Items/Gems/SkillGemHeraldOfPlague",
+    "group": "spirit",
+    "direct": 37,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Herald of Blood",
+    "skill_id": "Metadata/Items/Gems/SkillGemHeraldOfBlood",
+    "group": "spirit",
+    "direct": 208,
+    "tier0": 68,
+    "derived": 15
+  },
+  {
+    "skill": "Withering Presence",
+    "skill_id": "Metadata/Items/Gems/SkillGemWitheringPresence",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Ravenous Swarm",
+    "skill_id": "Metadata/Items/Gems/SkillGemRavenousSwarm",
+    "group": "spirit",
+    "direct": 245,
+    "tier0": 72,
+    "derived": 11
+  },
+  {
+    "skill": "Combat Frenzy",
+    "skill_id": "Metadata/Items/Gems/SkillGemCombatFrenzy",
+    "group": "spirit",
+    "direct": 41,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Cast on Block",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnBlock",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Curse on Block",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastCurseOnBlock",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Ember Fusillade",
+    "skill_id": "Metadata/Items/Gems/SkillGemUniqueDuskVigilTriggeredBlazingCluster",
+    "group": "weapon_unspecified",
+    "direct": 203,
+    "tier0": 65,
+    "derived": 14
+  },
+  {
+    "skill": "Spark",
+    "skill_id": "Metadata/Items/Gems/SkillGemUniqueEarthboundTriggeredSpark",
+    "group": "weapon_unspecified",
+    "direct": 201,
+    "tier0": 65,
+    "derived": 18
+  },
+  {
+    "skill": "Lightning Bolt",
+    "skill_id": "Metadata/Items/Gems/SkillGemUniqueBreachLightningBolt",
+    "group": "weapon_unspecified",
+    "direct": 174,
+    "tier0": 60,
+    "derived": 15
+  },
+  {
+    "skill": "Bloodhound's Mark",
+    "skill_id": "Metadata/Items/Gems/SkillGemBloodhoundsMark",
+    "group": "weapon_unspecified",
+    "direct": 37,
+    "tier0": 11,
+    "derived": 0
+  },
+  {
+    "skill": "Tame Beast",
+    "skill_id": "Metadata/Items/Gems/SkillGemTameBeast",
+    "group": "weapon_unspecified",
+    "direct": 24,
+    "tier0": 12,
+    "derived": 0
+  },
+  {
+    "skill": "Cast on Charm Use",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastOnCharmUse",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Trinity",
+    "skill_id": "Metadata/Items/Gems/SkillGemTrinity",
+    "group": "spirit",
+    "direct": 38,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Trail of Caltrops",
+    "skill_id": "Metadata/Items/Gems/SkillGemTrailOfCaltrops",
+    "group": "spirit",
+    "direct": 40,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Chaotic Surge",
+    "skill_id": "Metadata/Items/Gems/SkillGemChaosSpearTriggerChaosSurge",
+    "group": "weapon_unspecified",
+    "direct": 199,
+    "tier0": 67,
+    "derived": 12
+  },
+  {
+    "skill": "Thundergod's Wrath",
+    "skill_id": "Metadata/Items/Gems/SkillGemCastLightningSpellOnHit",
+    "group": "spirit",
+    "direct": 41,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Convalescence",
+    "skill_id": "Metadata/Items/Gems/SkillGemConvalescence",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Gemini Surge",
+    "skill_id": "Metadata/Items/Gems/SkillGemGeminiSurge",
+    "group": "weapon_unspecified",
+    "direct": 200,
+    "tier0": 67,
+    "derived": 12
+  },
+  {
+    "skill": "Bursting Fen Toad",
+    "skill_id": "Metadata/Items/Gems/SkillGemExplodingPoisonToad",
+    "group": "weapon_unspecified",
+    "direct": 196,
+    "tier0": 67,
+    "derived": 16
+  },
+  {
+    "skill": "Iron Ward",
+    "skill_id": "Metadata/Items/Gems/SkillGemIronWard",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Entangle",
+    "skill_id": "Metadata/Items/Gems/SkillGemEntangle",
+    "group": "weapon_unspecified",
+    "direct": 219,
+    "tier0": 74,
+    "derived": 22
+  },
+  {
+    "skill": "Ice Fragments",
+    "skill_id": "Metadata/Items/Gems/SkillGemIceFragments",
+    "group": "weapon_unspecified",
+    "direct": 218,
+    "tier0": 71,
+    "derived": 19
+  },
+  {
+    "skill": "Icestorm",
+    "skill_id": "Metadata/Items/Gems/SkillGemIcestorm",
+    "group": "weapon_unspecified",
+    "direct": 213,
+    "tier0": 73,
+    "derived": 22
+  },
+  {
+    "skill": "Pinnacle of Power",
+    "skill_id": "Metadata/Items/Gems/SkillGemPinnacleOfPower",
+    "group": "weapon_unspecified",
+    "direct": 33,
+    "tier0": 9,
+    "derived": 0
+  },
+  {
+    "skill": "Heart of Ice",
+    "skill_id": "Metadata/Items/Gems/SkillGemHeartOfIce",
+    "group": "spirit",
+    "direct": 41,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Thrashing Vines",
+    "skill_id": "Metadata/Items/Gems/SkillGemThrashingVines",
+    "group": "weapon_unspecified",
+    "direct": 214,
+    "tier0": 72,
+    "derived": 22
+  },
+  {
+    "skill": "Fulmination",
+    "skill_id": "Metadata/Items/Gems/SkillGemFulmination",
+    "group": "spirit",
+    "direct": 171,
+    "tier0": 61,
+    "derived": 19
+  },
+  {
+    "skill": "Ancestral Cry",
+    "skill_id": "Metadata/Items/Gems/SkillGemAncestralCry",
+    "group": "explicit_sword",
+    "direct": 49,
+    "tier0": 14,
+    "derived": 26
+  },
+  {
+    "skill": "Feast of Flesh",
+    "skill_id": "Metadata/Items/Gems/SkillGemFeastOfFlesh",
+    "group": "weapon_unspecified",
+    "direct": 34,
+    "tier0": 10,
+    "derived": 12
+  },
+  {
+    "skill": "Spellslinger",
+    "skill_id": "Metadata/Items/Gems/SkillGemSpellslinger",
+    "group": "spirit",
+    "direct": 44,
+    "tier0": 15,
+    "derived": 4
+  },
+  {
+    "skill": "Future-Past",
+    "skill_id": "Metadata/Items/Gems/SkillGemFuturePast",
+    "group": "spirit",
+    "direct": 39,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Runic Tempering",
+    "skill_id": "Metadata/Items/Gems/SkillGemRunicTempering",
+    "group": "weapon_unspecified",
+    "direct": 191,
+    "tier0": 67,
+    "derived": 22
+  },
+  {
+    "skill": "His Winnowing Flame",
+    "skill_id": "Metadata/Items/Gems/SkillGemHisWinnowingFlame",
+    "group": "weapon_unspecified",
+    "direct": 201,
+    "tier0": 69,
+    "derived": 26
+  },
+  {
+    "skill": "His Foul Emergence",
+    "skill_id": "Metadata/Items/Gems/SkillGemHisFoulEmergence",
+    "group": "weapon_unspecified",
+    "direct": 218,
+    "tier0": 75,
+    "derived": 9
+  },
+  {
+    "skill": "Siphon Elements",
+    "skill_id": "Metadata/Items/Gems/SkillGemSiphonElements",
+    "group": "spirit",
+    "direct": 48,
+    "tier0": 16,
+    "derived": 4
+  },
+  {
+    "skill": "Frost Darts",
+    "skill_id": "Metadata/Items/Gems/SkillGemFrostDarts",
+    "group": "weapon_unspecified",
+    "direct": 240,
+    "tier0": 79,
+    "derived": 26
+  },
+  {
+    "skill": "Briarpatch",
+    "skill_id": "Metadata/Items/Gems/SkillGemBriarpatch",
+    "group": "spirit",
+    "direct": 197,
+    "tier0": 64,
+    "derived": 6
+  },
+  {
+    "skill": "Eternal Rage",
+    "skill_id": "Metadata/Items/Gems/SkillGemEternalRage",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Savage Fury",
+    "skill_id": "Metadata/Items/Gems/SkillGemSavageFury",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "The Stars Answer",
+    "skill_id": "Metadata/Items/Gems/SkillGemTheStarsAnswer",
+    "group": "weapon_unspecified",
+    "direct": 37,
+    "tier0": 9,
+    "derived": 8
+  },
+  {
+    "skill": "Mirror of Refraction",
+    "skill_id": "Metadata/Items/Gems/SkillGemMirrorOfRefraction",
+    "group": "spirit",
+    "direct": 47,
+    "tier0": 14,
+    "derived": 0
+  },
+  {
+    "skill": "Barkskin",
+    "skill_id": "Metadata/Items/Gems/SkillGemBarkskin",
+    "group": "spirit",
+    "direct": 39,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Bloodied Blade",
+    "skill_id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
+    "group": "explicit_sword",
+    "direct": 298,
+    "tier0": 95,
+    "derived": 38
+  },
+  {
+    "skill": "Sand Scour",
+    "skill_id": "Metadata/Items/Gems/SkillGemSandScour",
+    "group": "explicit_sword",
+    "direct": 300,
+    "tier0": 92,
+    "derived": 35
+  },
+  {
+    "skill": "Wildwood's Gifts",
+    "skill_id": "Metadata/Items/Gems/SkillGemAncientGifts",
+    "group": "spirit",
+    "direct": 45,
+    "tier0": 16,
+    "derived": 4
+  },
+  {
+    "skill": "Cyclone",
+    "skill_id": "Metadata/Items/Gems/SkillGemCyclone",
+    "group": "explicit_sword",
+    "direct": 307,
+    "tier0": 92,
+    "derived": 38
+  },
+  {
+    "skill": "Engage",
+    "skill_id": "Metadata/Items/Gems/SkillGemEngage",
+    "group": "explicit_sword",
+    "direct": 300,
+    "tier0": 97,
+    "derived": 35
+  },
+  {
+    "skill": "Azmerian Swarms",
+    "skill_id": "Metadata/Items/Gems/SkillGemAzmerianSwarm",
+    "group": "spirit",
+    "direct": 248,
+    "tier0": 72,
+    "derived": 17
+  },
+  {
+    "skill": "Harbinger of Madness",
+    "skill_id": "Metadata/Items/Gems/SkillGemHarbingerOfMadness",
+    "group": "spirit",
+    "direct": 174,
+    "tier0": 61,
+    "derived": 15
+  },
+  {
+    "skill": "Rending Dash",
+    "skill_id": "Metadata/Items/Gems/SkillGemRendingDash",
+    "group": "explicit_sword",
+    "direct": 284,
+    "tier0": 92,
+    "derived": 28
+  },
+  {
+    "skill": "Spirit Vessel",
+    "skill_id": "Metadata/Items/Gems/SkillGemSpiritVessel",
+    "group": "spirit",
+    "direct": 215,
+    "tier0": 69,
+    "derived": 17
+  },
+  {
+    "skill": "Perforate",
+    "skill_id": "Metadata/Items/Gems/SkillGemPerforate",
+    "group": "explicit_sword",
+    "direct": 302,
+    "tier0": 94,
+    "derived": 38
+  },
+  {
+    "skill": "Charged Slash",
+    "skill_id": "Metadata/Items/Gems/SkillGemChargedSlash",
+    "group": "explicit_sword",
+    "direct": 326,
+    "tier0": 104,
+    "derived": 42
+  },
+  {
+    "skill": "Haemorrhage",
+    "skill_id": "Metadata/Items/Gems/SkillGemHaemorrhage",
+    "group": "explicit_sword",
+    "direct": 299,
+    "tier0": 97,
+    "derived": 42
+  },
+  {
+    "skill": "Midnight Zenith",
+    "skill_id": "Metadata/Items/Gems/SkillGemMidnightStar",
+    "group": "spirit",
+    "direct": 185,
+    "tier0": 61,
+    "derived": 14
+  },
+  {
+    "skill": "Echoing Strikes",
+    "skill_id": "Metadata/Items/Gems/SkillGemEchoingStrikes",
+    "group": "explicit_sword",
+    "direct": 41,
+    "tier0": 14,
+    "derived": 4
+  },
+  {
+    "skill": "Slicing Winds",
+    "skill_id": "Metadata/Items/Gems/SkillGemSlicingWinds",
+    "group": "explicit_sword",
+    "direct": 35,
+    "tier0": 11,
+    "derived": 0
+  },
+  {
+    "skill": "Molten Shower",
+    "skill_id": "Metadata/Items/Gems/SkillGemMoltenShower",
+    "group": "weapon_unspecified",
+    "direct": 212,
+    "tier0": 69,
+    "derived": 17
+  },
+  {
+    "skill": "Herald of the Royal Queen",
+    "skill_id": "Metadata/Items/Gems/SkillGemUniqueAtziriHerald",
+    "group": "spirit",
+    "direct": 208,
+    "tier0": 68,
+    "derived": 15
+  },
+  {
+    "skill": "Smash to Smithereens",
+    "skill_id": "Metadata/Items/Gems/SkillGemSmashToSmithereens",
+    "group": "explicit_sword",
+    "direct": 198,
+    "tier0": 68,
+    "derived": 16
+  },
+  {
+    "skill": "Eviscerate",
+    "skill_id": "Metadata/Items/Gems/SkillGemSwordEviscerate",
+    "group": "explicit_sword",
+    "direct": 284,
+    "tier0": 90,
+    "derived": 37
+  },
+  {
+    "skill": "Rain of Steel",
+    "skill_id": "Metadata/Items/Gems/SkillGemRainOfSteel",
+    "group": "explicit_sword",
+    "direct": 252,
+    "tier0": 85,
+    "derived": 26
+  },
+  {
+    "skill": "Intimidate",
+    "skill_id": "Metadata/Items/Gems/SkillGemIntimidate",
+    "group": "weapon_unspecified",
+    "direct": 48,
+    "tier0": 16,
+    "derived": 23
+  },
+  {
+    "skill": "Seething Metal",
+    "skill_id": "Metadata/Items/Gems/SkillGemSeethingMetal",
+    "group": "spirit",
+    "direct": 230,
+    "tier0": 73,
+    "derived": 15
+  },
+  {
+    "skill": "Blade Conduit",
+    "skill_id": "Metadata/Items/Gems/SkillGemBladeConduit",
+    "group": "explicit_sword",
+    "direct": 258,
+    "tier0": 88,
+    "derived": 11
+  },
+  {
+    "skill": "Poison Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemPoisonTrap",
+    "group": "weapon_unspecified",
+    "direct": 54,
+    "tier0": 18,
+    "derived": 5
+  },
+  {
+    "skill": "Fire Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemFireTrap",
+    "group": "weapon_unspecified",
+    "direct": 53,
+    "tier0": 18,
+    "derived": 5
+  },
+  {
+    "skill": "Concussive Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemConcussiveTrap",
+    "group": "weapon_unspecified",
+    "direct": 56,
+    "tier0": 18,
+    "derived": 1
+  },
+  {
+    "skill": "Freezing Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemFreezingTrap",
+    "group": "weapon_unspecified",
+    "direct": 53,
+    "tier0": 18,
+    "derived": 5
+  },
+  {
+    "skill": "Electrocution Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemElectrocutionTrap",
+    "group": "weapon_unspecified",
+    "direct": 53,
+    "tier0": 18,
+    "derived": 5
+  },
+  {
+    "skill": "Blood Rage",
+    "skill_id": "Metadata/Items/Gems/SkillGemBloodRage",
+    "group": "weapon_unspecified",
+    "direct": 31,
+    "tier0": 12,
+    "derived": 4
+  },
+  {
+    "skill": "Detonate",
+    "skill_id": "Metadata/Items/Gems/SkillGemDetonate",
+    "group": "weapon_unspecified",
+    "direct": 14,
+    "tier0": 8,
+    "derived": 0
+  },
+  {
+    "skill": "Null Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemNullTrap",
+    "group": "weapon_unspecified",
+    "direct": 53,
+    "tier0": 18,
+    "derived": 5
+  },
+  {
+    "skill": "Cluster Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemClusterTrap",
+    "group": "weapon_unspecified",
+    "direct": 52,
+    "tier0": 18,
+    "derived": 5
+  },
+  {
+    "skill": "Whispers of the Damned",
+    "skill_id": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned",
+    "group": "weapon_unspecified",
+    "direct": 51,
+    "tier0": 16,
+    "derived": 19
+  },
+  {
+    "skill": "Contingency Plan",
+    "skill_id": "Metadata/Items/Gems/SkillGemContingencyPlan",
+    "group": "weapon_unspecified",
+    "direct": 26,
+    "tier0": 11,
+    "derived": 0
+  },
+  {
+    "skill": "Scrap Collector",
+    "skill_id": "Metadata/Items/Gems/SkillGemScrapCollector",
+    "group": "spirit",
+    "direct": 45,
+    "tier0": 16,
+    "derived": 4
+  },
+  {
+    "skill": "Grim Bargain",
+    "skill_id": "Metadata/Items/Gems/SkillGemGrimBargain",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Cloak of Darkness",
+    "skill_id": "Metadata/Items/Gems/SkillGemCloakOfDarkness",
+    "group": "spirit",
+    "direct": 35,
+    "tier0": 13,
+    "derived": 4
+  },
+  {
+    "skill": "Eclipse",
+    "skill_id": "Metadata/Items/Gems/SkillGemEclipse",
+    "group": "explicit_sword",
+    "direct": 28,
+    "tier0": 9,
+    "derived": 4
+  },
+  {
+    "skill": "Jagged Edge",
+    "skill_id": "Metadata/Items/Gems/SkillGemJaggedEdge",
+    "group": "spirit",
+    "direct": 39,
+    "tier0": 13,
+    "derived": 0
+  },
+  {
+    "skill": "Gladiator's Prowess",
+    "skill_id": "Metadata/Items/Gems/SkillGemGladiatorsProwess",
+    "group": "explicit_sword",
+    "direct": 301,
+    "tier0": 92,
+    "derived": 34
+  },
+  {
+    "skill": "Skewer",
+    "skill_id": "Metadata/Items/Gems/SkillGemSkewer",
+    "group": "explicit_sword",
+    "direct": 287,
+    "tier0": 92,
+    "derived": 48
+  },
+  {
+    "skill": "Shock and Awe",
+    "skill_id": "Metadata/Items/Gems/SkillGemShockAndAwe",
+    "group": "explicit_sword",
+    "direct": 31,
+    "tier0": 9,
+    "derived": 0
+  },
+  {
+    "skill": "Sandblast",
+    "skill_id": "Metadata/Items/Gems/SkillGemSandblast",
+    "group": "explicit_sword",
+    "direct": 287,
+    "tier0": 87,
+    "derived": 35
+  },
+  {
+    "skill": "Weaver's Trap",
+    "skill_id": "Metadata/Items/Gems/SkillGemWeaverTrap",
+    "group": "weapon_unspecified",
+    "direct": 43,
+    "tier0": 15,
+    "derived": 6
+  },
+  {
+    "skill": "Spirits of Solerai",
+    "skill_id": "Metadata/Items/Gems/SkillGemSpiritsOfSolerai",
+    "group": "spirit",
+    "direct": 47,
+    "tier0": 13,
+    "derived": 0
+  }
+]
