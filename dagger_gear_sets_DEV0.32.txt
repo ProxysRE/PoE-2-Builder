@@ -1,0 +1,30 @@
+runs 1128
+ROUTE 113-common-gen {'inc': 362, 'speed': 44, 'def': 111, 'impale': 24, 'extract': 95, 'poison': 165, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'mana': 28} {'inc': 362, 'speed': 44, 'def': 111, 'impale': 24, 'extract': 95, 'poison': 165, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'mana': 28} [(True, False, 275818, 23683), (True, True, 412753, 39324), (False, False, 275818, 23683), (False, True, 412753, 39324)]
+ROUTE 101-extract-gen {'inc': 384, 'speed': 48, 'impale': 24, 'extract': 95, 'poison': 145, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'def': 126} {'inc': 443, 'speed': 18, 'impale': 24, 'extract': 95, 'poison': 171, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'def': 96} [(True, False, 314316, 25610), (True, True, 442752, 36682), (False, False, 297466, 24737), (False, True, 416579, 35479)]
+ROUTE 101-extract-extract {'inc': 384, 'speed': 48, 'impale': 24, 'extract': 95, 'poison': 145, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'def': 126} {'inc': 443, 'speed': 18, 'impale': 24, 'extract': 95, 'poison': 171, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'def': 96} [(True, False, 314316, 25610), (True, True, 442752, 36682), (False, False, 297466, 24737), (False, True, 416579, 35479)]
+ROUTE 89-extract-extract {'inc': 308, 'speed': 50, 'impale': 54, 'extract': 95, 'poison': 173, 'duration': 129, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'def': 66} {'inc': 443, 'speed': 18, 'impale': 24, 'extract': 95, 'poison': 171, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2, 'def': 96} [(True, False, 310548, 27167), (True, True, 466409, 36821), (False, False, 325931, 27260), (False, True, 491804, 36932)]
+ROUTE 101-common-gen {'inc': 316, 'speed': 58, 'def': 111, 'impale': 36, 'extract': 95, 'poison': 157, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2} {'inc': 403, 'speed': 42, 'def': 111, 'impale': 24, 'extract': 95, 'poison': 165, 'duration': 109, 'impale_cap': 2, 'fast': 5, 'cap': 2} [(True, False, 306364, 26550), (True, True, 440063, 41699), (False, False, 300863, 26215), (False, True, 431591, 41162)]
+GEAR entry Cinquedea 0 False 253 256011 16911
+GEAR entry Cinquedea 0 True 253 394539 32334
+GEAR entry Cinquedea 1 False 253 335490 23217
+GEAR entry Cinquedea 1 True 253 445927 36701
+GEAR entry Cinquedea 2 False 253 359672 23943
+GEAR entry Cinquedea 2 True 253 505762 30772
+GEAR entry Parrying Dagger 0 False 269 270704 18193
+GEAR entry Parrying Dagger 0 True 269 403627 37511
+GEAR mid Cinquedea 0 False 430 427004 32838
+GEAR mid Cinquedea 0 True 430 624080 57690
+GEAR mid Cinquedea 1 False 430 534294 47211
+GEAR mid Cinquedea 1 True 430 779412 67260
+GEAR mid Cinquedea 2 False 430 623571 44686
+GEAR mid Cinquedea 2 True 430 934671 58155
+GEAR mid Parrying Dagger 0 False 453 452171 33351
+GEAR mid Parrying Dagger 0 True 453 702246 62762
+GEAR high Cinquedea 0 False 563 570408 42062
+GEAR high Cinquedea 0 True 563 837191 77285
+GEAR high Cinquedea 1 False 563 681037 52298
+GEAR high Cinquedea 1 True 563 997609 77979
+GEAR high Cinquedea 2 False 563 771836 57483
+GEAR high Cinquedea 2 True 563 1157020 86448
+GEAR high Parrying Dagger 0 False 593 597516 42947
+GEAR high Parrying Dagger 0 True 593 875603 62686
