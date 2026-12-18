@@ -1,0 +1,25 @@
+runs 1728
+{'policy': 'direct', 'link': 0.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 23768 102434 158540 0
+{'policy': 'direct', 'link': 0.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 15610 71926 113130 0
+{'policy': 'direct', 'link': 0.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 29584 128700 199763 0
+{'policy': 'direct', 'link': 0.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 19449 90522 142821 0
+{'policy': 'direct', 'link': 0.5, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 39034 316747 482119 0
+{'policy': 'direct', 'link': 0.5, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 25827 216577 332086 0
+{'policy': 'direct', 'link': 0.5, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 47666 382095 582229 0
+{'policy': 'direct', 'link': 0.5, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 31548 261381 401341 0
+{'policy': 'direct', 'link': 1.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 54299 531061 805699 0
+{'policy': 'direct', 'link': 1.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 36043 361229 551043 0
+{'policy': 'direct', 'link': 1.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 65747 635491 964694 0
+{'policy': 'direct', 'link': 1.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 16, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 43648 432240 659861 0
+{'policy': 'vortex', 'link': 0.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 42914 433036 601553 0
+{'policy': 'vortex', 'link': 0.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 28462 289149 401738 0
+{'policy': 'vortex', 'link': 0.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 50766 503093 698917 0
+{'policy': 'vortex', 'link': 0.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 33656 335950 466801 0
+{'policy': 'vortex', 'link': 0.5, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 44100 457155 639468 0
+{'policy': 'vortex', 'link': 0.5, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 29352 307855 431193 0
+{'policy': 'vortex', 'link': 0.5, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 52199 531917 744204 0
+{'policy': 'vortex', 'link': 0.5, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 34730 358197 501811 0
+{'policy': 'vortex', 'link': 1.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 45285 481274 677383 0
+{'policy': 'vortex', 'link': 1.0, 'level': 20, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 30242 326561 460648 0
+{'policy': 'vortex', 'link': 1.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': False} 53631 560741 789492 0
+{'policy': 'vortex', 'link': 1.0, 'level': 24, 'generator': 'wb', 'jagged': True, 'threshold': 3, 'delay': 3, 'gen_overlap': 0.35, 'recovery': 160, 'matched': True} 35804 380445 536821 0
