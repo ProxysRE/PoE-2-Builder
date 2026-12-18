@@ -1,0 +1,38 @@
+ROWS 312 64 RUNS 2256
+boss evis_base 1879.8294 0.0 64.1667 0 0.0
+boss evis_2 3097.0083 0.0 64.2267 0 0.0
+boss evis_charges 3549.705 0.0 64.4163 0 0.0
+boss evis_rapid 3624.2262 0.0 64.3538 0 0.0
+boss evis_wind 3077.3893 0.0 64.1738 0 604.4342
+boss evis_prep 7922.0214 0.0 64.4044 8 0.0
+boss evis_hybrid 6482.0596 0.0 59.6089 8 0.0
+boss evis_hybrid_wind 6359.3384 0.0 63.3422 8 130.3897
+boss cyclone_base 354.0662 0.0 50.572 0 0.0
+boss cyclone_phys 517.065 0.0 43.273 0 0.0
+boss cyclone_eroding 2475.6968 0.0 43.273 8 0.0
+boss cyclone_wind 2060.882 0.0 55.9349 8 133.2311
+boss cyclone_sandstorm 2578.3626 0.0 43.273 8 0.0
+map evis_base 1833.3333 100.0 64.1667 0 0.0
+map evis_2 2970.0 162.0 44.655 0 0.0
+map evis_charges 3022.1849 164.8333 54.6396 0 0.0
+map evis_rapid 3277.123 178.6667 59.7977 0 0.0
+map evis_wind 3022.1849 164.8333 61.0441 0 0.0
+map evis_prep 2637.5817 143.8333 60.3993 125.1667 0.0
+map evis_hybrid 2576.3026 140.25 44.6862 123.6667 0.0
+map evis_hybrid_wind 2544.1565 138.5 49.0401 115.1667 0.2594
+map cyclone_base 808.2035 43.5833 46.7504 0 0.0
+map cyclone_phys 1143.1069 61.4167 38.9361 0 0.0
+map cyclone_eroding 2548.7738 138.5 33.0364 278.5 0.0
+map cyclone_wind 2338.6294 127.1667 40.7689 255.8333 10.1452
+map cyclone_sandstorm 2567.5479 139.9167 33.0232 280.5 0.0
+PAIR ROWS 80 RUNS 1280
+evis_both 3646.9223 179.0 64.4319 59.7493 44.4375
+prep_both 8262.8366 142.875 64.3894 60.5064 49.0
+evis_cyclone 3646.9223 127.375 64.4319 40.5964 42.25
+prep_cyclone 8262.8366 127.375 64.3894 40.5964 42.25
+hybrid_cyclone 6502.9502 127.375 62.9058 40.5964 42.25
+relative_performance evis_both 120.0 120.0 120.0
+relative_performance prep_both 230.32 166.41 303.37
+relative_performance evis_cyclone 135.22 102.7 181.37
+relative_performance prep_cyclone 239.4 171.38 319.22
+relative_performance hybrid_cyclone 201.07 137.67 279.29
