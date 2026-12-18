@@ -1,0 +1,722 @@
+[
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "none",
+      "link": 0.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 28754.986,
+      "dps15": 94082.647,
+      "dps": 138655.633,
+      "mana_blocked": 0,
+      "swaps": 33.375,
+      "knives": 8.562,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "none",
+      "link": 0.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 43693.719,
+      "dps15": 141399.909,
+      "dps": 208137.064,
+      "mana_blocked": 0,
+      "swaps": 33.375,
+      "knives": 8.562,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "none",
+      "link": 1.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 81279.8,
+      "dps15": 365527.9,
+      "dps": 552590.49,
+      "mana_blocked": 0,
+      "swaps": 33.375,
+      "knives": 8.562,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "none",
+      "link": 1.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 121586.242,
+      "dps15": 542366.158,
+      "dps": 820560.545,
+      "mana_blocked": 0,
+      "swaps": 33.375,
+      "knives": 8.562,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 29808.483,
+      "dps15": 92808.903,
+      "dps": 137288.739,
+      "mana_blocked": 0,
+      "swaps": 32.875,
+      "knives": 10.188,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 29808.483,
+      "dps15": 91034.4,
+      "dps": 130928.987,
+      "mana_blocked": 0,
+      "swaps": 30.875,
+      "knives": 11.062,
+      "converted": 43.125
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 45266.344,
+      "dps15": 139535.809,
+      "dps": 206079.576,
+      "mana_blocked": 0,
+      "swaps": 32.875,
+      "knives": 10.188,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 45266.344,
+      "dps15": 136801.29,
+      "dps": 196517.439,
+      "mana_blocked": 0,
+      "swaps": 30.875,
+      "knives": 11.062,
+      "converted": 43.125
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 114638.52,
+      "dps15": 447917.472,
+      "dps": 572053.938,
+      "mana_blocked": 0,
+      "swaps": 32.875,
+      "knives": 10.188,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 114638.52,
+      "dps15": 437869.1,
+      "dps": 562563.044,
+      "mana_blocked": 0,
+      "swaps": 30.875,
+      "knives": 11.062,
+      "converted": 43.312
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 171653.606,
+      "dps15": 666257.972,
+      "dps": 849719.512,
+      "mana_blocked": 0,
+      "swaps": 32.875,
+      "knives": 10.188,
+      "converted": 45.75
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 171653.606,
+      "dps15": 650826.487,
+      "dps": 835207.373,
+      "mana_blocked": 0,
+      "swaps": 30.875,
+      "knives": 11.062,
+      "converted": 43.25
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 30342.504,
+      "dps15": 94532.755,
+      "dps": 135467.475,
+      "mana_blocked": 0,
+      "swaps": 31.562,
+      "knives": 8.938,
+      "converted": 44.438
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 30342.504,
+      "dps15": 93991.76,
+      "dps": 133620.07,
+      "mana_blocked": 0,
+      "swaps": 30.812,
+      "knives": 8.5,
+      "converted": 43.312
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 46237.015,
+      "dps15": 142129.957,
+      "dps": 203362.635,
+      "mana_blocked": 0,
+      "swaps": 31.562,
+      "knives": 8.938,
+      "converted": 44.438
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 46237.015,
+      "dps15": 141349.725,
+      "dps": 200614.558,
+      "mana_blocked": 0,
+      "swaps": 30.812,
+      "knives": 8.5,
+      "converted": 43.312
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 125326.908,
+      "dps15": 423568.868,
+      "dps": 556724.707,
+      "mana_blocked": 0,
+      "swaps": 31.562,
+      "knives": 8.938,
+      "converted": 44.438
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 125326.908,
+      "dps15": 418748.642,
+      "dps": 569840.797,
+      "mana_blocked": 0,
+      "swaps": 30.812,
+      "knives": 8.5,
+      "converted": 43.375
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 187622.119,
+      "dps15": 629585.363,
+      "dps": 826732.011,
+      "mana_blocked": 0,
+      "swaps": 31.562,
+      "knives": 8.938,
+      "converted": 44.438
+    }
+  },
+  {
+    "case": {
+      "policy": "direct",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 187622.119,
+      "dps15": 622387.292,
+      "dps": 846466.649,
+      "mana_blocked": 0,
+      "swaps": 30.812,
+      "knives": 8.5,
+      "converted": 43.375
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "none",
+      "link": 0.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 42304.595,
+      "dps15": 298971.927,
+      "dps": 468167.113,
+      "mana_blocked": 0,
+      "swaps": 13.562,
+      "knives": 1,
+      "converted": 102.812
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "none",
+      "link": 0.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 64146.019,
+      "dps15": 448644.335,
+      "dps": 701919.376,
+      "mana_blocked": 0,
+      "swaps": 13.562,
+      "knives": 1,
+      "converted": 102.812
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "none",
+      "link": 1.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 45679.143,
+      "dps15": 330209.971,
+      "dps": 522070.262,
+      "mana_blocked": 0,
+      "swaps": 13.562,
+      "knives": 1,
+      "converted": 102.812
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "none",
+      "link": 1.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 68863.885,
+      "dps15": 492814.587,
+      "dps": 778754.891,
+      "mana_blocked": 0,
+      "swaps": 13.562,
+      "knives": 1,
+      "converted": 102.812
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 37905.496,
+      "dps15": 310535.599,
+      "dps": 459704.842,
+      "mana_blocked": 0,
+      "swaps": 14.75,
+      "knives": 2,
+      "converted": 102.188
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 37905.496,
+      "dps15": 260909.198,
+      "dps": 407525.519,
+      "mana_blocked": 0,
+      "swaps": 17.5,
+      "knives": 4,
+      "converted": 91.562
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 57375.128,
+      "dps15": 465925.271,
+      "dps": 689230.848,
+      "mana_blocked": 0,
+      "swaps": 14.75,
+      "knives": 2,
+      "converted": 102.188
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 0.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 57375.128,
+      "dps15": 391611.016,
+      "dps": 611075.571,
+      "mana_blocked": 0,
+      "swaps": 17.5,
+      "knives": 4,
+      "converted": 91.562
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 41843.294,
+      "dps15": 345747.329,
+      "dps": 514224.279,
+      "mana_blocked": 0,
+      "swaps": 14.75,
+      "knives": 2,
+      "converted": 102.188
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 41843.294,
+      "dps15": 299799.225,
+      "dps": 462855.797,
+      "mana_blocked": 0,
+      "swaps": 17.5,
+      "knives": 4,
+      "converted": 91.562
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 62933.903,
+      "dps15": 516026.136,
+      "dps": 767179.263,
+      "mana_blocked": 0,
+      "swaps": 14.75,
+      "knives": 2,
+      "converted": 102.188
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "ek",
+      "link": 1.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 62933.903,
+      "dps15": 447509.102,
+      "dps": 690528.348,
+      "mana_blocked": 0,
+      "swaps": 17.5,
+      "knives": 4,
+      "converted": 91.562
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 51655.383,
+      "dps15": 311461.32,
+      "dps": 456974.224,
+      "mana_blocked": 0,
+      "swaps": 14.125,
+      "knives": 1,
+      "converted": 102.25
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 51655.383,
+      "dps15": 276622.295,
+      "dps": 415601.767,
+      "mana_blocked": 0,
+      "swaps": 16.062,
+      "knives": 3,
+      "converted": 87.438
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 78452.973,
+      "dps15": 467473.546,
+      "dps": 685201.682,
+      "mana_blocked": 0,
+      "swaps": 14.125,
+      "knives": 1,
+      "converted": 102.25
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 0.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 78452.973,
+      "dps15": 415314.428,
+      "dps": 623394.221,
+      "mana_blocked": 0,
+      "swaps": 16.062,
+      "knives": 3,
+      "converted": 87.438
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": true,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 56867.136,
+      "dps15": 347247.02,
+      "dps": 510884.236,
+      "mana_blocked": 0,
+      "swaps": 14.125,
+      "knives": 1,
+      "converted": 102.25
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": true,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 56867.136,
+      "dps15": 318772.191,
+      "dps": 491821.305,
+      "mana_blocked": 0,
+      "swaps": 16.062,
+      "knives": 3,
+      "converted": 87.438
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": false,
+      "repeat": false
+    },
+    "result": {
+      "dps5": 85836.743,
+      "dps15": 518346.646,
+      "dps": 762161.002,
+      "mana_blocked": 0,
+      "swaps": 14.125,
+      "knives": 1,
+      "converted": 102.25
+    }
+  },
+  {
+    "case": {
+      "policy": "vortex",
+      "opening": "wb",
+      "link": 1.0,
+      "matched": false,
+      "repeat": true
+    },
+    "result": {
+      "dps5": 85836.743,
+      "dps15": 475952.894,
+      "dps": 733954.037,
+      "mana_blocked": 0,
+      "swaps": 16.062,
+      "knives": 3,
+      "converted": 87.438
+    }
+  }
+]
