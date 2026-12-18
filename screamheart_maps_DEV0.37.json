@@ -1,0 +1,927 @@
+{
+  "author": "Screamheart",
+  "link": "https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide",
+  "ascendancy": "Shadow2",
+  "inventory_slots": [
+    {
+      "additional_text": "Midnight Dirk\n1. +12% to Critical Damage Bonus\n2. 120% increased Physical Damage\n3. +73 to Accuracy Rating\n4. Adds 10 to 18 Physical Damage\n5. +2 to Level of all Attack Skills\n6. 17% increased Critical Hit Chance",
+      "inventory_id": "Weapon1",
+      "level_interval": [
+        74,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Cinquedea\n1. 245% increased Physical Damage\n2. +175 to Accuracy Rating\n3. 26% increased Attack Speed\n4. Adds 26 to 44 Physical Damage\n5. 31% increased Magnitude of Damaging Ailments you inflict\n6. 20% chance to gain Onslaught on Killing Hits with this Weapon",
+      "inventory_id": "Weapon2",
+      "level_interval": [
+        61,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Ornate Knife\n\nCopy the stats from the other dagger.",
+      "inventory_id": "Offhand1",
+      "level_interval": [
+        77,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Cinquedea",
+      "inventory_id": "Offhand2",
+      "level_interval": [
+        61,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Jade Tiara\n1. +8% to Chaos Resistance\n2. +12% to all Elemental Resistances\n3. +11 to maximum Life\n4. +48 to maximum Energy Shield\n5. 70% increased Energy Shield",
+      "inventory_id": "Helm1",
+      "level_interval": [
+        50,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Falconer's Jacket\n1. +8% to Chaos Resistance\n2. +12% to all Elemental Resistances\n3. +11 to maximum Life\n4. +65 to Evasion Rating\n5. +22 to maximum Energy Shield\n6. 70% increased Evasion and Energy Shield",
+      "inventory_id": "BodyArmour1",
+      "level_interval": [
+        75,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Secured Wraps\n1. +140 to maximum Life\n2. Adds 5 to 9 Physical Damage to Attacks\n3. 8% increased Attack Speed\n4. Adds 1 to 28 Lightning damage to Attacks\n5. 15% increased Critical Damage Bonus\n6. 17% increased Critical Hit Chance",
+      "inventory_id": "Gloves1",
+      "level_interval": [
+        80,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Daggerfoot Shoes\n1. +8% to Chaos Resistance\n2. +12% to all Elemental Resistances\n3. +140 to maximum Life\n4. +10 to Strength\n5. 15% increased Movement Speed",
+      "inventory_id": "Boots1",
+      "level_interval": [
+        80,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Solar Amulet\n1. +140 to maximum Life\n2. +43 to Spirit\n3. +42 to maximum Energy Shield\n4. 15% increased Critical Damage Bonus\n5. 15% increased Critical Hit Chance\n6. +2 to Level of all Projectile Skills",
+      "inventory_id": "Amulet1",
+      "level_interval": [
+        30,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Plate Belt\n1. +8% to Chaos Resistance\n2. +12% to all Elemental Resistances\n3. +140 to maximum Life\n4. +10 to Strength\n5. +141 to Armour",
+      "inventory_id": "Belt1",
+      "level_interval": [
+        24,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Amethyst Ring\n1. +8% to Chaos Resistance\n2. +12% to all Elemental Resistances\n3. +140 to maximum Life\n4. Adds 5 to 9 Physical Damage to Attacks\n5. Adds 1 to 28 Lightning damage to Attacks",
+      "inventory_id": "Ring1",
+      "level_interval": [
+        20,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Prismatic Ring",
+      "inventory_id": "Ring2",
+      "level_interval": [
+        35,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Gargantuan Life Flask",
+      "inventory_id": "Flask1",
+      "level_interval": [
+        40,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Gargantuan Mana Flask",
+      "inventory_id": "Flask1",
+      "level_interval": [
+        40,
+        100
+      ],
+      "slot_x": 1,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Silver Charm",
+      "inventory_id": "Charm1",
+      "level_interval": [
+        10,
+        100
+      ],
+      "slot_x": 0,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Stone Charm",
+      "inventory_id": "Charm1",
+      "level_interval": [
+        8,
+        100
+      ],
+      "slot_x": 1,
+      "slot_y": 0
+    },
+    {
+      "additional_text": "Thawing Charm",
+      "inventory_id": "Charm1",
+      "level_interval": [
+        12,
+        100
+      ],
+      "slot_x": 2,
+      "slot_y": 0
+    }
+  ],
+  "name": "💀Maps - 1 SHOT T15 BOSSES! Shadow/Dag",
+  "passives": [
+    {
+      "id": "attack_speed25"
+    },
+    {
+      "id": "attack_speed27"
+    },
+    {
+      "id": "attack_damage1"
+    },
+    {
+      "id": "attack_damage3"
+    },
+    {
+      "id": "shadow_monk_notable1"
+    },
+    {
+      "id": "lightning42"
+    },
+    {
+      "id": "lightning41"
+    },
+    {
+      "id": "lightning43"
+    },
+    {
+      "id": "intelligence10"
+    },
+    {
+      "id": "dexterity6"
+    },
+    {
+      "id": "dexterity5"
+    },
+    {
+      "id": "dexterity10"
+    },
+    {
+      "id": "dexterity11"
+    },
+    {
+      "id": "intelligence25"
+    },
+    {
+      "id": "shadow_impale15"
+    },
+    {
+      "id": "shadow_impale12"
+    },
+    {
+      "id": "shadow_impale7"
+    },
+    {
+      "id": "dexterity39"
+    },
+    {
+      "id": "dexterity40"
+    },
+    {
+      "id": "dexterity42"
+    },
+    {
+      "id": "dexterity41"
+    },
+    {
+      "id": "attributes26"
+    },
+    {
+      "id": "attack18"
+    },
+    {
+      "id": "attack8"
+    },
+    {
+      "id": "mana_leech19"
+    },
+    {
+      "id": "mana_leech2"
+    },
+    {
+      "id": "accuracy30"
+    },
+    {
+      "id": "dexterity9"
+    },
+    {
+      "id": "dexterity7"
+    },
+    {
+      "id": "intelligence67"
+    },
+    {
+      "id": "attributes12"
+    },
+    {
+      "id": "shadow_impale11"
+    },
+    {
+      "id": "shadow_impale14"
+    },
+    {
+      "id": "shadow_impale20"
+    },
+    {
+      "id": "shadow_impale21"
+    },
+    {
+      "id": "shadow_impale22"
+    },
+    {
+      "id": "shadow_impale5__"
+    },
+    {
+      "id": "dexterity46"
+    },
+    {
+      "id": "dagger4"
+    },
+    {
+      "id": "dagger11"
+    },
+    {
+      "id": "dagger10_"
+    },
+    {
+      "id": "dagger9"
+    },
+    {
+      "id": "dagger13"
+    },
+    {
+      "id": "dagger15"
+    },
+    {
+      "id": "dagger14"
+    },
+    {
+      "id": "dagger17"
+    },
+    {
+      "id": "jewel_slot1997"
+    },
+    {
+      "id": "dexterity59"
+    },
+    {
+      "id": "dexterity58"
+    },
+    {
+      "id": "attributes74"
+    },
+    {
+      "id": "dexterity57"
+    },
+    {
+      "id": "monkchaos4"
+    },
+    {
+      "id": "monkchaos5"
+    },
+    {
+      "id": "monkchaos3"
+    },
+    {
+      "id": "monkchaos6"
+    },
+    {
+      "id": "shadow_impale13"
+    },
+    {
+      "id": "energy_shield_recovery5"
+    },
+    {
+      "id": "energy_shield_recovery12"
+    },
+    {
+      "id": "evasion_and_energy_shield5"
+    },
+    {
+      "id": "evasion_and_energy_shield8"
+    },
+    {
+      "id": "evasion_and_energy_shield22"
+    },
+    {
+      "id": "evasion_and_energy_shield11"
+    },
+    {
+      "id": "evasion_and_energy_shield26"
+    },
+    {
+      "id": "evasion_and_energy_shield35_"
+    },
+    {
+      "id": "evasion_and_energy_shield15"
+    },
+    {
+      "id": "attributes22_"
+    },
+    {
+      "id": "attributes35"
+    },
+    {
+      "id": "attributes75"
+    },
+    {
+      "id": "evasion_and_energy_shield30"
+    },
+    {
+      "id": "evasion_and_energy_shield36"
+    },
+    {
+      "id": "evasion_and_energy_shield32"
+    },
+    {
+      "id": "dexterity47"
+    },
+    {
+      "id": "evasion_and_energy_shield33"
+    },
+    {
+      "id": "evasion_and_energy_shield34"
+    },
+    {
+      "id": "evasion_and_energy_shield28"
+    },
+    {
+      "id": "evasion_and_energy_shield31"
+    },
+    {
+      "id": "poison21"
+    },
+    {
+      "id": "poison20"
+    },
+    {
+      "id": "poison36"
+    },
+    {
+      "id": "poison30"
+    },
+    {
+      "id": "jewel_slot1958"
+    },
+    {
+      "id": "attributes11"
+    },
+    {
+      "id": "dexterity48"
+    },
+    {
+      "id": "evasion_and_energy_shield17"
+    },
+    {
+      "id": "evasion_and_energy_shield24"
+    },
+    {
+      "id": "evasion_and_energy_shield23"
+    },
+    {
+      "id": "evasion_and_energy_shield25"
+    },
+    {
+      "id": "mana_leech10"
+    },
+    {
+      "id": "mana_leech18"
+    },
+    {
+      "id": "attributes28"
+    },
+    {
+      "id": "mana_regeneration11"
+    },
+    {
+      "id": "mana_regeneration8"
+    },
+    {
+      "id": "mana_regeneration17"
+    },
+    {
+      "id": "jewel_slot2003"
+    },
+    {
+      "id": "shadow_impale10",
+      "weapon_set": 1
+    },
+    {
+      "id": "shadow_impale16",
+      "weapon_set": 1
+    },
+    {
+      "id": "shadow_impale17_",
+      "weapon_set": 1
+    },
+    {
+      "id": "shadow_impale2",
+      "weapon_set": 1
+    },
+    {
+      "id": "ranged10",
+      "weapon_set": 1
+    },
+    {
+      "id": "ranged5",
+      "weapon_set": 1
+    },
+    {
+      "id": "ranged8",
+      "weapon_set": 1
+    },
+    {
+      "id": "ranged35",
+      "weapon_set": 1
+    },
+    {
+      "id": "ranged33",
+      "weapon_set": 1
+    },
+    {
+      "id": "dagger18",
+      "weapon_set": 1
+    },
+    {
+      "id": "shadow_impale8",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical5",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical1",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical2",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical30",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical32__",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical47",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical46",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical49",
+      "weapon_set": 1
+    },
+    {
+      "id": "physical40",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack41__",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack42",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack43",
+      "weapon_set": 1
+    },
+    {
+      "id": "attack45",
+      "weapon_set": 1
+    },
+    {
+      "id": "shadow_impale9",
+      "weapon_set": 2
+    },
+    {
+      "id": "shadow_impale1",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison33",
+      "weapon_set": 2
+    },
+    {
+      "id": "shadow_poison5",
+      "weapon_set": 2
+    },
+    {
+      "id": "shadow_poison3",
+      "weapon_set": 2
+    },
+    {
+      "id": "mana_leech6",
+      "weapon_set": 2
+    },
+    {
+      "id": "melee31",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison32",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison29",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison28",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison7",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison10",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison12",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison11",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison16",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison2",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison4",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison9",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison24_",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison22",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison25",
+      "weapon_set": 2
+    },
+    {
+      "id": "poison27",
+      "weapon_set": 2
+    },
+    {
+      "id": "shadow_poison6",
+      "weapon_set": 2
+    },
+    {
+      "id": "shadow_poison4_",
+      "weapon_set": 2
+    },
+    {
+      "id": "AscendancyShadow2Small1"
+    },
+    {
+      "id": "AscendancyShadow2Notable1_"
+    },
+    {
+      "id": "AscendancyShadow2Small4"
+    },
+    {
+      "id": "AscendancyShadow2Notable4"
+    },
+    {
+      "id": "AscendancyShadow2Small9"
+    },
+    {
+      "id": "AscendancyShadow2Notable3"
+    },
+    {
+      "id": "AscendancyShadow2Small6"
+    },
+    {
+      "id": "AscendancyShadow2Notable5"
+    },
+    {
+      "id": "intelligence10"
+    },
+    {
+      "id": "dexterity6"
+    },
+    {
+      "id": "attributes28"
+    },
+    {
+      "id": "intelligence7"
+    },
+    {
+      "id": "intelligence25"
+    },
+    {
+      "id": "dexterity9"
+    },
+    {
+      "id": "dexterity7"
+    },
+    {
+      "id": "attributes12"
+    },
+    {
+      "id": "intelligence67"
+    },
+    {
+      "id": "dexterity46"
+    },
+    {
+      "id": "dexterity47"
+    },
+    {
+      "id": "attributes11"
+    },
+    {
+      "id": "dexterity48"
+    },
+    {
+      "id": "dexterity50"
+    },
+    {
+      "id": "intelligence66"
+    },
+    {
+      "id": "attributes41"
+    },
+    {
+      "id": "dexterity5"
+    },
+    {
+      "id": "dexterity10"
+    },
+    {
+      "id": "dexterity39"
+    },
+    {
+      "id": "dexterity11"
+    },
+    {
+      "id": "dexterity40"
+    },
+    {
+      "id": "dexterity42"
+    },
+    {
+      "id": "dexterity41"
+    },
+    {
+      "id": "attributes26"
+    },
+    {
+      "id": "dexterity59"
+    },
+    {
+      "id": "dexterity58"
+    },
+    {
+      "id": "attributes74"
+    }
+  ],
+  "skills": [
+    {
+      "id": "Metadata/Items/Gems/SkillGemWhirlingBlades",
+      "level_interval": [
+        22,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemRicochetTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemFork"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBrutalityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemRetreatThree"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemHeft"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemViperStrike",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemDeadlyPoisonTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemExcision"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemComorbidity"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemSwiftAfflictionTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemBladeVortex",
+      "level_interval": [
+        41,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemExcision"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemDurabilityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemHitAndRun"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemChaosInfusion"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemShroud",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemConceal"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemSecondWindThree"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemBeguilingShades"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemDeatheater"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemImpale"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemEclipse",
+      "level_interval": [
+        52,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemGloriousCarnage"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemReprieve"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+      "level_interval": [
+        10,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemPhysicalMastery"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemOverpowerTwo"
+        },
+        {
+          "id": "Metadata/Items/Gem/SupportGemCullingStrikeTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemMaim"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemRemnantsOfKalguur",
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gem/SupportGemInterludeTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemClarityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemVitalityTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemCannibalismTwo"
+        },
+        {
+          "id": "Metadata/Items/Gems/SupportGemAdditionalRemnantTwo"
+        }
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemGrimBargain",
+      "level_interval": [
+        26,
+        100
+      ]
+    },
+    {
+      "id": "Metadata/Items/Gems/SkillGemGhostDance",
+      "level_interval": [
+        10,
+        100
+      ],
+      "support_skills": [
+        {
+          "id": "Metadata/Items/Gems/SupportGemIngenuityTwo"
+        }
+      ]
+    }
+  ]
+}
