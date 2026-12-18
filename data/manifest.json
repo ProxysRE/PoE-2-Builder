@@ -570,6 +570,49 @@
           "sha256": "cc5ea4bf7521fc9552e3936463aeb2c1134945517421ff251fb535a7736ec11b"
         }
       ]
+    },
+    {
+      "name": "dev018",
+      "size": 524166,
+      "sha256": "03190946a0896728ca996b13feaba76a49bb566c28bd5d8073c03396867da56b",
+      "parts": [
+        {
+          "path": "data/dev018.zip.part000",
+          "size": 262144,
+          "sha256": "5b550eab8b3e70fbf0c7d496dc378c506a9e4a6d4884050e1a90aea5f9105445"
+        },
+        {
+          "path": "data/dev018.zip.part001",
+          "size": 262022,
+          "sha256": "61fb01ffefeeb20278a419a38b932c616364550422552eb3d9e0d8b7aaf9a66e"
+        }
+      ],
+      "files": [
+        {
+          "name": "comparison_DEV0.18.json",
+          "sha256": "d56f0f8f3eaebca84e39e6222d97f23b3647e071f3a4370488ce44f8029a106e"
+        },
+        {
+          "name": "dev18_run.txt",
+          "sha256": "88b2a227424f1c6afd2bcbd01b4c21055de296ce6d9cec81008f762b7ee2411a"
+        },
+        {
+          "name": "dev18_refine_run.txt",
+          "sha256": "ab3a51b3fdd18741d15d1e3f25dcfff72a1201f9a0f357560584a3cd66d88732"
+        },
+        {
+          "name": "dev18_rods_run.txt",
+          "sha256": "324b3e83f4d1afc70d64b07bfdec9250288e58f4f6b3d4cc1475b7ef5125dcd7"
+        },
+        {
+          "name": "dev18_sensitivity_run.txt",
+          "sha256": "f359bb46b029203fcab628acbfe38188afb4485a015c670ca27b974f90f9b84e"
+        },
+        {
+          "name": "test_results_DEV0.18.txt",
+          "sha256": "ba8ebb08800516b78e31ea52d9285ed1513b41784a1c8246992499a22c4f9581"
+        }
+      ]
     }
   ],
   "note": "Source provenance in source_manifest.json; game data and upstream tools retain their respective rights. Packs are derived data and calculation checkpoints, not game media or binaries."

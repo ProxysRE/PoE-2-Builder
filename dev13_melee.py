@@ -72,8 +72,9 @@ def asc_options(prof,a):
         if good:out[tuple(good[0]['ids'])]=good[0]
     return list(out.values())
 def inc(lines,typ,fam,projectile,melee,area):
-    allowed={'damage','attack damage','damage with attacks',typ+' damage','damage with '+({'dagger':'daggers','talisman':'talismans'}.get(fam,'swords'))}
+    allowed={'damage','attack damage','damage with attacks',typ+' damage','damage with '+({'dagger':'daggers','talisman':'talismans','bow':'bows'}.get(fam,'swords'))}
     if fam=='dagger':allowed|={'damage with one handed weapons','damage with one handed melee weapons'}
+    elif fam=='bow':allowed|={'damage with two handed weapons','damage with bow skills','damage with bows'}
     else:allowed|={'damage with two handed weapons','damage with two handed melee weapons'}
     if fam=='talisman':allowed|={'damage while shapeshifted','damage with shapeshifting skills','damage with shapeshift skills'}
     if area:allowed|={'area damage','attack area damage','area damage with attacks'}
@@ -117,6 +118,7 @@ def derive(fam,st,prof,a,plan,weapon,gear,policy,custom_groups=None,custom_route
     # Conservative gem base requirements; use actual eligible active gem tiers and no free req bypass.
     if fam=='dagger':req['dexterity']+=86;req['intelligence']+=86
     elif fam=='talisman':req['strength']+=86;req['intelligence']+=86
+    elif fam=='bow':req['dexterity']=max(req['dexterity'],147 if lev==85 else 157)
     else:req['strength']+=86;req['dexterity']+=86
     # Leap L9 only: level 31, Dex 62 or lower; dagger already requires 86.
     secondary=None

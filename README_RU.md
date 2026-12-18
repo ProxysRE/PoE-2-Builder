@@ -79,3 +79,6 @@
 
 ## DEV0.17 (18.12.2026)
 См. DEV0.17_ANALYSIS_RU.md — Eviscerate на отдельном мече, Charge Inhibitor вместо существующей поддержки, конечные Frenzy, 67 числовых charge-режимов. 1960 sword attempts, 1319 допустимых; 336 допустимых support swaps, 6347 сценариев, 182 теста. Witchhunter Stormblast Inhibitor +4.3% mobile boss, но хуже rare packs; меч не окупается. Пересчёт: `python dev17_charge_catalog.py && python dev17_spenders.py && python dev17_inhibitor_extend.py && python -m unittest discover -v`.
+
+## DEV0.18 (18.12.2026)
+См. DEV0.18_ANALYSIS_RU.md — Lightning Arrow/Rod, Barrage, Rain of Arrows, Spiral Volley, конечные Frenzy, редкие колчаны, 31 допустимая crossbow/bow role pair, 12608 сценариев, 191 тест. Rain наиболее перспективен среди рассмотренных луковых моделей; не глобальный рейтинг луков. Пересчёт: `python dev18_bows.py && python dev18_refine.py && python dev18_rods.py && python dev18_sensitivity.py && python -m unittest discover -v`.

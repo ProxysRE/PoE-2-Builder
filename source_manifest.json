@@ -629,5 +629,18 @@
       "https://poe2db.tw/us/Ferocity"
     ],
     "scope": "One charge-spender (Eviscerate), one charge-retention support (Charge Inhibitor), explicit numeric charge-token catalog; synthetic swap and contact assumptions. Tier-zero Ferocity excluded from ordinary support search."
+  },
+  "dev18": {
+    "sources": [
+      "https://poe2db.tw/us/Barrage",
+      "https://poe2db.tw/us/Rain_of_Arrows",
+      "https://poe2db.tw/us/Spiral_Volley",
+      "https://poe2db.tw/us/Lightning_Arrow",
+      "https://poe2db.tw/us/Lightning_Rod",
+      "https://poe2db.tw/us/Tailwind",
+      "https://poe2db.tw/us/Deadeye",
+      "https://poe2db.tw/us/Snipers_Mark"
+    ],
+    "scope": "Finite bow rotation + charge consumption, ordinary bow/quiver, shared crossbow/bow role tree; incomplete mechanic kernel; live geometry not verified."
   }
 }
