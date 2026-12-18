@@ -1,0 +1,11 @@
+test_attack_speed (test_dev37.TestMaps.test_attack_speed) ... ok
+test_close (test_dev37.TestMaps.test_close) ... ok
+test_exact_baseline (test_dev37.TestMaps.test_exact_baseline) ... ok
+test_no_double_count (test_dev37.TestMaps.test_no_double_count) ... ok
+test_poison (test_dev37.TestMaps.test_poison) ... ok
+test_weapon (test_dev37.TestMaps.test_weapon) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
