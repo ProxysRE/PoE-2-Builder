@@ -1,0 +1,12 @@
+Independent branch sensitivity (8 seeds each, same Ranger connected route)
+strategy support double_poison_cap_halved_duration automation DPS
+vortex old True swarm 86284
+vortex old True both 116510
+vortex old False swarm 118872
+vortex old False both 152707
+vortex rage True swarm 112749
+vortex rage True both 154781
+vortex rage False swarm 149454
+vortex rage False both 226634
+strike old True swarm 31929
+strike old False swarm 86221
