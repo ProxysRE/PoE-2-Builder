@@ -1,0 +1,7 @@
+runs 864
+{'augment': 'none', 'policy': 'legacy', 'delay': 0, 'tier': 'mid', 'snapshot': True, 'optimistic': False} {'dps5': 36770, 'dps15': 329519, 'dps': 530003}
+{'augment': 'none', 'policy': 'frontload', 'delay': 6, 'tier': 'mid', 'snapshot': True, 'optimistic': False} {'dps5': 44662, 'dps15': 328628, 'dps': 509378}
+{'augment': 'iron', 'policy': 'legacy', 'delay': 0, 'tier': 'mid', 'snapshot': True, 'optimistic': False} {'dps5': 39090, 'dps15': 349857, 'dps': 562650}
+{'augment': 'iron', 'policy': 'frontload', 'delay': 6, 'tier': 'mid', 'snapshot': True, 'optimistic': False} {'dps5': 47487, 'dps15': 348925, 'dps': 540761}
+{'augment': 'extract', 'policy': 'legacy', 'delay': 0, 'tier': 'mid', 'snapshot': True, 'optimistic': False} {'dps5': 36251, 'dps15': 337275, 'dps': 577215}
+{'augment': 'extract', 'policy': 'frontload', 'delay': 6, 'tier': 'mid', 'snapshot': True, 'optimistic': False} {'dps5': 52374, 'dps15': 365711, 'dps': 578537}
