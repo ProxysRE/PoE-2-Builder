@@ -1,0 +1,13 @@
+test_damage_monotonic_and_reproducible (test_dev38.TestFight.test_damage_monotonic_and_reproducible) ... ok
+test_eclipse_spend_proxy (test_dev38.TestFight.test_eclipse_spend_proxy) ... ok
+test_exact_coefficients (test_dev38.TestFight.test_exact_coefficients) ... ok
+test_extract_strongest (test_dev38.TestFight.test_extract_strongest) ... ok
+test_extraction_not_scaled_twice (test_dev38.TestFight.test_extraction_not_scaled_twice) ... ok
+test_mana_never_negative (test_dev38.TestFight.test_mana_never_negative) ... ok
+test_poison_ticks (test_dev38.TestFight.test_poison_ticks) ... ok
+test_wb_not_extract (test_dev38.TestFight.test_wb_not_extract) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.013s
+
+OK
