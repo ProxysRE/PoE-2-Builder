@@ -1,0 +1,2418 @@
+{
+  "cases": [
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "central",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.06,
+          "extracted": 118.27,
+          "shroud": 3.0,
+          "viper": 10.99,
+          "wb": 19.68,
+          "wb_hits": 147.69
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 3722.87,
+          "poison": 5026261.09,
+          "spectral_added": 447899.15,
+          "spectral_explosion": 265678.16,
+          "viper_hit": 18059.47,
+          "wb_hit": 189846.6
+        },
+        "damage": {
+          "10": {
+            "median": 939731.38,
+            "p10": 799896.95,
+            "p90": 1128918.47
+          },
+          "15": {
+            "median": 2128228.53,
+            "p10": 1691954.44,
+            "p90": 2810243.84
+          },
+          "30": {
+            "median": 5902429.61,
+            "p10": 5113967.73,
+            "p90": 6847617.75
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 165263.27
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 400.0,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 514.0,
+          "p10": 400.41,
+          "p90": 590.34
+        },
+        "mana_leech": {
+          "median": 4067.45,
+          "p10": 4018.41,
+          "p90": 4105.44
+        },
+        "mana_spent": {
+          "median": 5927.0,
+          "p10": 5825.0,
+          "p90": 6003.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 407221.31,
+          "p10": 338349.2,
+          "p90": 470226.2
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "low_overlap",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.1,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "extracted": 51.81,
+          "shroud": 2.17,
+          "viper": 4.72,
+          "wb": 23.11,
+          "wb_hits": 70.16
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 1641.64,
+          "poison": 1722322.22,
+          "spectral_added": 145736.15,
+          "spectral_explosion": 87435.23,
+          "viper_hit": 8995.17,
+          "wb_hit": 79871.48
+        },
+        "damage": {
+          "10": {
+            "median": 27889.04,
+            "p10": 21467.9,
+            "p90": 421135.25
+          },
+          "15": {
+            "median": 837243.23,
+            "p10": 564480.57,
+            "p90": 1020100.59
+          },
+          "30": {
+            "median": 2042419.92,
+            "p10": 1731531.36,
+            "p90": 2437133.67
+          },
+          "5": {
+            "median": 13260.04,
+            "p10": 7660.37,
+            "p90": 18410.26
+          }
+        },
+        "first_burst_s": {
+          "median": 10.3,
+          "p10": 8.08,
+          "p90": 12.92
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 400.0,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 189.04,
+          "p10": 56.98,
+          "p90": 439.23
+        },
+        "mana_leech": {
+          "median": 4148.56,
+          "p10": 3779.21,
+          "p90": 4257.7
+        },
+        "mana_spent": {
+          "median": 6280.0,
+          "p10": 6023.0,
+          "p90": 6534.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 1.7
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 265395.57,
+          "p10": 218338.72,
+          "p90": 312648.43
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "high_overlap",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.45,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.01,
+          "extracted": 174.98,
+          "shroud": 3.0,
+          "viper": 17.91,
+          "wb": 16.73,
+          "wb_hits": 225.01
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 4265.12,
+          "poison": 7956234.67,
+          "spectral_added": 738970.91,
+          "spectral_explosion": 440670.46,
+          "viper_hit": 27405.67,
+          "wb_hit": 307013.03
+        },
+        "damage": {
+          "10": {
+            "median": 1778483.69,
+            "p10": 1372865.52,
+            "p90": 2155510.55
+          },
+          "15": {
+            "median": 4048202.15,
+            "p10": 3439045.92,
+            "p90": 4583094.82
+          },
+          "30": {
+            "median": 9474235.0,
+            "p10": 8730511.6,
+            "p90": 10240141.98
+          },
+          "5": {
+            "median": 390105.13,
+            "p10": 185561.21,
+            "p90": 468453.36
+          }
+        },
+        "first_burst_s": {
+          "median": 3.64,
+          "p10": 3.64,
+          "p90": 4.75
+        },
+        "flask_used": {
+          "median": 165.98,
+          "p10": 165.98,
+          "p90": 241.96
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 514.84,
+          "p10": 413.18,
+          "p90": 603.1
+        },
+        "mana_leech": {
+          "median": 4052.65,
+          "p10": 4003.18,
+          "p90": 4092.28
+        },
+        "mana_spent": {
+          "median": 5697.0,
+          "p10": 5595.0,
+          "p90": 5799.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 545752.26,
+          "p10": 466533.81,
+          "p90": 617061.19
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": false,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "no_extracted_poison",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.06,
+          "extracted": 118.27,
+          "shroud": 3.0,
+          "viper": 10.99,
+          "wb": 19.68,
+          "wb_hits": 147.69
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 3722.87,
+          "poison": 229058.91,
+          "spectral_added": 447899.15,
+          "spectral_explosion": 265678.16,
+          "viper_hit": 18059.47,
+          "wb_hit": 189846.6
+        },
+        "damage": {
+          "10": {
+            "median": 219602.63,
+            "p10": 189994.6,
+            "p90": 259942.75
+          },
+          "15": {
+            "median": 457453.55,
+            "p10": 396668.4,
+            "p90": 564624.83
+          },
+          "30": {
+            "median": 1162747.76,
+            "p10": 983208.42,
+            "p90": 1298852.54
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 118830.06
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 400.0,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 514.0,
+          "p10": 400.41,
+          "p90": 590.34
+        },
+        "mana_leech": {
+          "median": 4067.45,
+          "p10": 4018.41,
+          "p90": 4105.44
+        },
+        "mana_spent": {
+          "median": 5927.0,
+          "p10": 5825.0,
+          "p90": 6003.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 19311.66,
+          "p10": 15109.38,
+          "p90": 25899.0
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "split_pair",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "split",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.07,
+          "extracted": 126.26,
+          "shroud": 3.0,
+          "viper": 11.83,
+          "wb": 20.95,
+          "wb_hits": 157.42
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 4039.32,
+          "poison": 6784602.82,
+          "spectral_added": 481189.96,
+          "spectral_explosion": 285643.98,
+          "viper_hit": 21329.58,
+          "wb_hit": 203066.92
+        },
+        "damage": {
+          "10": {
+            "median": 1178697.97,
+            "p10": 994691.56,
+            "p90": 1505619.31
+          },
+          "15": {
+            "median": 2765365.33,
+            "p10": 2304416.44,
+            "p90": 3552281.92
+          },
+          "30": {
+            "median": 7790938.89,
+            "p10": 6734748.25,
+            "p90": 8841919.12
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 268283.88
+          }
+        },
+        "first_burst_s": {
+          "median": 5.62,
+          "p10": 4.51,
+          "p90": 5.62
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 400.0,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          20
+        ],
+        "mana_end": {
+          "median": 467.65,
+          "p10": 331.18,
+          "p90": 549.49
+        },
+        "mana_leech": {
+          "median": 4161.5,
+          "p10": 4131.66,
+          "p90": 4189.84
+        },
+        "mana_spent": {
+          "median": 6117.0,
+          "p10": 5979.0,
+          "p90": 6255.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 516699.22,
+          "p10": 429300.15,
+          "p90": 593331.57
+        },
+        "viper_cost": 58,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "cinquedea_pair",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set2",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.15,
+          "extracted": 136.4,
+          "shroud": 3.0,
+          "viper": 13.09,
+          "wb": 22.54,
+          "wb_hits": 170.91
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 4119.26,
+          "poison": 8996796.05,
+          "spectral_added": 654612.91,
+          "spectral_explosion": 390377.92,
+          "viper_hit": 23268.63,
+          "wb_hit": 273437.26
+        },
+        "damage": {
+          "10": {
+            "median": 1537489.57,
+            "p10": 1250291.78,
+            "p90": 2087846.44
+          },
+          "15": {
+            "median": 4070713.59,
+            "p10": 3377190.03,
+            "p90": 4976956.17
+          },
+          "30": {
+            "median": 10320564.67,
+            "p10": 9155579.59,
+            "p90": 11717467.87
+          },
+          "5": {
+            "median": 42027.02,
+            "p10": 31394.64,
+            "p90": 436797.38
+          }
+        },
+        "first_burst_s": {
+          "median": 5.2,
+          "p10": 4.2,
+          "p90": 5.2
+        },
+        "flask_used": {
+          "median": 0.0,
+          "p10": 0,
+          "p90": 0
+        },
+        "levels": [
+          22,
+          20
+        ],
+        "mana_end": {
+          "median": 648.32,
+          "p10": 570.21,
+          "p90": 700
+        },
+        "mana_leech": {
+          "median": 3868.69,
+          "p10": 3842.89,
+          "p90": 3895.75
+        },
+        "mana_spent": {
+          "median": 5153.0,
+          "p10": 5079.0,
+          "p90": 5211.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 614449.05,
+          "p10": 542175.45,
+          "p90": 737629.49
+        },
+        "viper_cost": 58,
+        "wb_cost": 190
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "warm",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 30,
+        "warm_glory": 100
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 1.0,
+          "extracted": 124.63,
+          "shroud": 3.0,
+          "viper": 11.91,
+          "wb": 18.77,
+          "wb_hits": 162.13
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 3657.98,
+          "poison": 6798113.49,
+          "spectral_added": 597207.71,
+          "spectral_explosion": 352541.06,
+          "viper_hit": 20609.59,
+          "wb_hit": 251943.91
+        },
+        "damage": {
+          "10": {
+            "median": 1014330.27,
+            "p10": 791718.39,
+            "p90": 1664664.2
+          },
+          "15": {
+            "median": 4360176.04,
+            "p10": 3469607.57,
+            "p90": 5104794.74
+          },
+          "30": {
+            "median": 8012332.85,
+            "p10": 7092948.54,
+            "p90": 9009940.72
+          },
+          "5": {
+            "median": 28959.74,
+            "p10": 23560.68,
+            "p90": 36676.08
+          }
+        },
+        "first_burst_s": {
+          "median": 6.7,
+          "p10": 5.59,
+          "p90": 6.7
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 400.0,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 479.08,
+          "p10": 352.66,
+          "p90": 566.43
+        },
+        "mana_leech": {
+          "median": 3994.36,
+          "p10": 3943.21,
+          "p90": 4031.56
+        },
+        "mana_spent": {
+          "median": 5865.0,
+          "p10": 5763.0,
+          "p90": 5967.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 781004.79,
+          "p10": 601945.23,
+          "p90": 947479.74
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 0,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.03,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 500,
+        "mana_regen": 25,
+        "name": "low_mana",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.04,
+          "extracted": 101.46,
+          "shroud": 2.95,
+          "viper": 9.33,
+          "wb": 17.28,
+          "wb_hits": 129.22
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 3223.44,
+          "poison": 4189176.79,
+          "spectral_added": 366646.16,
+          "spectral_explosion": 217263.99,
+          "viper_hit": 15897.21,
+          "wb_hit": 161415.83
+        },
+        "damage": {
+          "10": {
+            "median": 875626.76,
+            "p10": 641491.72,
+            "p90": 1104307.06
+          },
+          "15": {
+            "median": 1721510.78,
+            "p10": 916962.9,
+            "p90": 2573141.1
+          },
+          "30": {
+            "median": 5085847.05,
+            "p10": 3634102.41,
+            "p90": 6159036.38
+          },
+          "5": {
+            "median": 24026.39,
+            "p10": 17606.58,
+            "p90": 31246.68
+          }
+        },
+        "first_burst_s": {
+          "median": 6.46,
+          "p10": 5.0,
+          "p90": 7.36
+        },
+        "flask_used": {
+          "median": 0.0,
+          "p10": 0,
+          "p90": 0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 146.95,
+          "p10": 27.39,
+          "p90": 241.93
+        },
+        "mana_leech": {
+          "median": 4270.45,
+          "p10": 3645.46,
+          "p90": 4333.53
+        },
+        "mana_spent": {
+          "median": 5343.0,
+          "p10": 4733.0,
+          "p90": 5495.0
+        },
+        "mana_wait_s": {
+          "median": 2.85,
+          "p10": 2.2,
+          "p90": 5.8
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 392688.56,
+          "p10": 310640.24,
+          "p90": 463651.32
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 20,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.3,
+        "crit_inc": 0.5,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 0,
+        "extra_poison": 0,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 1,
+        "impale_inc": 0.5,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "low_tree",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 0.8,
+        "poison_duration": 0.25,
+        "poison_inc": 0.6,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.09,
+          "extracted": 108.64,
+          "shroud": 3.0,
+          "viper": 13.41,
+          "wb": 18.69,
+          "wb_hits": 139.81
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 2436.2,
+          "poison": 1197655.23,
+          "spectral_added": 190254.8,
+          "spectral_explosion": 113465.48,
+          "viper_hit": 12677.06,
+          "wb_hit": 102994.4
+        },
+        "damage": {
+          "10": {
+            "median": 244626.31,
+            "p10": 191570.03,
+            "p90": 328000.11
+          },
+          "15": {
+            "median": 601750.75,
+            "p10": 496671.37,
+            "p90": 722992.59
+          },
+          "30": {
+            "median": 1613077.87,
+            "p10": 1399775.25,
+            "p90": 1853765.57
+          },
+          "5": {
+            "median": 49227.76,
+            "p10": 15111.75,
+            "p90": 75641.87
+          }
+        },
+        "first_burst_s": {
+          "median": 4.75,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 241.96,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 501.76,
+          "p10": 375.09,
+          "p90": 578.09
+        },
+        "mana_leech": {
+          "median": 4013.25,
+          "p10": 3963.43,
+          "p90": 4083.18
+        },
+        "mana_spent": {
+          "median": 5832.0,
+          "p10": 5799.0,
+          "p90": 5977.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 20.0,
+          "p10": 20,
+          "p90": 20
+        },
+        "peak_poison_dps": {
+          "median": 83110.17,
+          "p10": 68835.03,
+          "p90": 103370.44
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 30,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.9,
+        "crit_inc": 1.5,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 2,
+        "extra_poison": 2,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 3,
+        "impale_inc": 1.8,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "high_tree",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 2.5,
+        "poison_duration": 0.25,
+        "poison_inc": 2.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.04,
+          "extracted": 122.79,
+          "shroud": 3.0,
+          "viper": 9.41,
+          "wb": 20.49,
+          "wb_hits": 153.03
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 5408.67,
+          "poison": 16209912.85,
+          "spectral_added": 924253.87,
+          "spectral_explosion": 546299.44,
+          "viper_hit": 27448.33,
+          "wb_hit": 307593.94
+        },
+        "damage": {
+          "10": {
+            "median": 3338136.59,
+            "p10": 2566831.25,
+            "p90": 4431254.57
+          },
+          "15": {
+            "median": 6415842.98,
+            "p10": 4421110.52,
+            "p90": 8252781.57
+          },
+          "30": {
+            "median": 17959187.8,
+            "p10": 15448909.61,
+            "p90": 20350278.17
+          },
+          "5": {
+            "median": 51703.3,
+            "p10": 40650.21,
+            "p90": 65360.53
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 5.86,
+          "p90": 6.97
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 400.0,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 488.34,
+          "p10": 373.59,
+          "p90": 576.0
+        },
+        "mana_leech": {
+          "median": 4107.7,
+          "p10": 4075.61,
+          "p90": 4142.28
+        },
+        "mana_spent": {
+          "median": 6029.0,
+          "p10": 5927.0,
+          "p90": 6105.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 30.0,
+          "p10": 30,
+          "p90": 30
+        },
+        "peak_poison_dps": {
+          "median": 1429076.0,
+          "p10": 1228828.22,
+          "p90": 1652556.66
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "ab_close_combat",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Close Combat II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.06,
+          "extracted": 118.27,
+          "shroud": 3.0,
+          "viper": 10.99,
+          "wb": 19.68,
+          "wb_hits": 147.69
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 4839.73,
+          "poison": 5085997.87,
+          "spectral_added": 447899.15,
+          "spectral_explosion": 265678.16,
+          "viper_hit": 23477.31,
+          "wb_hit": 189846.6
+        },
+        "damage": {
+          "10": {
+            "median": 954389.56,
+            "p10": 816310.23,
+            "p90": 1147677.29
+          },
+          "15": {
+            "median": 2154131.45,
+            "p10": 1719838.64,
+            "p90": 2855690.43
+          },
+          "30": {
+            "median": 5967330.14,
+            "p10": 5174435.02,
+            "p90": 6930424.54
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 166663.23
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 329.46,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 525.92,
+          "p10": 412.41,
+          "p90": 602.34
+        },
+        "mana_leech": {
+          "median": 4025.93,
+          "p10": 3983.42,
+          "p90": 4084.06
+        },
+        "mana_spent": {
+          "median": 5867.0,
+          "p10": 5753.0,
+          "p90": 5937.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 410048.29,
+          "p10": 340968.25,
+          "p90": 474284.94
+        },
+        "viper_cost": 70,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "ab_chaos_attunement",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Chaos Attunement",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.06,
+          "extracted": 118.27,
+          "shroud": 3.0,
+          "viper": 10.99,
+          "wb": 19.68,
+          "wb_hits": 147.69
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 4635.08,
+          "poison": 5075046.35,
+          "spectral_added": 447899.15,
+          "spectral_explosion": 265678.16,
+          "viper_hit": 22445.48,
+          "wb_hit": 189846.6
+        },
+        "damage": {
+          "10": {
+            "median": 952609.45,
+            "p10": 813235.47,
+            "p90": 1142974.67
+          },
+          "15": {
+            "median": 2148526.54,
+            "p10": 1712908.32,
+            "p90": 2848376.85
+          },
+          "30": {
+            "median": 5954914.64,
+            "p10": 5163854.88,
+            "p90": 6915772.77
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 166377.23
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 329.46,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 525.92,
+          "p10": 412.41,
+          "p90": 602.34
+        },
+        "mana_leech": {
+          "median": 4025.93,
+          "p10": 3983.42,
+          "p90": 4084.06
+        },
+        "mana_spent": {
+          "median": 5867.0,
+          "p10": 5753.0,
+          "p90": 5937.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 409600.25,
+          "p10": 340747.25,
+          "p90": 473981.16
+        },
+        "viper_cost": 70,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "no_nova_extract",
+        "nova_ambush": false,
+        "nova_extract": false,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.05,
+          "extracted": 107.43,
+          "shroud": 3.0,
+          "viper": 14.28,
+          "wb": 18.35,
+          "wb_hits": 137.8
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 4330.98,
+          "poison": 4618059.03,
+          "spectral_added": 404361.93,
+          "spectral_explosion": 239415.77,
+          "viper_hit": 22512.24,
+          "wb_hit": 176739.09
+        },
+        "damage": {
+          "10": {
+            "median": 919776.45,
+            "p10": 791330.93,
+            "p90": 1152722.25
+          },
+          "15": {
+            "median": 1914978.98,
+            "p10": 1563270.54,
+            "p90": 2492576.06
+          },
+          "30": {
+            "median": 5479775.04,
+            "p10": 4730295.97,
+            "p90": 6131285.6
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 136482.7
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 329.46,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 501.76,
+          "p10": 373.26,
+          "p90": 576.59
+        },
+        "mana_leech": {
+          "median": 4002.84,
+          "p10": 3954.57,
+          "p90": 4041.57
+        },
+        "mana_spent": {
+          "median": 5825.0,
+          "p10": 5697.0,
+          "p90": 5977.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 398346.84,
+          "p10": 333993.71,
+          "p90": 460831.64
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": true,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "retreat_setup",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.14,
+          "extracted": 114.82,
+          "shroud": 3.0,
+          "viper": 11.68,
+          "wb": 19.32,
+          "wb_hits": 145.03
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 3667.94,
+          "poison": 5124832.08,
+          "spectral_added": 451633.87,
+          "spectral_explosion": 268670.18,
+          "viper_hit": 19414.04,
+          "wb_hit": 194721.74
+        },
+        "damage": {
+          "10": {
+            "median": 1170806.66,
+            "p10": 950855.02,
+            "p90": 1445299.02
+          },
+          "15": {
+            "median": 2329102.34,
+            "p10": 1795471.79,
+            "p90": 3045384.03
+          },
+          "30": {
+            "median": 5975262.31,
+            "p10": 5219665.4,
+            "p90": 6979394.26
+          },
+          "5": {
+            "median": 55321.16,
+            "p10": 42800.35,
+            "p90": 70763.65
+          }
+        },
+        "first_burst_s": {
+          "median": 6.39,
+          "p10": 5.28,
+          "p90": 6.39
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 385.45,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 525.92,
+          "p10": 400.41,
+          "p90": 590.34
+        },
+        "mana_leech": {
+          "median": 4038.03,
+          "p10": 4000.21,
+          "p90": 4097.68
+        },
+        "mana_spent": {
+          "median": 5901.0,
+          "p10": 5825.0,
+          "p90": 6003.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 405843.61,
+          "p10": 340437.92,
+          "p90": 478343.57
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "single_cycle",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": false,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "extracted": 25.0,
+          "shroud": 1.0,
+          "viper": 2.3,
+          "wb": 3.68,
+          "wb_hits": 28.82
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 849.41,
+          "poison": 793300.52,
+          "spectral_added": 64241.76,
+          "spectral_explosion": 38545.06,
+          "viper_hit": 4144.74,
+          "wb_hit": 30076.2
+        },
+        "damage": {
+          "10": {
+            "median": 906484.72,
+            "p10": 765915.45,
+            "p90": 1084291.26
+          },
+          "15": {
+            "median": 917886.49,
+            "p10": 779525.74,
+            "p90": 1125803.44
+          },
+          "30": {
+            "median": 917886.49,
+            "p10": 779525.74,
+            "p90": 1125803.44
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 165263.27
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 329.46,
+          "p10": 241.96,
+          "p90": 329.46
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 700.0,
+          "p10": 700,
+          "p90": 700
+        },
+        "mana_leech": {
+          "median": 629.09,
+          "p10": 501.41,
+          "p90": 687.09
+        },
+        "mana_spent": {
+          "median": 1197.0,
+          "p10": 943.0,
+          "p90": 1273.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 211599.61,
+          "p10": 177422.16,
+          "p90": 259180.78
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": false,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "deadly_hit_only",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.06,
+          "extracted": 118.27,
+          "shroud": 3.0,
+          "viper": 10.99,
+          "wb": 19.68,
+          "wb_hits": 147.69
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 3722.87,
+          "poison": 5111664.94,
+          "spectral_added": 447899.15,
+          "spectral_explosion": 265678.16,
+          "viper_hit": 18059.47,
+          "wb_hit": 189846.6
+        },
+        "damage": {
+          "10": {
+            "median": 958752.1,
+            "p10": 820749.05,
+            "p90": 1153433.62
+          },
+          "15": {
+            "median": 2162117.0,
+            "p10": 1726693.72,
+            "p90": 2870098.81
+          },
+          "30": {
+            "median": 5987481.93,
+            "p10": 5192379.96,
+            "p90": 6955246.5
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 166331.43
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 400.0,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 514.0,
+          "p10": 400.41,
+          "p90": 590.34
+        },
+        "mana_leech": {
+          "median": 4067.45,
+          "p10": 4018.41,
+          "p90": 4105.44
+        },
+        "mana_spent": {
+          "median": 5927.0,
+          "p10": 5825.0,
+          "p90": 6003.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 411741.02,
+          "p10": 342090.7,
+          "p90": 476024.4
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 20,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": false,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "no_maligaro",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.05,
+          "extracted": 109.56,
+          "shroud": 3.0,
+          "viper": 13.76,
+          "wb": 18.44,
+          "wb_hits": 138.45
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 4122.99,
+          "poison": 4309531.37,
+          "spectral_added": 410737.88,
+          "spectral_explosion": 243964.54,
+          "viper_hit": 22052.89,
+          "wb_hit": 177414.62
+        },
+        "damage": {
+          "10": {
+            "median": 866716.51,
+            "p10": 734237.89,
+            "p90": 1068178.66
+          },
+          "15": {
+            "median": 1854700.16,
+            "p10": 1471820.98,
+            "p90": 2499756.34
+          },
+          "30": {
+            "median": 5153361.82,
+            "p10": 4532827.44,
+            "p90": 5763346.58
+          },
+          "5": {
+            "median": 33811.57,
+            "p10": 25567.11,
+            "p90": 148024.39
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 400.0,
+          "p10": 241.96,
+          "p90": 400.0
+        },
+        "levels": [
+          26,
+          24
+        ],
+        "mana_end": {
+          "median": 538.38,
+          "p10": 437.34,
+          "p90": 576.59
+        },
+        "mana_leech": {
+          "median": 4008.64,
+          "p10": 3978.16,
+          "p90": 4065.12
+        },
+        "mana_spent": {
+          "median": 5825.0,
+          "p10": 5799.0,
+          "p90": 5901.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 362430.57,
+          "p10": 300022.73,
+          "p90": 432004.0
+        },
+        "viper_cost": 76,
+        "wb_cost": 254
+      }
+    },
+    {
+      "inputs": {
+        "accuracy": 0.95,
+        "armor": 0.3,
+        "base_cap": 25,
+        "base_level": 18,
+        "chaos_res": 0.2,
+        "crit_bonus": 0.6,
+        "crit_inc": 1.0,
+        "damage_uptime": 0.9,
+        "deadly_reduces_poison": true,
+        "eclipse_level": 20,
+        "extra_extract": 1,
+        "extra_poison": 1,
+        "extract_poison": true,
+        "first_melee": false,
+        "flask_rate": 100,
+        "flask_total": 400,
+        "gen_inc": 2.0,
+        "impale_inc": 1.0,
+        "leech": 0.06,
+        "leech_cap": 150,
+        "lightning_res": 0.4,
+        "maligaro": true,
+        "mana_max": 700,
+        "mana_regen": 45,
+        "name": "baseline_gems18",
+        "nova_ambush": false,
+        "nova_extract": true,
+        "overlap": 0.25,
+        "pair": "set1",
+        "pay_inc": 1.5,
+        "poison_duration": 0.25,
+        "poison_inc": 1.5,
+        "quality": 20,
+        "repeat": true,
+        "retreat_distance_time": 0.35,
+        "shroud_level": 1,
+        "spectral_festering": false,
+        "support": "Magnified Area II",
+        "surpass_chance": 0.5,
+        "threshold": 20000,
+        "tree_ias": 0.4,
+        "warm_dark": 0,
+        "warm_glory": 0
+      },
+      "outputs": {
+        "actions_mean": {
+          "eclipse": 0.06,
+          "extracted": 118.27,
+          "shroud": 3.0,
+          "viper": 10.99,
+          "wb": 19.68,
+          "wb_hits": 147.69
+        },
+        "burst_completion": 1.0,
+        "components_mean": {
+          "nova_hit": 3196.4,
+          "poison": 4649353.82,
+          "spectral_added": 414973.95,
+          "spectral_explosion": 245793.41,
+          "viper_hit": 15832.88,
+          "wb_hit": 176163.96
+        },
+        "damage": {
+          "10": {
+            "median": 869707.48,
+            "p10": 739234.57,
+            "p90": 1044009.75
+          },
+          "15": {
+            "median": 1952255.79,
+            "p10": 1563069.57,
+            "p90": 2594817.34
+          },
+          "30": {
+            "median": 5464304.8,
+            "p10": 4734684.82,
+            "p90": 6329388.22
+          },
+          "5": {
+            "median": 31374.7,
+            "p10": 23724.44,
+            "p90": 153056.28
+          }
+        },
+        "first_burst_s": {
+          "median": 5.86,
+          "p10": 4.75,
+          "p90": 5.86
+        },
+        "flask_used": {
+          "median": 208.48,
+          "p10": 133.48,
+          "p90": 208.48
+        },
+        "levels": [
+          24,
+          22
+        ],
+        "mana_end": {
+          "median": 665.92,
+          "p10": 566.84,
+          "p90": 700
+        },
+        "mana_leech": {
+          "median": 3718.12,
+          "p10": 3662.16,
+          "p90": 3750.21
+        },
+        "mana_spent": {
+          "median": 5127.0,
+          "p10": 5040.0,
+          "p90": 5193.0
+        },
+        "mana_wait_s": {
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 0.0
+        },
+        "max_impales": {
+          "median": 25.0,
+          "p10": 25,
+          "p90": 25
+        },
+        "peak_poison_dps": {
+          "median": 367464.37,
+          "p10": 311633.42,
+          "p90": 433899.16
+        },
+        "viper_cost": 66,
+        "wb_cost": 219
+      }
+    }
+  ],
+  "runs_per_case": 180,
+  "source": "https://mobalytics.gg/poe-2/builds/screamhearts-shadow-daggers-build-guide",
+  "version": "DEV0.38",
+  "warning": "Conditional damage; tree multipliers, overlap, mana, enemy mitigation and missing gear unverified. Not actual DPS. No BV boss rotation."
+}
