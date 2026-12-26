@@ -1,0 +1,18 @@
+{
+  "item_class":"amulets",
+  "unit":"Divine Orb",
+  "league":"Conquerors of Wraeclast",
+  "realm":"PC softcore trade",
+  "quote_basis":"hypothetical prices, not listings; raw additive target after other gear contribution",
+  "weights":{"missing_weight":1000},
+  "goal":[{"stat":"melee_levels","minimum":3},{"stat":"life","minimum":100}],
+  "other_gear":{"spirit":100},
+  "character_targets":{"spirit":160},
+  "actions":[{"name":"Greater Essence of the Body","operation":{"kind":"essence","force":"Greater Essence of the Body"},"price":3,"source":"illustrative"}],
+  "horizon":1,
+  "offers":[
+    {"label":"blue candidate","base":"Solar Amulet","ilvl":82,"rarity":"magic","implicit_rolls":{"base_spirit_from_equipment":13},"affixes":["GlobalMeleeSkillGemLevel3","IncreasedSpirit5"],"price":12,"source":"hypothetical","observed_at":"not a market quote"},
+    {"label":"other blue candidate","base":"Solar Amulet","ilvl":82,"rarity":"magic","implicit_rolls":{"base_spirit_from_equipment":10},"affixes":["GlobalMeleeSkillGemLevel3","IncreasedSpirit5"],"price":5,"source":"hypothetical","observed_at":"not a market quote"},
+    {"label":"finished","base":"Solar Amulet","ilvl":82,"rarity":"rare","implicit_rolls":{"base_spirit_from_equipment":15},"affixes":["GlobalMeleeSkillGemLevel3","IncreasedSpirit5","IncreasedLife7"],"price":25,"source":"hypothetical","observed_at":"not a market quote"}
+  ]
+}
