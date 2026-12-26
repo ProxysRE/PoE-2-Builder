@@ -2,11 +2,13 @@ import argparse,json
 from .engine import Catalog
 from .planner import example
 from .adaptive import example as adaptive_example
-p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.2 ring-model release")
-p.add_argument("command",choices=["demo","catalog","adaptive"])
+from .economics import market_example
+p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.3 ring-model release")
+p.add_argument("command",choices=["demo","catalog","adaptive","market"])
 p.add_argument("--trials",type=int,default=10000)
 a=p.parse_args()
 if a.command=="demo": print(json.dumps(example(a.trials),indent=2))
+elif a.command=="market": print(json.dumps(market_example(),indent=2))
 elif a.command=="adaptive": print(json.dumps(adaptive_example(),indent=2))
 else:
  c=Catalog()
