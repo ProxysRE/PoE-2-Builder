@@ -37,7 +37,7 @@ def outcomes(engine,state,pending):
         raise UnknownWeights("Bloodvial of Rithva outcome weights not established; use observed_blood_reforge")
     if mat==UPGRADE:
         m=engine.cat.mods[k]
-        tiers=[x for x in engine.cat.natural if engine.cat.mods[x]["groups"]==m["groups"] and engine.cat.mods[x]["side"]==side and engine.cat.mods[x]["level"]>m["level"]]
+        tiers=[x for x in engine.cat.natural if engine.cat.mods[x]["groups"]==m["groups"] and engine.cat.mods[x].get("type")==m.get("type") and engine.cat.mods[x]["side"]==side and engine.cat.mods[x]["level"]>m["level"]]
         if not tiers: raise InvalidOperation("no higher tier")
         nxt=min(tiers,key=lambda x:engine.cat.mods[x]["level"])
         # Upgrade may exceed item level; do not model that uncertain case.
