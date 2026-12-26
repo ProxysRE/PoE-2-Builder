@@ -1,6 +1,7 @@
-# Craft optimizer DEV0.10 — Corruption, socket preparation and special crafting
+# Craft optimizer DEV0.11 — Observed item trials and combined exaltation
 
 Assistant-operated Python module in the same repository as the build optimizer.
+Independent crafting tool; build-optimizer integration is optional, not a release requirement.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
 
 Run from repository root:
@@ -9,6 +10,8 @@ Run from repository root:
 python -m crafting catalog
 python -m crafting catalog --item-class amulets
 python -m crafting ring-case
+python -m crafting vest-case
+python -m crafting amulet-cases
 python -m crafting compare --request crafting/data/example_amulet_request.json
 python -m crafting demo --trials 10000
 python -m crafting adaptive
@@ -17,6 +20,14 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.11 (2026-12-26)
+
+- Combined Omen of Greater Exaltation and Sinistral/Dextral Exaltation: exact weighted sequential two-affix distribution on a selected side, with free-slot validation before any change, same-group exclusion, and corresponding seeded draws. Tier floor applies to both additions. Community weight and combined-operation model, not verified server odds. See [ExileDesk](https://exiledesk.com/) and [PoE2DB](https://poe2db.tw/us/Omen_of_Greater_Exaltation).
+- `case_studies.py`: observed Slipstrike Vest ilvl82, +104% local evasion and 25% of evasion as deflection rating; Solar Amulet ilvl81 (+14 implicit spirit, +48% ES, +40% cold resistance), Gold Amulet ilvl81 (+14 implicit rarity, +18% explicit rarity, +17% all resistances). Exact initial rolls protected. 15 vest policies and eight amulet policies modeled; outcomes enumerate legal weighted tiers and measure guaranteed/possible stat thresholds, not exact within-tier rolls.
+- Dated Conquerors of Wraeclast softcore exchange quotes, source URLs and timestamps for each item: `data/prices_cow_2026-12-26.json`. Indicative December 25–26 quotes, not executable bids. No assumed replacement-item price, quality material cost, socket cost, resale or unlimited retries.
+- Vest control: base evasion 519, observed 1058.76 and at 20% quality 1270.512. Ruin upgrade gives 16–19% chaos resistance while preserving both good mods, followed by two directed prefixes. Normal/Greater/Perfect Exaltation: modeled currency costs 0.0727/0.0876/2.1298 div, guaranteed-tier chance for 2000 evasion at 20% quality 3.73%/9.38%/13.17%. Maximum double T1 projection 2484.432–2683.368 evasion before runes. Both T1 modeled odds about 0.116%/0.375%/0.775%. Enhancement conflicts with existing local percentage group; Body consumes a prefix. This is only a comparison of safe initial routes, not a globally optimized six-mod craft or instruction to spend.
+- 119 regression tests passing (six added). Remaining priorities: adaptive finishing/repair choices from observed outcomes, cost comparisons against actual trade items, reliable calibration of uncertain special-mechanic odds. Builder integration explicitly optional.
 
 ## DEV0.10 (2026-12-26)
 
@@ -152,7 +163,7 @@ All generic removal weights and unforced prefix/suffix choice are model assumpti
 1. Verify remaining essence-specific item levels and attribute probability, abyss reveal tiers/weights, otherworldly outcomes, catalysts and other activity currency.
 2. Expand adaptive/economic search with quantitative within-tier thresholds, integrate scenario reveal into adaptive policy and support additional starting states.
 3. Expand dated exchange quotes into refreshable snapshots; item import and automatic trade listing ingestion; extend the existing manual completed-item comparison.
-4. Integration with the build audit: translate attribute/resistance/attack targets and score alternative rings; expand to amulets then armour and weapons.
+4. Optional integration with the build audit; not required for standalone crafting.
 
 The demo illustrates a target (T1/T2 flat cold attack damage, >=31% fire resist tier, >=12% all-elemental resist tier) and four candidate routes. Its currency costs are deliberately hypothetical, not a recommendation to craft or a current economic estimate.
 

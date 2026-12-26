@@ -6,13 +6,19 @@ from .economics import market_example
 from .purchase import example as purchase_example
 from .request import run_request
 from .stats import brimstone_example
-p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.10 corruption and crafting rules")
-p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case"])
+p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.11 observed item trials and combined exaltation")
+p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case","vest-case","amulet-cases"])
 p.add_argument("--item-class",choices=ITEM_CLASSES,default="rings")
 p.add_argument("--trials",type=int,default=10000)
 p.add_argument("--request",help="JSON input for compare")
 a=p.parse_args()
 if a.command=="demo": print(json.dumps(example(a.trials),indent=2))
+elif a.command=="vest-case":
+ from .case_studies import vest_case
+ print(json.dumps(vest_case(),indent=2))
+elif a.command=="amulet-cases":
+ from .case_studies import amulet_checks
+ print(json.dumps(amulet_checks(),indent=2))
 elif a.command=="ring-case": print(json.dumps(brimstone_example(),indent=2))
 elif a.command=="market": print(json.dumps(market_example(),indent=2))
 elif a.command=="purchase": print(json.dumps(purchase_example(),indent=2))

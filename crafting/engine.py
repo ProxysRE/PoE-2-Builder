@@ -309,10 +309,26 @@ class Engine:
             if len(candidates)!=1: raise InvalidOperation("invalid observed removed modifier")
             item=self.remove(item,candidates[0])
         return self.add(item,Affix(chosen,"desecrated"))
+    def _double_exalt_prepare(self,item,op):
+        state,floor=self.prepare(item,Operation("exalt",op.tier,side=op.side))
+        if op.side not in (None,"prefix","suffix"):raise InvalidOperation("invalid double exalt side")
+        sides=(op.side,) if op.side else ("prefix","suffix")
+        free=sum(self.limits(state)[side]-sum(self.cat.mods[a.id]["side"]==side for a in state.affixes) for side in sides)
+        if free<2:raise InvalidOperation("double exalt requires two available slots on eligible side(s)")
+        return state,floor
     def exact(self,item,op):
         """Distribution for one atomic operation. No hidden defaults for weights."""
         self.validate(item)
         if item.corrupted: raise InvalidOperation("corrupted item")
+        if op.kind=="double_exalt":
+            state,floor=self._double_exalt_prepare(item,op)
+            result={}
+            for k,p in self.add_distribution(state,op.side,floor):
+                mid=self.add(state,Affix(k))
+                for j,q in self.add_distribution(mid,op.side,floor):
+                    t=self.add(mid,Affix(j))
+                    result[t]=result.get(t,0.)+p*q
+            return result
         if op.kind=="liquid":
             if self.cat.kind not in JEWEL_CLASSES or not op.force or op.side:raise InvalidOperation("unsupported liquid emotion or direction")
             return self.guaranteed_distribution(item,op.force)
@@ -366,11 +382,8 @@ class Engine:
             for _ in range(4): state=self._draw_add(state,None,0,rng)
             return state
         if op.kind=="double_exalt":
-            # Omen of Greater Exaltation, modeled with ordinary exalt; side combos not assumed.
-            if op.side: raise InvalidOperation("combined omen not verified")
-            s,f=self.prepare(item,Operation("exalt",op.tier))
-            if sum(self.limits(s).values())-len(s.affixes)<2: raise InvalidOperation("needs two free slots")
-            return self._draw_add(self._draw_add(s,None,f,rng),None,f,rng)
+            s,f=self._double_exalt_prepare(item,op)
+            return self._draw_add(self._draw_add(s,op.side,f,rng),op.side,f,rng)
         s,f=self.prepare(item,op)
         side=op.side
         if op.kind in {"chaos","whittle"}:
