@@ -40,6 +40,7 @@ class Operation:
     tier: str = "normal"
     side: str | None = None
     force: str | None = None
+    marks: tuple[tuple[str,str], ...] = ()  # (affix ID, material); one bench reveal
 
 FLOORS = {
     "transmute": {"normal": 0, "greater": 44, "perfect": 70},
@@ -75,7 +76,7 @@ class Engine:
     def limits(self, item):
         b = self.cat.bases[item.base]
         if item.rarity == "normal": return {"prefix":0,"suffix":0}
-        if item.rarity == "magic": return {"prefix":1,"suffix":1}
+        if item.rarity == "magic": return {s:max(0,b[s+"_limit"]-2) for s in ("prefix","suffix")}
         if item.rarity == "rare": return {s:b[s+"_limit"] for s in ("prefix","suffix")}
         raise InvalidOperation("unsupported rarity")
     @lru_cache(maxsize=16384)
@@ -95,7 +96,9 @@ class Engine:
             if a.origin=="natural" and m["domain"]!="item": raise InvalidOperation("special mod cannot roll naturally")
             if a.origin=="desecrated" and m["domain"] not in {"item","desecrated"}: raise InvalidOperation("invalid desecrated mod")
         if any(occupied[s]>n for s,n in self.limits(item).items()): raise InvalidOperation("too many affixes")
-        if sum(a.fractured for a in item.affixes)>1 or sum(a.origin=="desecrated" for a in item.affixes)>1: raise InvalidOperation("multiple fractures/desecrations")
+        if sum(a.origin=="desecrated" for a in item.affixes)>1: raise InvalidOperation("multiple desecrations")
+        if any(a.fractured and a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("desecrated cannot be fractured")
+        if sum(a.origin=="essence" or self.cat.mods[a.id]["domain"]=="crafted" for a in item.affixes)>1: raise InvalidOperation("only one crafted modifier")
         if any(a.id.startswith("Crafted:AbyssMark:") for a in item.affixes) and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("mark conflicts with desecrated modifier")
         if any(a.id=="Crafted:BreachMaxQuality" and not a.fractured for a in item.affixes): raise InvalidOperation("Breach essence mod must be fractured")
         from .quality import CATALYSTS, max_quality
@@ -113,11 +116,27 @@ class Engine:
         groups={g for a in item.affixes for g in self.cat.mods[a.id]["groups"]}
         occupied={s:sum(self.cat.mods[a.id]["side"]==s for a in item.affixes) for s in ("prefix","suffix")}
         limits=self.limits(item)
-        return tuple(k for k in self.cat.natural if
-            floor <= self.cat.mods[k]["level"] <= item.ilvl and
+        if floor>item.ilvl: raise InvalidOperation("item level below currency minimum")
+        candidates=tuple(k for k in self.cat.natural if
+            self.cat.mods[k]["level"] <= item.ilvl and
             (side is None or self.cat.mods[k]["side"]==side) and
             occupied[self.cat.mods[k]["side"]]<limits[self.cat.mods[k]["side"]] and
             not groups.intersection(self.cat.mods[k]["groups"]))
+        if not floor: return candidates
+        # The tooltip preserves a family's highest available tier when the floor
+        # would otherwise exclude its entire type. Types use group + side here.
+        buckets={}
+        for k in candidates:
+            m=self.cat.mods[k]
+            buckets.setdefault((m["side"],tuple(m["groups"])),[]).append(k)
+        allowed=[]
+        for keys in buckets.values():
+            high=[k for k in keys if self.cat.mods[k]["level"]>=floor]
+            if not high:
+                top=max(self.cat.mods[k]["level"] for k in keys)
+                high=[k for k in keys if self.cat.mods[k]["level"]==top]
+            allowed.extend(high)
+        return tuple(allowed)
     def weight(self,k):
         w=self.cat.weights.get(k,{}).get("weight")
         if w is None:
@@ -140,6 +159,7 @@ class Engine:
         if item.corrupted: raise InvalidOperation("corrupted item")
         kind="chaos" if op.kind=="whittle" else op.kind
         if kind not in FLOORS or op.tier not in FLOORS[kind]: raise InvalidOperation("unsupported operation/tier")
+        if FLOORS[kind][op.tier]>item.ilvl: raise InvalidOperation("item level below currency minimum")
         if op.kind=="whittle" and op.side: raise InvalidOperation("combined whittling/direction not modeled")
         required={"transmute":"normal","augment":"magic","regal":"magic","exalt":"rare","chaos":"rare"}
         if item.rarity!=required[kind]: raise InvalidOperation("wrong rarity")
@@ -170,6 +190,7 @@ class Engine:
         if item.corrupted or not rule or side not in {None,"prefix","suffix"}: raise InvalidOperation("unsupported guaranteed operation")
         if rule["kind"]=="upgrade" and (item.rarity!="magic" or side): raise InvalidOperation("requires magic item without crystallisation")
         if rule["kind"]=="replace" and item.rarity!="rare": raise InvalidOperation("requires rare item")
+        if any(a.origin=="essence" or self.cat.mods[a.id]["domain"]=="crafted" for a in item.affixes): raise InvalidOperation("existing crafted modifier; remove it first")
         if rule.get("fractured") and any(a.fractured for a in item.affixes): raise InvalidOperation("existing fracture")
         if name=="Essence of the Abyss" and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("desecrated item")
         existing={g for a in item.affixes for g in self.cat.mods[a.id]["groups"]}
@@ -201,7 +222,7 @@ class Engine:
         d=self.guaranteed_distribution(item,name)
         if len(d)!=1: raise InvalidOperation("non-deterministic essence: use exact/draw")
         return next(iter(d))
-    def observed_desecration(self,item,offered,chosen):
+    def observed_desecration(self,item,offered,chosen,removed=None):
         """Conditional operation; no probability assigned to acquiring offered options."""
         self.validate(item)
         if item.corrupted or item.rarity!="rare" or chosen not in offered or not 1<=len(offered)<=3: raise InvalidOperation("invalid observed reveal")
@@ -210,8 +231,15 @@ class Engine:
         if not m or m["domain"] not in {"item","desecrated"} or m["level"]>item.ilvl: raise InvalidOperation("unsupported revealed mod")
         marks=[a for a in item.affixes if a.id.startswith("Crafted:AbyssMark:")]
         if marks:
+            if removed is not None: raise InvalidOperation("mark replaces itself, not another affix")
             if self.cat.mods[marks[0].id]["side"]!=m["side"]: raise InvalidOperation("reveal must replace Mark on its side")
             item=self.remove(item,marks[0])
+        elif removed is not None:
+            # Conditional on observed removal, not a way to choose the removed mod.
+            if len(item.affixes)<sum(self.limits(item).values()): raise InvalidOperation("random removal on non-full item not modeled")
+            candidates=[a for a in item.affixes if a.id==removed and not a.fractured]
+            if len(candidates)!=1: raise InvalidOperation("invalid observed removed modifier")
+            item=self.remove(item,candidates[0])
         return self.add(item,Affix(chosen,"desecrated"))
     def exact(self,item,op):
         """Distribution for one atomic operation. No hidden defaults for weights."""
@@ -223,9 +251,13 @@ class Engine:
         if op.kind in {"annul","annul_light"}:
             a=self._remove_probs(item,op)
             return {self.remove(item,x):1/len(a) for x in a}
+        if op.kind=="reforge":
+            from .forging import exact_reforge
+            return exact_reforge(self,item,op.marks)
         if op.kind=="fracture":
-            if item.rarity!="rare" or len(item.affixes)<4 or any(a.fractured for a in item.affixes): raise InvalidOperation("fracture requires unfractured rare with >=4 affixes")
-            return {replace(item,affixes=tuple(sorted(replace(x,fractured=True) if x==a else x for x in item.affixes))):1/len(item.affixes) for a in item.affixes}
+            candidates=[a for a in item.affixes if a.origin!="desecrated" and not a.fractured and not a.id.startswith("Crafted:AbyssMark:")]
+            if item.rarity!="rare" or len(candidates)<4 or any(a.fractured for a in item.affixes): raise InvalidOperation("fracture requires unfractured rare with >=4 fracturable affixes")
+            return {self.validate(replace(item,affixes=tuple(sorted(replace(x,fractured=True) if x==a else x for x in item.affixes)))):1/len(candidates) for a in candidates}
         state,floor=self.prepare(item,op)
         result={}
         if op.kind in {"chaos","whittle"}:
@@ -240,6 +272,11 @@ class Engine:
                 result[nxt]=result.get(nxt,0.)+p*q
         return result
     def draw(self,item,op,rng):
+        self.validate(item)
+        if item.corrupted: raise InvalidOperation("corrupted item")
+        if op.kind=="reforge":
+            from .forging import draw_reforge
+            return draw_reforge(self,item,op.marks,rng)
         if op.kind in {"essence","alloy"}:
             d=self.exact(item,op)
             return rng.choices(list(d),weights=list(d.values()),k=1)[0]
