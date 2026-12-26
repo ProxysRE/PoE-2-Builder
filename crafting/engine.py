@@ -6,6 +6,7 @@ from functools import lru_cache
 import json
 import gzip, base64
 from .weapon_classes import PACK_INDEX, OFFHAND_CLASSES, MARTIAL_CLASSES, WEAPON_CLASSES
+from .jewel_classes import JEWEL_CLASSES
 import random
 from math import isfinite
 
@@ -54,7 +55,7 @@ FLOORS = {
     "exalt": {"normal": 0, "greater": 35, "perfect": 50},
     "chaos": {"normal": 0, "greater": 35, "perfect": 50},
 }
-ITEM_CLASSES=("rings","amulets","belts","body_armours","helmets","gloves","boots",*PACK_INDEX)
+ITEM_CLASSES=("rings","amulets","belts","body_armours","helmets","gloves","boots",*PACK_INDEX,*JEWEL_CLASSES)
 ARMOUR_CLASSES={"body_armours","helmets","gloves","boots"}
 DEFENCE_CLASSES=ARMOUR_CLASSES|OFFHAND_CLASSES
 
@@ -62,11 +63,18 @@ DEFENCE_CLASSES=ARMOUR_CLASSES|OFFHAND_CLASSES
 def load_weapon_pack(index):
     return json.loads(gzip.decompress(base64.b64decode((DATA/f"weapon_pack_{index}.json.gz.b64").read_text())))
 
+@lru_cache(maxsize=1)
+def load_jewel_pack():
+    return json.loads(gzip.decompress(base64.b64decode((DATA/"jewel_pack.json.gz.b64").read_text())))
+
 class Catalog:
     def __init__(self,kind="rings"):
         if kind not in ITEM_CLASSES: raise InvalidOperation("unsupported item class")
         self.kind=kind
-        if kind in PACK_INDEX:
+        if kind in JEWEL_CLASSES:
+            entry=load_jewel_pack()[kind]
+            d=entry["catalog"];guaranteed=entry["guaranteed"];wd=entry["weights"]
+        elif kind in PACK_INDEX:
             entry=load_weapon_pack(PACK_INDEX[kind])["classes"][kind]
             d=entry["catalog"];guaranteed=entry["guaranteed"];wd=entry["weights"]
         else:
@@ -81,7 +89,8 @@ class Catalog:
         self.guaranteed = guaranteed["rules"]
         self.weights=wd["weights"]
         self.pool_weights=wd.get("pool_weights",{})
-        self.natural = tuple(m["id"] for m in d["mods"] if m["domain"] == "item" and not m["essence_only"])
+        self.natural_domain = "misc" if kind in JEWEL_CLASSES else "item"
+        self.natural = tuple(m["id"] for m in d["mods"] if m["domain"] == self.natural_domain and not m["essence_only"])
     def allowed(self,base,mod):
         pool=self.bases[base].get("pool")
         return pool is None or mod in self.pools[pool]
@@ -105,7 +114,7 @@ class Engine:
     def limits(self, item):
         b = self.cat.bases[item.base]
         if item.rarity == "normal": return {"prefix":0,"suffix":0}
-        if item.rarity == "magic": return {s:max(0,b[s+"_limit"]-2) for s in ("prefix","suffix")}
+        if item.rarity == "magic": return {s:1 if self.cat.kind in JEWEL_CLASSES else max(0,b[s+"_limit"]-2) for s in ("prefix","suffix")}
         if item.rarity == "rare": return {s:b[s+"_limit"] for s in ("prefix","suffix")}
         raise InvalidOperation("unsupported rarity")
     @lru_cache(maxsize=16384)
@@ -125,8 +134,8 @@ class Engine:
             seen.update(m["groups"]); occupied[m["side"]]+=1
             if a.origin not in {"natural","essence","desecrated","special"}: raise InvalidOperation("unknown origin")
             if a.origin=="natural" and (a.id not in self.cat.weights or m["level"]>item.ilvl): raise InvalidOperation("illegal natural affix")
-            if a.origin=="essence" and (m["domain"] not in {"item","crafted"} or (self.cat.kind in (ARMOUR_CLASSES|set(PACK_INDEX)) and not self.cat.essence_allowed(item.base,a.id))): raise InvalidOperation("illegal essence affix")
-            if a.origin=="natural" and m["domain"]!="item": raise InvalidOperation("special mod cannot roll naturally")
+            if a.origin=="essence" and (m["domain"] not in {self.cat.natural_domain,"crafted"} or (self.cat.kind in (ARMOUR_CLASSES|set(PACK_INDEX)|set(JEWEL_CLASSES)) and not self.cat.essence_allowed(item.base,a.id))): raise InvalidOperation("illegal essence affix")
+            if a.origin=="natural" and m["domain"]!=self.cat.natural_domain: raise InvalidOperation("special mod cannot roll naturally")
             if a.origin=="desecrated" and m["domain"] not in {"item","desecrated"}: raise InvalidOperation("invalid desecrated mod")
         if any(occupied[s]>n for s,n in self.limits(item).items()): raise InvalidOperation("too many affixes")
         if sum(a.origin=="desecrated" for a in item.affixes)>1: raise InvalidOperation("multiple desecrations")
@@ -134,11 +143,13 @@ class Engine:
         if sum(a.origin=="essence" or self.cat.mods[a.id]["domain"]=="crafted" for a in item.affixes)>1: raise InvalidOperation("only one crafted modifier")
         if any(a.id.startswith("Crafted:AbyssMark:") for a in item.affixes) and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("mark conflicts with desecrated modifier")
         if any(a.id=="Crafted:BreachMaxQuality" and not a.fractured for a in item.affixes): raise InvalidOperation("Breach essence mod must be fractured")
-        from .quality import CATALYSTS, max_quality
+        from .quality import CATALYSTS, REFINED_CATALYSTS, max_quality
         if self.cat.kind in (DEFENCE_CLASSES|MARTIAL_CLASSES):
             expected="armour" if self.cat.kind in DEFENCE_CLASSES else "martial"
             if item.quality>max_quality(self,item) or (item.quality and item.quality_type!=expected):
                 raise InvalidOperation("invalid equipment quality cap/type")
+        elif self.cat.kind in JEWEL_CLASSES:
+            if item.quality>max_quality(self,item) or (item.quality and item.quality_type not in REFINED_CATALYSTS):raise InvalidOperation("invalid jewel quality")
         elif item.quality and (self.cat.kind not in {"rings","amulets"} or item.quality>max_quality(self,item) or item.quality_type not in CATALYSTS):
             raise InvalidOperation("invalid quality cap/type")
         return item
@@ -206,6 +217,7 @@ class Engine:
         if item.corrupted: raise InvalidOperation("corrupted item")
         kind="chaos" if op.kind=="whittle" else op.kind
         if kind not in FLOORS or op.tier not in FLOORS[kind]: raise InvalidOperation("unsupported operation/tier")
+        if self.cat.kind in JEWEL_CLASSES and op.tier!="normal":raise InvalidOperation("jewel modifiers have no tiers; use ordinary currency")
         if FLOORS[kind][op.tier]>item.ilvl: raise InvalidOperation("item level below currency minimum")
         if op.kind=="whittle" and op.side: raise InvalidOperation("combined whittling/direction not modeled")
         required={"transmute":"normal","augment":"magic","regal":"magic","exalt":"rare","chaos":"rare"}
@@ -293,8 +305,11 @@ class Engine:
         """Distribution for one atomic operation. No hidden defaults for weights."""
         self.validate(item)
         if item.corrupted: raise InvalidOperation("corrupted item")
+        if op.kind=="liquid":
+            if self.cat.kind not in JEWEL_CLASSES or not op.force or op.side:raise InvalidOperation("unsupported liquid emotion or direction")
+            return self.guaranteed_distribution(item,op.force)
         if op.kind in {"essence","alloy"}:
-            if not op.force or (op.kind=="alloy") != op.force.endswith(" Alloy"): raise InvalidOperation("wrong guaranteed currency family")
+            if self.cat.kind in JEWEL_CLASSES or not op.force or (op.kind=="alloy") != op.force.endswith(" Alloy"): raise InvalidOperation("wrong guaranteed currency family")
             return self.guaranteed_distribution(item,op.force,op.side)
         if op.kind in {"annul","annul_light"}:
             a=self._remove_probs(item,op)
@@ -328,7 +343,7 @@ class Engine:
         if op.kind=="reforge":
             from .forging import draw_reforge
             return draw_reforge(self,item,op.marks,rng)
-        if op.kind in {"essence","alloy","flux"}:
+        if op.kind in {"essence","alloy","flux","liquid"}:
             d=self.exact(item,op)
             return rng.choices(list(d),weights=list(d.values()),k=1)[0]
         if op.kind in {"annul","annul_light"}:

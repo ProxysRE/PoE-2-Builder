@@ -33,6 +33,7 @@ for elem in ('fire','cold','lightning','chaos'):
 @lru_cache(maxsize=16384)
 def raw_totals(engine,item):
     engine.validate(item)
+    if engine.cat.kind.startswith("time_lost_"):raise InvalidOperation("radius jewel requires allocated-node context; use radius_projection")
     contributions={}
     sources=[(engine.cat.bases[item.base]['implicit_stats'],item.implicit_rolls)]
     sources += [(engine.cat.mods[a.id]['stats'],a.rolls) for a in item.affixes]

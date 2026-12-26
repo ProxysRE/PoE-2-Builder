@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.8 — Weapons and offhands
+# Craft optimizer DEV0.9 — Jewels and augments
 
 Assistant-operated Python module in the same repository as the build optimizer.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
@@ -17,6 +17,15 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.9 (2026-12-26)
+
+- Eight jewel pools: Ruby, Emerald, Sapphire, Diamond, and their Time-Lost variants. 702 class-affix records, all cross-matched with the patch 1.0 community source. Raw domain is misc, not item. Magic limits 1+1, ordinary rare limits 2+2. No artificial weighting: source has zero/unknown weights for all jewel rows. Ordinary currency can be evaluated under an explicitly chosen missing-weight scenario; tiered orbs are intentionally not proposed because jewel affixes are untiered.
+- 67 class-specific Liquid Emotion rules matched to raw modifier IDs (including Ancient for Time-Lost). Random removal is modeled conditional on legal outcomes using the existing uniform removal scenario. Missing/ambiguous rules, changes to affix limits, prefix/suffix effect modifiers are not inferred; see pack unsupported lists. Liquid operation is distinct from essence. Exact probabilities for ordinary affix rolls are not known.
+- Refined catalysts are distinct from jewellery catalysts. Explicit ranges support observed quality (unrounded); Time-Lost additive grants use `jewels.radius_projection(engine,item,small,notable)` with actually allocated nodes in observed radius. Direct raw totals are rejected for radius jewels to prevent treating per-node grants as global flat stats. Radius geometry, passive-effect scaling and conversions remain unmodeled. For ordinary jewels, raw-stat goals are pre-quality as before.
+- Augments: 30 class-source tables, 3,357 regular effect records, including runes, special runes, soul cores, idols and Abyssal eyes, with separate bonded text and raw lock flags. `augments.compare(category,slots,prices,values,budget,bonded_slots)` enumerates affordable replacements in observed slots, protects locked socketables, conservatively avoids proposing new duplicate special augments. Explicit caller-provided marginal scores and quotes; only recognizable numeric lines are scored, all other lines returned as unscored. No inference of bonded activation, no Artificer/corruption/socket creation simulator and no unique scaling or actual character DPS. Ordinary socketable effects aren't yet injected into the weapon/defence sheet. Source per-class URLs/hashes in compressed pack.
+- Sources: [RePoE](https://repoe-fork.github.io/poe2/), [PoE2Crafting](https://poe2crafting.com/modifiers), [PoE2DB jewels](https://poe2db.tw/us/Jewels), [Liquid Emotions](https://poe2db.tw/us/Liquid_Emotions). Import commands: `python -m crafting.import_jewels BASES MODS HTML_DIR crafting/data/jewel_pack.json.gz.b64` and `python -m crafting.import_augments BASES HTML_DIR crafting/data/augment_pack.json.gz.b64`.
+- 103 regression tests (8 new). Next: validate special corruption/reforge rules, actual liquid-odds edge cases, integrate augments into build model, and practical upgrade/craft cases with current league quotes.
 
 ## DEV0.8 (2026-12-26)
 

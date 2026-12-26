@@ -15,6 +15,8 @@ CATALYSTS={
  "Adaptive Catalyst":{"attribute"}, "Necrotic Catalyst":{"minion"},
 }
 
+REFINED_CATALYSTS={"Refined "+k:v for k,v in CATALYSTS.items()}
+
 def max_quality(engine:Engine,item:Item):
     base=engine.cat.bases[item.base]
     return 20+sum(s["max"] for s in base["implicit_stats"] if s["id"]=="local_maximum_quality_+")+20*any(a.id=="Crafted:BreachMaxQuality" for a in item.affixes)
@@ -22,7 +24,9 @@ def max_quality(engine:Engine,item:Item):
 def set_observed_quality(engine:Engine,item:Item,catalyst:str,quality:int):
     """Set a known final quality, not an assertion about number of catalysts consumed."""
     engine.validate(item)
-    if engine.cat.kind not in {"rings","amulets"} or item.corrupted or catalyst not in CATALYSTS or not isinstance(quality,int) or not 0<=quality<=max_quality(engine,item):
+    from .jewel_classes import JEWEL_CLASSES
+    valid=REFINED_CATALYSTS if engine.cat.kind in JEWEL_CLASSES else CATALYSTS if engine.cat.kind in {"rings","amulets"} else {}
+    if item.corrupted or catalyst not in valid or not isinstance(quality,int) or not 0<=quality<=max_quality(engine,item):
         raise InvalidOperation("unsupported quality state")
     return engine.validate(replace(item,quality=quality,quality_type=catalyst if quality else None))
 
@@ -47,7 +51,7 @@ def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
     has_sovereign=sovereign is not None
     sr=dict(sovereign.rolls).get("explicit_resistance_modifier_magnitude_+%") if sovereign else None
     sr_range=(sr/100,sr/100) if sr is not None else (.2,.3)
-    tags=CATALYSTS.get(item.quality_type,set())
+    tags=(CATALYSTS|REFINED_CATALYSTS).get(item.quality_type,set())
     out=[]
     for a in item.affixes:
         m=engine.cat.mods[a.id]
