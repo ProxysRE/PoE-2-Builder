@@ -68,11 +68,16 @@ class Catalog:
         guaranteed = json.loads((DATA / ("guaranteed_"+kind+".json")).read_text())
         self.mods.update(guaranteed["special_mods"])
         self.guaranteed = guaranteed["rules"]
-        self.weights = json.loads((DATA / ("weights_"+kind+".json")).read_text())["weights"]
+        wd=json.loads((DATA / ("weights_"+kind+".json")).read_text())
+        self.weights=wd["weights"]
+        self.pool_weights=wd.get("pool_weights",{})
         self.natural = tuple(m["id"] for m in d["mods"] if m["domain"] == "item" and not m["essence_only"])
     def allowed(self,base,mod):
         pool=self.bases[base].get("pool")
         return pool is None or mod in self.pools[pool]
+    def essence_allowed(self,base,mod):
+        pool=self.bases[base].get("pool")
+        return any(mod in r["mods"] and ("pools_by_mod" not in r or pool in r["pools_by_mod"].get(mod,[])) for r in self.guaranteed.values())
     def base_id(self, name):
         if name in self.bases: return name
         matches = [k for k,b in self.bases.items() if b["name"].casefold() == name.casefold()]
@@ -104,13 +109,13 @@ class Engine:
             if a.id not in self.cat.mods: raise InvalidOperation("unknown affix")
             m=self.cat.mods[a.id]
             self._validate_rolls(a.rolls,m["stats"])
-            if not self.cat.allowed(item.base,a.id) and not (a.origin=="essence" and m["domain"]=="crafted"):
+            if not self.cat.allowed(item.base,a.id) and not (a.origin=="essence" and self.cat.essence_allowed(item.base,a.id)):
                 raise InvalidOperation("modifier not eligible for base")
             if seen.intersection(m["groups"]): raise InvalidOperation("duplicate modifier group")
             seen.update(m["groups"]); occupied[m["side"]]+=1
             if a.origin not in {"natural","essence","desecrated","special"}: raise InvalidOperation("unknown origin")
             if a.origin=="natural" and (a.id not in self.cat.weights or m["level"]>item.ilvl): raise InvalidOperation("illegal natural affix")
-            if a.origin=="essence" and m["domain"] not in {"item","crafted"}: raise InvalidOperation("illegal essence affix")
+            if a.origin=="essence" and (m["domain"] not in {"item","crafted"} or (self.cat.kind in ARMOUR_CLASSES and not self.cat.essence_allowed(item.base,a.id))): raise InvalidOperation("illegal essence affix")
             if a.origin=="natural" and m["domain"]!="item": raise InvalidOperation("special mod cannot roll naturally")
             if a.origin=="desecrated" and m["domain"] not in {"item","desecrated"}: raise InvalidOperation("invalid desecrated mod")
         if any(occupied[s]>n for s,n in self.limits(item).items()): raise InvalidOperation("too many affixes")
@@ -120,8 +125,11 @@ class Engine:
         if any(a.id.startswith("Crafted:AbyssMark:") for a in item.affixes) and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("mark conflicts with desecrated modifier")
         if any(a.id=="Crafted:BreachMaxQuality" and not a.fractured for a in item.affixes): raise InvalidOperation("Breach essence mod must be fractured")
         from .quality import CATALYSTS, max_quality
-        if item.quality and self.cat.kind not in {"rings","amulets"}: raise InvalidOperation("non-jewellery quality not modeled")
-        if item.quality > max_quality(self,item) or (item.quality and item.quality_type not in CATALYSTS): raise InvalidOperation("invalid quality cap/type")
+        if self.cat.kind in ARMOUR_CLASSES:
+            if item.quality>max_quality(self,item) or (item.quality and item.quality_type!="armour"):
+                raise InvalidOperation("invalid armour quality cap/type")
+        elif item.quality and (self.cat.kind not in {"rings","amulets"} or item.quality>max_quality(self,item) or item.quality_type not in CATALYSTS):
+            raise InvalidOperation("invalid quality cap/type")
         return item
     @staticmethod
     def _validate_rolls(rolls,stats):
@@ -163,8 +171,10 @@ class Engine:
                 high=[k for k in keys if self.cat.mods[k]["level"]==top]
             allowed.extend(high)
         return tuple(allowed)
-    def weight(self,k):
-        w=self.cat.weights.get(k,{}).get("weight")
+    def weight(self,k,base=None):
+        if self.cat.pool_weights and base is not None:
+            w=self.cat.pool_weights.get(self.cat.bases[base].get("pool"),{}).get(k)
+        else:w=self.cat.weights.get(k,{}).get("weight")
         if w is None:
             if self.profile.missing_weight is None: raise UnknownWeights(k)
             return self.profile.missing_weight
@@ -173,7 +183,7 @@ class Engine:
     def add_distribution(self,item,side=None,floor=0):
         ids=self.eligible(item,side,floor)
         if not ids: raise InvalidOperation("no eligible modifier")
-        weights=[self.weight(k) for k in ids]
+        weights=[self.weight(k,item.base) for k in ids]
         if self.profile.side_model=="equal" and side is None:
             sides={self.cat.mods[k]["side"] for k in ids}
             sums={s:sum(w for k,w in zip(ids,weights) if self.cat.mods[k]["side"]==s) for s in sides}
@@ -222,6 +232,7 @@ class Engine:
         existing={g for a in item.affixes for g in self.cat.mods[a.id]["groups"]}
         options=[]
         for k in rule["mods"]:
+            if "pools_by_mod" in rule and self.cat.bases[item.base].get("pool") not in rule["pools_by_mod"].get(k,[]):continue
             m=self.cat.mods[k]
             # Do not let a perfect essence replace its own existing mod group.
             if existing.intersection(m["groups"]): continue

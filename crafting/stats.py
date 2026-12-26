@@ -44,22 +44,24 @@ def raw_totals(engine,item):
     return tuple(sorted(contributions.items()))
 
 LOCAL_DEFENCES={
+    'local_ward':('ward','local_ward',('local_ward_+%',)),
     'local_armour':('armour','local_base_physical_damage_reduction_rating',('local_physical_damage_reduction_rating_+%','local_armour_and_evasion_+%','local_armour_and_energy_shield_+%','local_armour_and_evasion_and_energy_shield_+%')),
     'local_evasion':('evasion','local_base_evasion_rating',('local_evasion_rating_+%','local_armour_and_evasion_+%','local_evasion_and_energy_shield_+%','local_armour_and_evasion_and_energy_shield_+%')),
     'local_es':('energy_shield','local_energy_shield',('local_energy_shield_+%','local_armour_and_energy_shield_+%','local_evasion_and_energy_shield_+%','local_armour_and_evasion_and_energy_shield_+%')),
 }
 
 def local_defence_bounds(engine,item,stat):
-    """Unrounded, quality-zero local defence projection, not character effective HP.
-    Unknown conditional/quality/extra socket effects are not included."""
+    """Unrounded local defence projection, not character effective HP.
+    Unknown conditional/extra socket effects are not included."""
     prop,flat,perc=LOCAL_DEFENCES[stat]
     base=engine.cat.bases[item.base].get('properties',{}).get(prop)
-    if base is None:return (0.,0.)
     traits=dict(raw_totals(engine,item))
+    if base is None:return (0.,0.)
     f=traits.get(flat,(0,0))
     p=[sum(traits.get(k,(0,0))[i] for k in perc) for i in range(2)]
     vals=[max(0,(b+x)*(1+y/100)) for b in (base['min'],base['max']) for x in f for y in p]
-    return (min(vals),max(vals))
+    q=1+item.quality/100 if item.quality_type=="armour" else 1
+    return (min(vals)*q,max(vals)*q)
 
 def bounds(engine,item,stat):
     if stat in LOCAL_DEFENCES:return local_defence_bounds(engine,item,stat)

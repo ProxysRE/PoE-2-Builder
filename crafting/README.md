@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.6 — Belts and base-specific armour pools
+# Craft optimizer DEV0.7 — Armour weights, guaranteed crafting and quality
 
 Assistant-operated Python module in the same repository as the build optimizer.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
@@ -17,6 +17,16 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.7 (2026-12-26)
+
+- Reconciled 25 community modifier pages with RePoE catalog: all source rows matched by side, item level and exact stat lines (line order ignored, numeric ranges preserved). No probabilities inferred from spawn tag flags. Standard 24 single-/dual-defence pools: 3,543 of 3,582 pool-tier combinations have community estimates (98.91%). Counts: body 879/888, helmet 816/816, gloves 1056/1086, boots 792/792. The 39 unknown entries concern Energy Shield Recharge Rate and glove critical chance; source 1 treated as placeholder. Triple-defence chest table supplies no numeric weights (203 unknown), other triple/Golden pools have no table. No cross-pool fallback: a missing weight requires an explicit sensitivity profile.
+- 137 class-specific guaranteed currency rules: body 29, helmets 34, gloves 40, boots 34. Exact text/side match against raw game records; source pools explicitly stored by outcome. Includes life/mana/resist/defence essences, Hysteria, Horror, damage mitigation, elemental penetration, and alloys by slot. Infinite attribute outcomes and Abyss Mark probabilities remain scenario assumptions. Generic Enhancement description from source is the all-defences local mod; off-pool only as a documented essence outcome, never added to the natural pool. Random Notable from Essence of Delirium is not modeled. Rune effect mod is stored but its impact on socket contents is not calculated yet.
+- Ordinary armour quality accepts 0–20 (or observed base cap) and multiplies local armour/evasion/ES/ward by 1+quality/100; unrounded projection. Quality does not scale ordinary resistance/attribute rolls. `set_observed_armour_quality` models a known final quality, not scrap consumption, sanctification, or corruption. Sources: [quality](https://poe2db.tw/us/Quality), [armour modifier index](https://poe2crafting.com/modifiers), [armour alloys](https://poe2db.tw/us/Equippable_Armours).
+- Reproducible: `python -m crafting.import_armour_tables HTML_DIRECTORY crafting/data REPOE_MODS_JSON` (25 source pages, hashes recorded). Previously extracted raw catalog remains unchanged. Source rows that did not have a numeric weight remain unknown. `catalog` now shows pool-level coverage.
+- Example: Wanderer Shoes ilvl82 rare with two ordinary elemental resistance suffixes; directional prefix exalt, goal at least 30% movement speed. Under community weight model: regular 4.878%, greater 10%, perfect 16.667%. This is conditional on prefix being added and is not a price recommendation. Essence of Hysteria directly gives 30% movement speed on a legal state, replacing an affix. Compare cost and risk of removing protected suffixes separately.
+- Regression suite: 85 tests passing. DEV0.6 statements about missing armour data/quality below are historical.
+- Next: weapons, shields and other equipment; socket augment effects (including Horror), quality material counts, complex activity-specific currencies, build score integration.
 
 ## DEV0.6 (2026-12-26)
 

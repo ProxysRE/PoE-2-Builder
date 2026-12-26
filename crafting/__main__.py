@@ -6,7 +6,7 @@ from .economics import market_example
 from .purchase import example as purchase_example
 from .request import run_request
 from .stats import brimstone_example
-p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.6 equipment release")
+p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.7 armour release")
 p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case"])
 p.add_argument("--item-class",choices=ITEM_CLASSES,default="rings")
 p.add_argument("--trials",type=int,default=10000)
@@ -23,5 +23,6 @@ elif a.command=="adaptive": print(json.dumps(adaptive_example(),indent=2))
 else:
  c=Catalog(a.item_class)
  print(json.dumps({"bases":len(c.bases),"base_pools":len(c.pools) or 1,"mods":len(c.mods),"natural":len(c.natural),"guaranteed_currencies":len(c.guaranteed),
+ "pool_coverage":{p:{"known":sum(v is not None for v in c.pool_weights.get(p,{}).values()),"total":sum(k in ids for k in c.natural)} for p,ids in c.pools.items()} if c.pool_weights else None,
  "known_weights":sum(v["weight"] is not None for v in c.weights.values()),
  "unknown_weights":[k for k,v in c.weights.items() if v["weight"] is None]},indent=2))

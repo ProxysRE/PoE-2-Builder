@@ -3,7 +3,7 @@ No invented price per catalyst or game rounding: quality is supplied as observed
 Implicit modifiers require separate tag data and are not scaled here.
 """
 from dataclasses import replace
-from .engine import Item, Engine, InvalidOperation
+from .engine import Item, Engine, InvalidOperation, ARMOUR_CLASSES
 
 CATALYSTS={
  "Flesh Catalyst":{"life"}, "Neural Catalyst":{"mana"},
@@ -25,6 +25,13 @@ def set_observed_quality(engine:Engine,item:Item,catalyst:str,quality:int):
     if engine.cat.kind not in {"rings","amulets"} or item.corrupted or catalyst not in CATALYSTS or not isinstance(quality,int) or not 0<=quality<=max_quality(engine,item):
         raise InvalidOperation("unsupported quality state")
     return engine.validate(replace(item,quality=quality,quality_type=catalyst if quality else None))
+
+def set_observed_armour_quality(engine:Engine,item:Item,quality:int):
+    """Observed or planned ordinary quality; no assumption about scrap count."""
+    engine.validate(item)
+    if engine.cat.kind not in ARMOUR_CLASSES or item.corrupted or not isinstance(quality,int) or not item.quality<=quality<=max_quality(engine,item):
+        raise InvalidOperation("unsupported armour quality application")
+    return engine.validate(replace(item,quality=quality,quality_type="armour" if quality else None))
 
 def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
     engine.validate(item)
