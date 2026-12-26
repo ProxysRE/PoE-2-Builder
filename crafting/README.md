@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.11 — Observed item trials and combined exaltation
+# Craft optimizer DEV0.12 — Adaptive observed-state finishing
 
 Assistant-operated Python module in the same repository as the build optimizer.
 Independent crafting tool; build-optimizer integration is optional, not a release requirement.
@@ -11,6 +11,8 @@ python -m crafting catalog
 python -m crafting catalog --item-class amulets
 python -m crafting ring-case
 python -m crafting vest-case
+python -m crafting vest-finishing
+python -m crafting finish --request crafting/data/example_finish_request.json
 python -m crafting amulet-cases
 python -m crafting compare --request crafting/data/example_amulet_request.json
 python -m crafting demo --trials 10000
@@ -20,6 +22,13 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.12 (2026-12-26)
+
+- `finishing.Finisher`: bounded dynamic action factory, exact protection of existing affix ID/origin/raw observed rolls (locking permitted), integer currency budget and action horizon. Optimize either target probability or user-supplied terminal item value minus additional spending; stopping is an explicit option and ties conserve currency. Reports every root alternative, conditional next-action masses, expected spend, reasons for blocked actions and unresolved weight branches. A cap failure aborts; no silent probability pruning. Unknown-weight actions are excluded and flagged as incomplete, not proven inferior. Goal ends the attempt; restart pricing remains in `purchase.py`. No price inferred for actual equipment, no within-tier distribution.
+- `finish_request.py` and `example_finish_request.json`: arbitrary supported item class, actual state/rolls, exact protection, numeric/tier requirements, static currency actions and automatic per-affix Forgemark choices. Optional ordered terminal quote buckets and a required fallback + target price, all with provenance; no live trade or invented fallback. Prices rounded up, budget and quoted value down to 1/10000 Divine. Terminal quote valuation compares keeping/selling now against further crafting, not a model of timing or guaranteed sales.
+- `vest-finishing`: hypothetical states after Greater Essence of Ruin on the user's actual two-T1 vest at 20% quality; all three original/guaranteed affixes protected. Two-step horizon and 0.5/5 Divine added budget, costs from archived Dec 25–26 snapshots. No new in-game operations. At 0.5 div: high flat evasion + empty prefix, greater prefix exalt then optional repair yields 52.07% guaranteed-tier chance for 2000 evasion, mean 0.2852 div; high flat + thorns, Incurable Hide on thorns yields 30.77%, 0.328 div; low flat + thorns, same action 5.13%, 0.328 div. At 5 div high flat + thorns, Whittling route 37.83%, mean 4.0706 div; this does not establish economic value without a quoted sale/target price. Incurable Hide permanently fractures the replacement whether good or bad; existing fracture blocks further marks. [Forgemarks](https://poe2db.tw/us/Forgemarks). Direct annulment cannot protect the original prefix, so not offered in this hard-safety example.
+- Regression: 128 passing (9 added). Standalone crafting prioritized; future improvements: multi-mark action search, conservative unknown-weight bounds, import observed item text and independent trade-price scenarios. No builder bridge required.
 
 ## DEV0.11 (2026-12-26)
 

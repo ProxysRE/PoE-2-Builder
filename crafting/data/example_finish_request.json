@@ -1,0 +1,25 @@
+{
+  "item_class": "body_armours",
+  "unit": "Divine Orb",
+  "league": "Conquerors of Wraeclast",
+  "realm": "PC softcore trade",
+  "price_book": "prices_cow_2026-12-26.json",
+  "budget": 0.5,
+  "horizon": 2,
+  "item": {
+    "base": "Slipstrike Vest", "ilvl": 82, "rarity": "rare", "quality": 20, "quality_type": "armour",
+    "affixes": [
+      {"id":"LocalIncreasedEvasionRatingPercent8","rolls":{"local_evasion_rating_+%":104}},
+      {"id":"EvasionGrantsDeflection6","rolls":{"base_deflection_rating_%_of_evasion_rating":25}},
+      {"id":"ChaosResist4","origin":"essence"},
+      "LocalIncreasedEvasionRating11", "AttackerTakesDamage4"
+    ]
+  },
+  "protect_exact": ["LocalIncreasedEvasionRatingPercent8","EvasionGrantsDeflection6","ChaosResist4","LocalIncreasedEvasionRating11"],
+  "goal": [{"stat":"local_evasion","minimum":2000}],
+  "actions": [
+    {"name":"greater prefix exalt","operation":{"kind":"exalt","tier":"greater","side":"prefix"},"materials":[["Greater Exalted Orb",1],["Omen of Sinistral Exaltation",1]]},
+    {"name":"greater hide","mark_each":{"material":"Incurable Hide","side":"prefix"},"materials":[["Incurable Hide",1]]},
+    {"name":"perfect hide","mark_each":{"material":"Undying Hide","side":"prefix"},"materials":[["Undying Hide",1]]}
+  ]
+}
