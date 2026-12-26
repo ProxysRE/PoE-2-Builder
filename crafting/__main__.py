@@ -6,8 +6,8 @@ from .economics import market_example
 from .purchase import example as purchase_example
 from .request import run_request
 from .stats import brimstone_example
-p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.13 multi-mark and buy fallback")
-p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case","vest-case","amulet-cases","vest-finishing","finish","vest-multi"])
+p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.14 abyss repeat planning and corruption projections")
+p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case","vest-case","amulet-cases","vest-finishing","finish","vest-multi","vest-abyss","siphoner-example"])
 p.add_argument("--item-class",choices=ITEM_CLASSES,default="rings")
 p.add_argument("--trials",type=int,default=10000)
 p.add_argument("--request",help="JSON input for compare")
@@ -17,6 +17,12 @@ elif a.command=="finish":
  if not a.request: p.error("finish requires --request")
  from .finish_request import run_finish_request
  print(json.dumps(run_finish_request(a.request),indent=2))
+elif a.command=="siphoner-example":
+ from .siphoner import example as siphoner_example
+ print(json.dumps(siphoner_example(),indent=2))
+elif a.command=="vest-abyss":
+ from .abyss_planning import vest_abyss_case
+ print(json.dumps(vest_abyss_case(),indent=2))
 elif a.command=="vest-multi":
  from .multi_marks import vest_multi_case
  print(json.dumps(vest_multi_case(),indent=2))

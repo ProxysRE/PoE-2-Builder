@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.13 — Multi-mark planning and buy fallback
+# Craft optimizer DEV0.14 — Abyss repeat planning and Siphoner projections
 
 Assistant-operated Python module in the same repository as the build optimizer.
 Independent crafting tool; build-optimizer integration is optional, not a release requirement.
@@ -13,6 +13,8 @@ python -m crafting ring-case
 python -m crafting vest-case
 python -m crafting vest-finishing
 python -m crafting vest-multi
+python -m crafting vest-abyss
+python -m crafting siphoner-example
 python -m crafting finish --request crafting/data/example_buy_fallback_request.json
 python -m crafting finish --request crafting/data/example_finish_request.json
 python -m crafting amulet-cases
@@ -24,6 +26,14 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.14 (2026-12-26)
+
+- Corrected faction-omen scope to weapons/quivers and jewellery only; armour and jewels cannot use faction omens despite their ordinary named Abyss mod pools. Preserved Cranium now exposes natural ordinary rare jewel modifiers in the `misc` domain, as conditional observed desecration; special jewel-only/historic extra pools not verified. No weight inferred. Altered Collarbone and Putrefaction remain unresolved. [Crafting](https://poe2db.tw/us/Crafting), [Desecrated Modifiers](https://poe2db.tw/us/Desecrated_Modifiers), [Preserved Cranium](https://proexile.com/database/items/stackable-currency/preserved-cranium).
+- `abyss_planning`: validate actual offered IDs, list goal-compatible choices; verify all modeled open-side reveal results preserve existing exact affixes and return to the identical initial state after `annul_light`. Refuses consumed Abyss Mark, full-side removal and unknown states for repeat calculations. Budgeted adaptive search across bone choices, one optional Echoes reroll, reset and further attempts. Requires explicit repeat/independence scenario; no reset after final failure. Conservative Echoes paid upfront; alternate on-miss payment explicit. Full-item random removal/directed side interactions not inferred. [Light](https://www.poe2wiki.net/wiki/Omen_of_Light), [Echoes](https://www.poe2wiki.net/wiki/Omen_of_Abyssal_Echoes).
+- `prices_abyss_2026-12-26.json` archived softcore quotations with per-currency timestamps; Dec 25–26: preserved rib 0.0145 div, ancient 2.11, dextral necromancy 0.194, Echoes 2.4, Light 13.68. Annul from earlier snapshot 0.367. `vest-abyss` assumes hypothetical completed prefixes on the observed vest + Ruin, one empty suffix, target `AbyssModBodyArmourUlamanSuffixDeflectDamagePrevented` (3–5% deflected damage). 85 vs 49 eligible modeled suffix IDs (Preserved vs Ancient). Three distinct equal-weight draws are ONLY a scenario: 3.53% vs 6.12%, with Echoes independent 6.93% vs 11.87%. Relative named-to-normal weights 0.25/1/4 scenario, Ancient + Echoes 3.78%/11.87%/25.84%, 4.704 div. These are sensitivity scenarios, not actual probabilities or guaranteed odds; cost includes conservative direction omen. Reset ~14.047 div, no item value or socket/quality cost. 5/20/40-div budget paths computed, no spend in game.
+- `siphoner` models conditional downgrade of a natural ordinary explicit modifier on corrupted rare ring/amulet and possible improvement of others. Fully observed positive raw rolls, zero quality, unfractured natural mods with unambiguous previous tier only; special/crafted/lowest-tier/negative values and repeated over-cap applications refused. Separate projection rather than inserting over-cap affixes into normal engine. 110% maximum numeric value tooltip vs alternative 110% span interpretation explicitly compared; no rounding or roll distribution asserted, uniform target selection opt-in sensitivity. [Vaal Siphoner tooltip](https://poe2db.tw/us/Vaal_Siphoner), [wiki](https://www.poe2wiki.net/wiki/Vaal_Siphoner). Synthetic ring example, not the actual user item.
+- Regression: 145 passing (7 added). Remaining uncertainties include exact reveal weights, special otherworldly/Historic pools, Putrefaction and actual over-cap numeric rounding; no false exact odds. Practical work can proceed with observed offers and safe operations; unverified mechanics isolated.
 
 ## DEV0.13 (2026-12-26)
 

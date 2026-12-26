@@ -1,0 +1,33 @@
+{
+  "league": "Conquerors of Wraeclast",
+  "realm": "PC softcore trade",
+  "unit": "Divine Orb",
+  "retrieved_on": "2026-12-26",
+  "quotes": {
+    "Ancient Rib": {
+      "value": 2.11,
+      "observed_at": "2026-12-25T07:00:00Z",
+      "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/ancient-rib/"
+    },
+    "Preserved Rib": {
+      "value": 0.0145,
+      "observed_at": "2026-12-25T19:00:00Z",
+      "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/preserved-rib/"
+    },
+    "Omen of Dextral Necromancy": {
+      "value": 0.194,
+      "observed_at": "2026-12-25T08:00:00Z",
+      "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/omen-of-dextral-necromancy/"
+    },
+    "Omen of Abyssal Echoes": {
+      "value": 2.4,
+      "observed_at": "2026-12-25T07:00:00Z",
+      "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/omen-of-abyssal-echoes/"
+    },
+    "Omen of Light": {
+      "value": 13.68,
+      "observed_at": "2026-12-26T01:00:00Z",
+      "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/omen-of-light/"
+    }
+  }
+}

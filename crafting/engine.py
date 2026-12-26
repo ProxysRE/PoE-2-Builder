@@ -144,7 +144,7 @@ class Engine:
             if a.origin=="natural" and (a.id not in self.cat.weights or m["level"]>item.ilvl): raise InvalidOperation("illegal natural affix")
             if a.origin=="essence" and (m["domain"] not in {self.cat.natural_domain,"crafted"} or (self.cat.kind in (ARMOUR_CLASSES|set(PACK_INDEX)|set(JEWEL_CLASSES)) and not self.cat.essence_allowed(item.base,a.id))): raise InvalidOperation("illegal essence affix")
             if a.origin=="natural" and m["domain"]!=self.cat.natural_domain: raise InvalidOperation("special mod cannot roll naturally")
-            if a.origin=="desecrated" and m["domain"] not in {"item","desecrated"}: raise InvalidOperation("invalid desecrated mod")
+            if a.origin=="desecrated" and m["domain"] not in {self.cat.natural_domain,"desecrated"}: raise InvalidOperation("invalid desecrated mod")
         if any(occupied[s]>n for s,n in self.limits(item).items()): raise InvalidOperation("too many affixes")
         if sum(a.origin=="desecrated" for a in item.affixes)>1: raise InvalidOperation("multiple desecrations")
         if any(a.fractured and a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("desecrated cannot be fractured")
@@ -296,7 +296,7 @@ class Engine:
         if item.corrupted or item.rarity!="rare" or chosen not in offered or not 1<=len(offered)<=3: raise InvalidOperation("invalid observed reveal")
         if any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("already desecrated")
         m=self.cat.mods.get(chosen)
-        if not m or m["domain"] not in {"item","desecrated"} or m["level"]>item.ilvl: raise InvalidOperation("unsupported revealed mod")
+        if not m or m["domain"] not in {self.cat.natural_domain,"desecrated"} or m["level"]>item.ilvl: raise InvalidOperation("unsupported revealed mod")
         marks=[a for a in item.affixes if a.id.startswith("Crafted:AbyssMark:")]
         if marks:
             if removed is not None: raise InvalidOperation("mark replaces itself, not another affix")
