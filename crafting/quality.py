@@ -22,7 +22,7 @@ def max_quality(engine:Engine,item:Item):
 def set_observed_quality(engine:Engine,item:Item,catalyst:str,quality:int):
     """Set a known final quality, not an assertion about number of catalysts consumed."""
     engine.validate(item)
-    if item.corrupted or catalyst not in CATALYSTS or not isinstance(quality,int) or not 0<=quality<=max_quality(engine,item):
+    if engine.cat.kind not in {"rings","amulets"} or item.corrupted or catalyst not in CATALYSTS or not isinstance(quality,int) or not 0<=quality<=max_quality(engine,item):
         raise InvalidOperation("unsupported quality state")
     return engine.validate(replace(item,quality=quality,quality_type=catalyst if quality else None))
 

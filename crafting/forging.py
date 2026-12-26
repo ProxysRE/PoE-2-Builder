@@ -37,7 +37,7 @@ def outcomes(engine,state,pending):
         raise UnknownWeights("Bloodvial of Rithva outcome weights not established; use observed_blood_reforge")
     if mat==UPGRADE:
         m=engine.cat.mods[k]
-        tiers=[x for x in engine.cat.natural if engine.cat.mods[x]["groups"]==m["groups"] and engine.cat.mods[x].get("type")==m.get("type") and engine.cat.mods[x]["side"]==side and engine.cat.mods[x]["level"]>m["level"]]
+        tiers=[x for x in engine.cat.natural if engine.cat.allowed(state.base,x) and engine.cat.mods[x]["groups"]==m["groups"] and engine.cat.mods[x].get("type")==m.get("type") and engine.cat.mods[x]["side"]==side and engine.cat.mods[x]["level"]>m["level"]]
         if not tiers: raise InvalidOperation("no higher tier")
         nxt=min(tiers,key=lambda x:engine.cat.mods[x]["level"])
         # Upgrade may exceed item level; do not model that uncertain case.
@@ -65,12 +65,12 @@ def draw_reforge(engine,item,marks,rng):
         state=rng.choices([x for x,p in d],weights=[p for x,p in d],k=1)[0]
     return state
 
-def blood_pool(engine):
-    return tuple(k for k,m in engine.cat.mods.items() if m["domain"]=="conquerors" and m["side"]=="suffix")
+def blood_pool(engine,item=None):
+    return tuple(k for k,m in engine.cat.mods.items() if m["domain"]=="conquerors" and m["side"]=="suffix" and (item is None or engine.cat.allowed(item.base,k)))
 
 def observed_blood_reforge(engine,item,affix_id,observed_id):
     """Conditional outcome after observing Bloodvial result. Not a probability."""
     s,_=prepare(engine,item,((affix_id,BLOOD),))
-    if observed_id not in blood_pool(engine) or engine.cat.mods[observed_id]["level"]>s.ilvl:
+    if observed_id not in blood_pool(engine,s) or engine.cat.mods[observed_id]["level"]>s.ilvl:
         raise InvalidOperation("unknown Bloodforged result/ilvl")
     return engine.add(s,Affix(observed_id,"special",True))

@@ -3,10 +3,10 @@ Explicit scenario weights and redraw rules must be supplied by the caller.
 No random-removal probabilities are inferred from observed removal.
 """
 from math import isfinite
-from .engine import InvalidOperation, UnknownWeights
+from .engine import InvalidOperation, UnknownWeights, ARMOUR_CLASSES
 
 OMENS={"Omen of the Liege":"Amanamu","Omen of the Blackblooded":"Kurgal","Omen of the Sovereign":"Ulaman"}
-BONES={"Gnawed Collarbone":(64,0),"Preserved Collarbone":(100,0),"Ancient Collarbone":(100,40)}
+BONES={"Gnawed Collarbone":(64,0),"Preserved Collarbone":(100,0),"Ancient Collarbone":(100,40),"Gnawed Rib":(64,0),"Preserved Rib":(100,0),"Ancient Rib":(100,40)}
 
 def reveal_pool(e,item,side,bone,omen=None,removed=None):
     """Eligible modifiers conditional on actual selected side / removed mod.
@@ -15,6 +15,7 @@ def reveal_pool(e,item,side,bone,omen=None,removed=None):
     e.validate(item)
     if item.corrupted or item.rarity!="rare": raise InvalidOperation("requires uncorrupted rare")
     if bone not in BONES: raise UnknownWeights("otherworldly/unknown bone not modeled")
+    if bone.endswith("Rib") != (e.cat.kind in ARMOUR_CLASSES): raise InvalidOperation("bone incompatible with equipment class")
     if side not in ("prefix","suffix") or (omen is not None and omen not in OMENS):
         raise InvalidOperation("invalid reveal parameters")
     cap,floor=BONES[bone]

@@ -43,7 +43,26 @@ def raw_totals(engine,item):
             x,y=contributions.get(k,(0,0));contributions[k]=(x+lo,y+hi)
     return tuple(sorted(contributions.items()))
 
+LOCAL_DEFENCES={
+    'local_armour':('armour','local_base_physical_damage_reduction_rating',('local_physical_damage_reduction_rating_+%','local_armour_and_evasion_+%','local_armour_and_energy_shield_+%','local_armour_and_evasion_and_energy_shield_+%')),
+    'local_evasion':('evasion','local_base_evasion_rating',('local_evasion_rating_+%','local_armour_and_evasion_+%','local_evasion_and_energy_shield_+%','local_armour_and_evasion_and_energy_shield_+%')),
+    'local_es':('energy_shield','local_energy_shield',('local_energy_shield_+%','local_armour_and_energy_shield_+%','local_evasion_and_energy_shield_+%','local_armour_and_evasion_and_energy_shield_+%')),
+}
+
+def local_defence_bounds(engine,item,stat):
+    """Unrounded, quality-zero local defence projection, not character effective HP.
+    Unknown conditional/quality/extra socket effects are not included."""
+    prop,flat,perc=LOCAL_DEFENCES[stat]
+    base=engine.cat.bases[item.base].get('properties',{}).get(prop)
+    if base is None:return (0.,0.)
+    traits=dict(raw_totals(engine,item))
+    f=traits.get(flat,(0,0))
+    p=[sum(traits.get(k,(0,0))[i] for k in perc) for i in range(2)]
+    vals=[max(0,(b+x)*(1+y/100)) for b in (base['min'],base['max']) for x in f for y in p]
+    return (min(vals),max(vals))
+
 def bounds(engine,item,stat):
+    if stat in LOCAL_DEFENCES:return local_defence_bounds(engine,item,stat)
     # Explicit aliases avoid double counting or equating maximum resist with flat resist.
     totals=dict(raw_totals(engine,item))
     keys=ALIASES.get(stat,(stat,))
@@ -59,7 +78,7 @@ class StatRequirement:
     def __post_init__(self):
         if self.mode not in ('guaranteed','possible') or not isfinite(self.minimum):
             raise ValueError('invalid numerical goal')
-        if self.stat not in ALIASES and not any(s['id']==self.stat for b in self.engine.cat.bases.values() for s in b['implicit_stats']) and not any(s['id']==self.stat for m in self.engine.cat.mods.values() for s in m['stats']):
+        if self.stat not in ALIASES and self.stat not in LOCAL_DEFENCES and not any(s['id']==self.stat for b in self.engine.cat.bases.values() for s in b['implicit_stats']) and not any(s['id']==self.stat for m in self.engine.cat.mods.values() for s in m['stats']):
             raise ValueError('unknown raw stat: '+self.stat)
     def reached(self,item):
         lo,hi=bounds(self.engine,item,self.stat)

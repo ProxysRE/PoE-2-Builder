@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from functools import lru_cache
 import json
+import gzip, base64
 import random
 from math import isfinite
 
@@ -52,11 +53,16 @@ FLOORS = {
     "exalt": {"normal": 0, "greater": 35, "perfect": 50},
     "chaos": {"normal": 0, "greater": 35, "perfect": 50},
 }
+ITEM_CLASSES=("rings","amulets","belts","body_armours","helmets","gloves","boots")
+ARMOUR_CLASSES={"body_armours","helmets","gloves","boots"}
+
 class Catalog:
     def __init__(self,kind="rings"):
-        if kind not in {"rings","amulets"}: raise InvalidOperation("unsupported item class")
+        if kind not in ITEM_CLASSES: raise InvalidOperation("unsupported item class")
         self.kind=kind
-        d = json.loads((DATA / (kind+".json")).read_text())
+        path=DATA/(kind+".json")
+        d=json.loads(path.read_text() if path.exists() else gzip.decompress(base64.b64decode((DATA/(kind+".json.gz.b64")).read_text())))
+        self.pools={k:frozenset(v) for k,v in d.get("pools",{}).items()}
         self.bases = {b["id"]: b for b in d["bases"]}
         self.mods = {m["id"]: m for m in d["mods"]}
         guaranteed = json.loads((DATA / ("guaranteed_"+kind+".json")).read_text())
@@ -64,6 +70,9 @@ class Catalog:
         self.guaranteed = guaranteed["rules"]
         self.weights = json.loads((DATA / ("weights_"+kind+".json")).read_text())["weights"]
         self.natural = tuple(m["id"] for m in d["mods"] if m["domain"] == "item" and not m["essence_only"])
+    def allowed(self,base,mod):
+        pool=self.bases[base].get("pool")
+        return pool is None or mod in self.pools[pool]
     def base_id(self, name):
         if name in self.bases: return name
         matches = [k for k,b in self.bases.items() if b["name"].casefold() == name.casefold()]
@@ -95,6 +104,8 @@ class Engine:
             if a.id not in self.cat.mods: raise InvalidOperation("unknown affix")
             m=self.cat.mods[a.id]
             self._validate_rolls(a.rolls,m["stats"])
+            if not self.cat.allowed(item.base,a.id) and not (a.origin=="essence" and m["domain"]=="crafted"):
+                raise InvalidOperation("modifier not eligible for base")
             if seen.intersection(m["groups"]): raise InvalidOperation("duplicate modifier group")
             seen.update(m["groups"]); occupied[m["side"]]+=1
             if a.origin not in {"natural","essence","desecrated","special"}: raise InvalidOperation("unknown origin")
@@ -109,6 +120,7 @@ class Engine:
         if any(a.id.startswith("Crafted:AbyssMark:") for a in item.affixes) and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("mark conflicts with desecrated modifier")
         if any(a.id=="Crafted:BreachMaxQuality" and not a.fractured for a in item.affixes): raise InvalidOperation("Breach essence mod must be fractured")
         from .quality import CATALYSTS, max_quality
+        if item.quality and self.cat.kind not in {"rings","amulets"}: raise InvalidOperation("non-jewellery quality not modeled")
         if item.quality > max_quality(self,item) or (item.quality and item.quality_type not in CATALYSTS): raise InvalidOperation("invalid quality cap/type")
         return item
     @staticmethod
@@ -132,7 +144,7 @@ class Engine:
         limits=self.limits(item)
         if floor>item.ilvl: raise InvalidOperation("item level below currency minimum")
         candidates=tuple(k for k in self.cat.natural if
-            self.cat.mods[k]["level"] <= item.ilvl and
+            self.cat.allowed(item.base,k) and self.cat.mods[k]["level"] <= item.ilvl and
             (side is None or self.cat.mods[k]["side"]==side) and
             occupied[self.cat.mods[k]["side"]]<limits[self.cat.mods[k]["side"]] and
             not groups.intersection(self.cat.mods[k]["groups"]))

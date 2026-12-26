@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.5 — Amulets and numerical item requirements
+# Craft optimizer DEV0.6 — Belts and base-specific armour pools
 
 Assistant-operated Python module in the same repository as the build optimizer.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
@@ -17,6 +17,17 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.6 (2026-12-26)
+
+- Five equipment classes added. Each released raw base record is associated with its eligible modifier pool by first matching RePoE spawn tag; spawn eligibility is **not** a probability. Some raw base records are special variants / unique-exclusive, so catalog membership is not proof of trade availability or ordinary craftability.
+- Belts: 20 base records, 169 eligible explicit mod records, 140 ordinary tiers with all community weight rows matched to game-data levels/ranges, 28 named guaranteed currency rules scoped to belts. Sources: [belt tier and essence table](https://poe2crafting.com/modifiers/belts), [RePoE](https://repoe-fork.github.io/poe2/). Essence of Insanity adds its modifier but actual corruption/enchantment outcome is not implemented. Multi-attribute and Abyss Mark odds require an explicit scenario. Ordinary charm slot rolls are not captured by the raw implicit list; do not infer charm capacity from this catalog.
+- Body armours: 376 base records / 323 natural tiers, helmets 264 / 285, gloves 205 / 295, boots 197 / 250. Eight distinct pools per class. These classes support raw affix eligibility, constraints, ordinary currency, conditional desecration and forging; numeric weights not established, so default calculations **refuse** rather than assume uniform odds. Explicit missing_weight is only a sensitivity scenario. Special essence and alloy recipes not verified yet; not offered for armour.
+- Local defence goals: `local_armour`, `local_evasion`, `local_es` use the base values plus local flat modifiers and local additive percentage including hybrid groups, with quality-zero unrounded bounds. Not final character-level defences or actual tooltip rounding. Armour quality/socket scaling and standard belt charm slot roll/quality support not yet implemented; no jewellery catalysts on belts or armour.
+- Rib vs Collarbone class restrictions for conditional Abyss reveal, base-specific validation for named and Bloodforged modifiers and Sanguar Oil upgrade.
+- Reproducible extraction: `python -m crafting.import_equipment BASES_JSON MODS_JSON crafting/data/source_belt_tiers.json crafting/data`. Armour JSON catalogs are stored as deterministic gzip/base64 text and decoded by the engine (standard library only). Raw base variant IDs are accepted; ambiguous names require their IDs.
+- CLI: `python -m crafting catalog --item-class belts` (or body_armours, helmets, gloves, boots). JSON comparison requests support these classes and local defence goals. Regression suite: 76 tests passing.
+- Next: verify per-armour-pool weight estimates and class-specific guaranteed currency applicability, quality and rune sockets; then weapon bases and affix pools, import/trade and build-score integration.
 
 ## Contents and provenance (2026-12-26)
 
