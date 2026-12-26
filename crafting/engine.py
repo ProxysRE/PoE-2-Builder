@@ -115,7 +115,15 @@ class Engine:
         b = self.cat.bases[item.base]
         if item.rarity == "normal": return {"prefix":0,"suffix":0}
         if item.rarity == "magic": return {s:1 if self.cat.kind in JEWEL_CLASSES else max(0,b[s+"_limit"]-2) for s in ("prefix","suffix")}
-        if item.rarity == "rare": return {s:b[s+"_limit"] for s in ("prefix","suffix")}
+        if item.rarity == "rare":
+            limits={s:b[s+"_limit"] for s in ("prefix","suffix")}
+            if self.cat.kind in JEWEL_CLASSES:
+                for a in item.affixes:
+                    m=self.cat.mods.get(a.id,{})
+                    for stat in m.get("stats",[]):
+                        for side in limits:
+                            if stat["id"]=="local_maximum_"+side+"es_allowed_+":limits[side]+=stat["max"] if stat["min"]==stat["max"] else 0
+            return limits
         raise InvalidOperation("unsupported rarity")
     @lru_cache(maxsize=16384)
     def validate(self,item):
@@ -142,7 +150,7 @@ class Engine:
         if any(a.fractured and a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("desecrated cannot be fractured")
         if sum(a.origin=="essence" or self.cat.mods[a.id]["domain"]=="crafted" for a in item.affixes)>1: raise InvalidOperation("only one crafted modifier")
         if any(a.id.startswith("Crafted:AbyssMark:") for a in item.affixes) and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("mark conflicts with desecrated modifier")
-        if any(a.id=="Crafted:BreachMaxQuality" and not a.fractured for a in item.affixes): raise InvalidOperation("Breach essence mod must be fractured")
+        if any(a.id in {"Crafted:BreachMaxQuality","CraftedJewelAdditionalPrefixAllowed","CraftedJewelAdditionalSuffixAllowed"} and not a.fractured for a in item.affixes): raise InvalidOperation("this crafted modifier must be fractured")
         from .quality import CATALYSTS, REFINED_CATALYSTS, max_quality
         if self.cat.kind in (DEFENCE_CLASSES|MARTIAL_CLASSES):
             expected="armour" if self.cat.kind in DEFENCE_CLASSES else "martial"

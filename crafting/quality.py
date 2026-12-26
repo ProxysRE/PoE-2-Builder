@@ -52,6 +52,15 @@ def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
     sr=dict(sovereign.rolls).get("explicit_resistance_modifier_magnitude_+%") if sovereign else None
     sr_range=(sr/100,sr/100) if sr is not None else (.2,.3)
     tags=(CATALYSTS|REFINED_CATALYSTS).get(item.quality_type,set())
+    # Ferocity boosts the opposite side. Catalyst interaction not measured:
+    # expose the same additive/multiplicative sensitivity switch as Sovereign.
+    ferocity={}
+    for a in item.affixes:
+        if a.id in ("CraftedJewelPrefixEffect","CraftedJewelSuffixEffect"):
+            target="prefix" if a.id=="CraftedJewelPrefixEffect" else "suffix"
+            stat=engine.cat.mods[a.id]["stats"][0]
+            val=dict(a.rolls).get(stat["id"])
+            ferocity[target]=(val/100,val/100) if val is not None else (stat["min"]/100,stat["max"]/100)
     out=[]
     for a in item.affixes:
         m=engine.cat.mods[a.id]
@@ -60,13 +69,14 @@ def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
         # Sovereign applies to explicit resistance mods. Combined scaling is unverified;
         # return explicit scenario. These are unrounded mechanical ranges, not exact tooltips.
         r=sr_range if has_sovereign and any("resistance" in t for t in m["tags"]) else (0.,0.)
-        scale=lambda x:(1+q+x) if stacking=="additive" else (1+q)*(1+x)
+        f=ferocity.get(m["side"],(0.,0.))
+        scale=lambda x,y:(1+q+x+y) if stacking=="additive" else (1+q)*(1+x)*(1+y)
         stats=[]
         for stat in m["stats"]:
             observed=dict(a.rolls).get(stat["id"])
             base=(observed,observed) if observed is not None else (stat["min"],stat["max"])
-            v=[x*scale(y) for x in base for y in r]
+            v=[x*scale(y,z) for x in base for y in r for z in f]
             stats.append({"id":stat["id"],"min":round(min(v),4),"max":round(max(v),4)})
-        out.append({"mod":a.id,"quality_matched":matched,"sovereign_matched":r!=(0.,0.),"stats":stats})
+        out.append({"mod":a.id,"quality_matched":matched,"sovereign_matched":r!=(0.,0.),"ferocity_matched":f!=(0.,0.),"stats":stats})
     return {"quality":item.quality,"quality_type":item.quality_type,"cap":max_quality(engine,item),
             "stacking_scenario":stacking,"rounding":"unrounded; no implicit scaling","modifiers":out}

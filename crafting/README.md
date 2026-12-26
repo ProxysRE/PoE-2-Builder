@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.9 — Jewels and augments
+# Craft optimizer DEV0.10 — Corruption, socket preparation and special crafting
 
 Assistant-operated Python module in the same repository as the build optimizer.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
@@ -17,6 +17,16 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.10 (2026-12-26)
+
+- 60 class/variant source tables of corruption enchantments and their sacrifice-upgrade candidates: 598 ordinary rows (585 unambiguous raw ID matches), 566 upgraded rows (498 matched). Unresolved rows remain visible with unknown IDs/groups/weights; never guessed. Sources: [PoE2Crafting](https://poe2crafting.com/modifiers), [RePoE](https://repoe-fork.github.io/poe2/), [Corrupted](https://poe2db.tw/us/Corrupted). Import: `python -m crafting.import_corruption MODS_JSON HTML_DIR crafting/data/corruption_pack.json.gz.b64`.
+- `corruption.Target` models observed regular or unique rarity, sockets, corruption count, and known enchants independently from mutable ordinary craft states. `distribution` supports Vaal with or without Omen, and Architect's Orb. Vaal categories explicitly opt into the approximate equal-category community scenario, not official weights; unique jewel ineffective/no-change branches separate (Omen excludes only genuine no-change). Caster fourth branch requires explicit override because sources disagree. No per-affix reroll outcome distribution inferred. Architect 50/50 enchant/destroy branch supported (50% enchant/add, 50% destroy); exact enchant probabilities require independently provided data or explicit uniform sensitivity scenario. Existing enchant group excludes conflicts when known. Unknown group candidates block precise Architect estimates. No automatic enchant application to build or engine.
+- `corruption.economics` compares repeated purchases and attempts using explicit base/currency quotes, outcome-specific failure resale, and explicitly supplied conditional success; no invented current prices. Reports gross-budget chance without relying on resale, net cost per successful item and risk of disappearance. Example (hypothetical prices): a 5-div sword with Vaal 0.05, Omen 1, failure resale 3/2/4 div according to branch, socket target gives 11.20 div net per success without Omen, 12.15 with Omen. Omen improves per-attempt probability from 25% to 33.3% in this scenario, but not net average cost.
+- `corruption.sacrifice_removal` verifies class-specific four currencies and observed existing corruption on a rare; conditional uniform removable-explicit-affix model only. Upgrade mapping is unresolved; upgraded candidates in catalogue, not falsely linked one-to-one. Fracture safety assumed in this conditional model. `sockets.prepare_max` models ordinary Artificer socket cap and explicitly observed exceptional capacity; no extra capacity after corruption. Source: [Artificer's Orb](https://www.poe2wiki.net/wiki/Artificer%27s_Orb). 
+- Potent Liquid Contempt and Ancient variant now add a fractured +1 allowed affix on opposite side; engine accepts five mods and preserves the capacity affix. Potent Liquid Ferocity projects 40–60% increased opposite side explicit effect; catalyst stacking remains an additive/multiplicative sensitivity case. 79 class-liquid rule entries (multi-result variants explicit, opt-in uniform outcome model). Source [Contempt](https://poe2db.tw/us/Potent_Liquid_Contempt), [Ferocity](https://poe2db.tw/us/Potent_Liquid_Ferocity). Ordinary raw-stat goals still pre-quality and pre-Ferocity. 
+- Corrected Forgemark class restrictions: Iron for weapon/quiver, Hide for armour/belt, Gold for rings/amulets, Raw Bloodstone for jewels alone; appropriate level gates. Bloodmarks class-gated, min ilvl65, exact weights unavailable; current observed blood-reforge helper remains Rithva-only pending verified specific pools. 
+- 113 regression tests (10 new). Remaining work before practical use: live league quotes for actual cases, source validation of special (Vaal Siphoner, cultivation etc.) effects, full augment/build model integration, empirical calibration of unknown weights.
 
 ## DEV0.9 (2026-12-26)
 

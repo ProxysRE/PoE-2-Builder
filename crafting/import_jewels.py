@@ -42,8 +42,6 @@ def build(bases,mods,pages):
         specials={};rules={};unsupported=[]
         for _,r in rows(page,'liquid'):
             currency,side,desc=r[:3];side=side.lower()
-            if currency.endswith(('Ferocity','Contempt')) and not (kind.startswith('time_lost') and currency.endswith('Ferocity')):
-                unsupported.append(r);continue
             keys=idx[side,1,jewel_key(desc)]
             if not keys:
                 keys=[k for k,v in mods.items() if v['domain']=='misc' and v['generation_type']==side and v.get('text') and jewel_key(v['text'])==jewel_key(desc) and k.startswith('CraftedJewel')]
@@ -53,7 +51,9 @@ def build(bases,mods,pages):
             if desc.startswith('Notable Passive Skills in Radius also grant '):radius[key]='notable'
             if key not in natural:
                 a=fmt(key,mods[key]);a.update(domain='crafted',essence_only=True);specials[key]=a
-            rules[currency]={'kind':'replace','mods':[key],'pools_by_mod':{key:['0']},'source':'https://poe2crafting.com/modifiers/'+kind.replace('_','-')}
+            rule=rules.setdefault(currency,{'kind':'replace','mods':[],'pools_by_mod':{},'source':'https://poe2crafting.com/modifiers/'+kind.replace('_','-')})
+            rule['mods'].append(key);rule['pools_by_mod'][key]=['0']
+            if currency.endswith('Contempt'):rule['fractured']=True
         entry={'id':bid,'name':name,'tags':tags,'implicits':b['implicits'],'drop_level':b['drop_level'],'implicit_stats':[s for k in b['implicits'] for s in mods[k]['stats']], 'prefix_limit':2,'suffix_limit':2,'pool':'0','properties':{}}
         pack[kind]={'radius_modes':radius,'catalog':{'bases':[entry],'pools':{'0':list(natural)},'mods':[fmt(k,v) for k,v in natural.items()]},'weights':{'weights':weights,'audit':{'matched':len(seen),'raw':len(natural),'unmatched_source':unmatched,'raw_only':sorted(set(natural)-seen)}},'guaranteed':{'rules':rules,'special_mods':specials,'unsupported':unsupported},'source':{'url':'https://poe2crafting.com/modifiers/'+kind.replace('_','-'),'sha256':hashlib.sha256(page.encode()).hexdigest()}}
         print(kind,len(natural),len(seen),len(unmatched),'raw only',list(set(natural)-seen)[:4], 'liquids',len(rules),'unsupported',len(unsupported))
