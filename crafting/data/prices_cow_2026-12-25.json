@@ -1,0 +1,19 @@
+{
+  "league": "Conquerors of Wraeclast",
+  "realm": "PC softcore trade",
+  "retrieved_on": "2026-12-26",
+  "unit": "Divine Orb",
+  "notes": "Public exchange snapshots, not trade listings or guaranteed executable quotes. Each quote has its own timestamp; no mixed-league prices and no zero default for unknown costs.",
+  "quotes": {
+    "Divine Orb": {"value": 1.0, "observed_at": "2026-12-25T22:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/divine-orb/"},
+    "Exalted Orb": {"value": 0.002944640753828033, "observed_at": "2026-12-25T22:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/divine-orb/", "note": "inverse of 339.6 Exalted per Divine"},
+    "Chaos Orb": {"value": 0.03952569169960474, "observed_at": "2026-12-25T22:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/divine-orb/", "note": "inverse of 25.30 Chaos per Divine"},
+    "Orb of Annulment": {"value": 0.367, "observed_at": "2026-12-25T07:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/orb-of-annulment/"},
+    "Perfect Exalted Orb": {"value": 2.07, "observed_at": "2026-12-25T12:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/perfect-exalted-orb/"},
+    "Perfect Chaos Orb": {"value": 2.18, "observed_at": "2026-12-25T07:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/perfect-chaos-orb/"},
+    "Omen of Whittling": {"value": 3.91, "observed_at": "2026-12-25T07:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/omen-of-whittling/"},
+    "Vermilion Gold": {"value": 0.0251, "observed_at": "2026-12-25T08:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/vermilion-gold/"},
+    "Auric Gold": {"value": 2.4, "observed_at": "2026-12-25T08:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/auric-gold/"},
+    "Eternal Gold": {"value": 5.14, "observed_at": "2026-12-25T07:00:00Z", "source": "https://poe2economy.com/economy/conquerors-of-wraeclast/eternal-gold/"}
+  }
+}
