@@ -1,10 +1,11 @@
-"""Ring crafting model. Game eligibility and uncertain probability weights are separate."""
+"""Class-scoped jewellery crafting model. Game eligibility and uncertain probability weights are separate."""
 from __future__ import annotations
 from dataclasses import dataclass, replace
 from pathlib import Path
 from functools import lru_cache
 import json
 import random
+from math import isfinite
 
 DATA = Path(__file__).parent / "data"
 
@@ -16,6 +17,7 @@ class Affix:
     id: str
     origin: str = "natural"
     fractured: bool = False
+    rolls: tuple[tuple[str,float], ...] = ()  # observed raw (pre-quality) stat values
 
 @dataclass(frozen=True)
 class Item:
@@ -26,6 +28,7 @@ class Item:
     corrupted: bool = False
     quality: int = 0
     quality_type: str | None = None
+    implicit_rolls: tuple[tuple[str,float], ...] = ()
 
 @dataclass(frozen=True)
 class WeightProfile:
@@ -50,14 +53,16 @@ FLOORS = {
     "chaos": {"normal": 0, "greater": 35, "perfect": 50},
 }
 class Catalog:
-    def __init__(self):
-        d = json.loads((DATA / "rings.json").read_text())
+    def __init__(self,kind="rings"):
+        if kind not in {"rings","amulets"}: raise InvalidOperation("unsupported item class")
+        self.kind=kind
+        d = json.loads((DATA / (kind+".json")).read_text())
         self.bases = {b["id"]: b for b in d["bases"]}
         self.mods = {m["id"]: m for m in d["mods"]}
-        guaranteed = json.loads((DATA / "guaranteed_rings.json").read_text())
+        guaranteed = json.loads((DATA / ("guaranteed_"+kind+".json")).read_text())
         self.mods.update(guaranteed["special_mods"])
         self.guaranteed = guaranteed["rules"]
-        self.weights = json.loads((DATA / "weights_rings.json").read_text())["weights"]
+        self.weights = json.loads((DATA / ("weights_"+kind+".json")).read_text())["weights"]
         self.natural = tuple(m["id"] for m in d["mods"] if m["domain"] == "item" and not m["essence_only"])
     def base_id(self, name):
         if name in self.bases: return name
@@ -84,10 +89,12 @@ class Engine:
         if item.base not in self.cat.bases or not 1 <= item.ilvl <= 100: raise InvalidOperation("invalid base/ilvl")
         if not isinstance(item.quality,int) or item.quality<0: raise InvalidOperation("invalid quality")
         if item.ilvl < self.cat.bases[item.base]["drop_level"]: raise InvalidOperation("ilvl below base drop level")
+        self._validate_rolls(item.implicit_rolls,self.cat.bases[item.base]["implicit_stats"])
         seen=set(); occupied={"prefix":0,"suffix":0}
         for a in item.affixes:
             if a.id not in self.cat.mods: raise InvalidOperation("unknown affix")
             m=self.cat.mods[a.id]
+            self._validate_rolls(a.rolls,m["stats"])
             if seen.intersection(m["groups"]): raise InvalidOperation("duplicate modifier group")
             seen.update(m["groups"]); occupied[m["side"]]+=1
             if a.origin not in {"natural","essence","desecrated","special"}: raise InvalidOperation("unknown origin")
@@ -104,6 +111,13 @@ class Engine:
         from .quality import CATALYSTS, max_quality
         if item.quality > max_quality(self,item) or (item.quality and item.quality_type not in CATALYSTS): raise InvalidOperation("invalid quality cap/type")
         return item
+    @staticmethod
+    def _validate_rolls(rolls,stats):
+        keys={x["id"]:(min(x["min"],x["max"]),max(x["min"],x["max"])) for x in stats}
+        if len(dict(rolls))!=len(rolls): raise InvalidOperation("duplicate observed stat")
+        for k,v in rolls:
+            if k not in keys or not isinstance(v,(int,float)) or not isfinite(v) or not keys[k][0]<=v<=keys[k][1]:
+                raise InvalidOperation("observed raw stat outside range: "+k)
     def add(self,item,a):
         return self.validate(replace(item,affixes=tuple(sorted((*item.affixes,a)))))
     def remove(self,item,a):
@@ -128,7 +142,7 @@ class Engine:
         buckets={}
         for k in candidates:
             m=self.cat.mods[k]
-            buckets.setdefault((m["side"],tuple(m["groups"])),[]).append(k)
+            buckets.setdefault((m["side"],m.get("type"),tuple(m["groups"])),[]).append(k)
         allowed=[]
         for keys in buckets.values():
             high=[k for k in keys if self.cat.mods[k]["level"]>=floor]
