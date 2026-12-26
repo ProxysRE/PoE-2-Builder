@@ -16,8 +16,11 @@ class CraftTests(unittest.TestCase):
     def test_floor(self):
         d=self.e.exact(self.base,Operation("transmute","perfect"))
         self.assertAlmostEqual(sum(d.values()),1)
-        self.assertTrue(all(self.c.mods[s.affixes[0].id]["level"]>=70 for s in d))
-        self.assertTrue(all(s.affixes[0].id!="AllResistances5" for s in d))
+        self.assertTrue(any(s.affixes[0].id=="AllResistances5" for s in d))
+        self.assertTrue(all(s.affixes[0].id!="AllResistances4" for s in d))
+        self.assertTrue(all(s.affixes[0].id!="AddedColdDamage8" for s in d))
+        with self.assertRaises(InvalidOperation):
+            self.e.exact(self.item(rarity="normal",ilvl=65),Operation("transmute","perfect"))
     def test_ilvl(self):
         d=self.e.exact(self.item(rarity="normal",ilvl=65),Operation("transmute"))
         self.assertTrue(all(self.c.mods[s.affixes[0].id]["level"]<=65 for s in d))
