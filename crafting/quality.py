@@ -1,0 +1,49 @@
+"""Projected explicit mod ranges after jewellery quality and Sovereign Alloy.
+No invented price per catalyst or game rounding: quality is supplied as observed amount.
+Implicit modifiers require separate tag data and are not scaled here.
+"""
+from dataclasses import replace
+from .engine import Item, Engine, InvalidOperation
+
+CATALYSTS={
+ "Flesh Catalyst":{"life"}, "Neural Catalyst":{"mana"},
+ "Carapace Catalyst":{"defences","armour","evasion","energy_shield"},
+ "Uul-Netol's Catalyst":{"physical"}, "Xoph's Catalyst":{"fire"},
+ "Tul's Catalyst":{"cold"}, "Esh's Catalyst":{"lightning"},
+ "Chayula's Catalyst":{"chaos"}, "Reaver Catalyst":{"attack"},
+ "Sibilant Catalyst":{"caster"}, "Skittering Catalyst":{"speed"},
+ "Adaptive Catalyst":{"attribute"}, "Necrotic Catalyst":{"minion"},
+}
+
+def max_quality(engine:Engine,item:Item):
+    base=engine.cat.bases[item.base]
+    return 20+sum(s["max"] for s in base["implicit_stats"] if s["id"]=="local_maximum_quality_+")+20*any(a.id=="Crafted:BreachMaxQuality" for a in item.affixes)
+
+def set_observed_quality(engine:Engine,item:Item,catalyst:str,quality:int):
+    """Set a known final quality, not an assertion about number of catalysts consumed."""
+    engine.validate(item)
+    if item.corrupted or catalyst not in CATALYSTS or not isinstance(quality,int) or not 0<=quality<=max_quality(engine,item):
+        raise InvalidOperation("unsupported quality state")
+    return engine.validate(replace(item,quality=quality,quality_type=catalyst if quality else None))
+
+def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
+    engine.validate(item)
+    if stacking not in ("additive","multiplicative"): raise ValueError("sensitivity scenario")
+    has_sovereign=any(a.id=="Crafted:SovereignResist" for a in item.affixes)
+    tags=CATALYSTS.get(item.quality_type,set())
+    out=[]
+    for a in item.affixes:
+        m=engine.cat.mods[a.id]
+        matched=bool(tags.intersection(m["tags"]))
+        q=item.quality/100 if matched else 0
+        # Sovereign applies to explicit resistance mods. Combined scaling is unverified;
+        # return explicit scenario. These are unrounded mechanical ranges, not exact tooltips.
+        r=(.2,.3) if has_sovereign and any("resistance" in t for t in m["tags"]) else (0.,0.)
+        scale=lambda x:(1+q+x) if stacking=="additive" else (1+q)*(1+x)
+        stats=[]
+        for stat in m["stats"]:
+            v=[x*scale(y) for x in (stat["min"],stat["max"]) for y in r]
+            stats.append({"id":stat["id"],"min":round(min(v),4),"max":round(max(v),4)})
+        out.append({"mod":a.id,"quality_matched":matched,"sovereign_matched":r!=(0.,0.),"stats":stats})
+    return {"quality":item.quality,"quality_type":item.quality_type,"cap":max_quality(engine,item),
+            "stacking_scenario":stacking,"rounding":"unrounded; no implicit scaling","modifiers":out}
