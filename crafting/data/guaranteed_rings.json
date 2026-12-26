@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "date": "2026-12-26",
+    "source": "https://poe2db.tw/us/Rings",
+    "essence_index": "https://poe2db.tw/us/Essence",
+    "notes": "Normal essence outcomes alias ordinary tiers by identical stat range and group; special IDs and stat keys are local semantic identifiers, not RePoE IDs. Special group and item levels from ring mod list, not character required level. Essence target item-level restrictions not established: no invented minimum. Infinite and Abyss Mark odds are explicit scenarios only. Some special stat keys are semantic and not verified client keys."
+  },
+  "rules": {
+    "Lesser Essence of Insulation": {
+      "kind": "upgrade",
+      "mods": [
+        "FireResist2"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_Insulation"
+    },
+    "Essence of Insulation": {
+      "kind": "upgrade",
+      "mods": [
+        "FireResist4"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_Insulation"
+    },
+    "Greater Essence of Insulation": {
+      "kind": "upgrade",
+      "mods": [
+        "FireResist6"
+      ],
+      "source": "https://poe2db.tw/us/Greater_Essence_of_Insulation"
+    },
+    "Lesser Essence of Thawing": {
+      "kind": "upgrade",
+      "mods": [
+        "ColdResist2"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_Thawing"
+    },
+    "Essence of Thawing": {
+      "kind": "upgrade",
+      "mods": [
+        "ColdResist4"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_Thawing"
+    },
+    "Greater Essence of Thawing": {
+      "kind": "upgrade",
+      "mods": [
+        "ColdResist6"
+      ],
+      "source": "https://poe2db.tw/us/Greater_Essence_of_Thawing"
+    },
+    "Lesser Essence of Grounding": {
+      "kind": "upgrade",
+      "mods": [
+        "LightningResist2"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_Grounding"
+    },
+    "Essence of Grounding": {
+      "kind": "upgrade",
+      "mods": [
+        "LightningResist4"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_Grounding"
+    },
+    "Greater Essence of Grounding": {
+      "kind": "upgrade",
+      "mods": [
+        "LightningResist6"
+      ],
+      "source": "https://poe2db.tw/us/Greater_Essence_of_Grounding"
+    },
+    "Lesser Essence of Ruin": {
+      "kind": "upgrade",
+      "mods": [
+        "ChaosResist1"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_Ruin"
+    },
+    "Essence of Ruin": {
+      "kind": "upgrade",
+      "mods": [
+        "ChaosResist2"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_Ruin"
+    },
+    "Greater Essence of Ruin": {
+      "kind": "upgrade",
+      "mods": [
+        "ChaosResist4"
+      ],
+      "source": "https://poe2db.tw/us/Greater_Essence_of_Ruin"
+    },
+    "Lesser Essence of Opulence": {
+      "kind": "upgrade",
+      "mods": [
+        "ItemFoundRarityIncrease1"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_Opulence"
+    },
+    "Essence of Opulence": {
+      "kind": "upgrade",
+      "mods": [
+        "ItemFoundRarityIncrease2"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_Opulence"
+    },
+    "Greater Essence of Opulence": {
+      "kind": "upgrade",
+      "mods": [
+        "ItemFoundRarityIncrease3"
+      ],
+      "source": "https://poe2db.tw/us/Greater_Essence_of_Opulence"
+    },
+    "Lesser Essence of the Mind": {
+      "kind": "upgrade",
+      "mods": [
+        "IncreasedMana3"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_the_Mind"
+    },
+    "Essence of the Mind": {
+      "kind": "upgrade",
+      "mods": [
+        "IncreasedMana7"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_the_Mind"
+    },
+    "Greater Essence of the Mind": {
+      "kind": "upgrade",
+      "mods": [
+        "IncreasedMana8"
+      ],
+      "source": "https://poe2db.tw/us/Greater_Essence_of_the_Mind"
+    },
+    "Lesser Essence of the Body": {
+      "kind": "upgrade",
+      "mods": [
+        "IncreasedLife2"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_the_Body"
+    },
+    "Essence of the Body": {
+      "kind": "upgrade",
+      "mods": [
+        "IncreasedLife6"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_the_Body"
+    },
+    "Lesser Essence of the Infinite": {
+      "kind": "upgrade",
+      "mods": [
+        "Strength2",
+        "Dexterity2",
+        "Intelligence2"
+      ],
+      "source": "https://poe2db.tw/us/Lesser_Essence_of_the_Infinite",
+      "probability": "uniform_eligible_attributes_scenario"
+    },
+    "Essence of the Infinite": {
+      "kind": "upgrade",
+      "mods": [
+        "Strength4",
+        "Dexterity4",
+        "Intelligence4"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_the_Infinite",
+      "probability": "uniform_eligible_attributes_scenario"
+    },
+    "Greater Essence of the Infinite": {
+      "kind": "upgrade",
+      "mods": [
+        "Strength6",
+        "Dexterity6",
+        "Intelligence6"
+      ],
+      "source": "https://poe2db.tw/us/Greater_Essence_of_the_Infinite",
+      "probability": "uniform_eligible_attributes_scenario"
+    },
+    "Perfect Essence of the Mind": {
+      "kind": "replace",
+      "mods": [
+        "Crafted:MindPercent"
+      ],
+      "source": "https://poe2db.tw/us/Perfect_Essence_of_the_Mind",
+      "fractured": false
+    },
+    "Essence of Hysteria": {
+      "kind": "replace",
+      "mods": [
+        "Crafted:HysteriaManaRegen"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_Hysteria",
+      "fractured": false
+    },
+    "Essence of the Breach": {
+      "kind": "replace",
+      "mods": [
+        "Crafted:BreachMaxQuality"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_the_Breach",
+      "fractured": true
+    },
+    "Runic Alloy": {
+      "kind": "replace",
+      "mods": [
+        "Crafted:RunicWard"
+      ],
+      "source": "https://poe2db.tw/us/Runic_Alloy",
+      "fractured": false
+    },
+    "Swift Alloy": {
+      "kind": "replace",
+      "mods": [
+        "Crafted:SwiftAttackSpeed"
+      ],
+      "source": "https://poe2db.tw/us/Swift_Alloy",
+      "fractured": false
+    },
+    "Sovereign Alloy": {
+      "kind": "replace",
+      "mods": [
+        "Crafted:SovereignResist"
+      ],
+      "source": "https://poe2db.tw/us/Sovereign_Alloy",
+      "fractured": false
+    },
+    "Essence of the Abyss": {
+      "kind": "replace",
+      "mods": [
+        "Crafted:AbyssMark:prefix",
+        "Crafted:AbyssMark:suffix"
+      ],
+      "source": "https://poe2db.tw/us/Essence_of_the_Abyss",
+      "probability": "uniform_eligible_mark_sides_scenario"
+    }
+  },
+  "special_mods": {
+    "Crafted:MindPercent": {
+      "id": "Crafted:MindPercent",
+      "domain": "crafted",
+      "side": "prefix",
+      "groups": [
+        "MaximumManaIncreasePercent"
+      ],
+      "level": 72,
+      "text": "4–6% increased maximum Mana",
+      "stats": [
+        {
+          "id": "maximum_mana_+%",
+          "min": 4,
+          "max": 6
+        }
+      ],
+      "tags": [
+        "mana"
+      ],
+      "essence_only": true,
+      "synthetic_id": true
+    },
+    "Crafted:HysteriaManaRegen": {
+      "id": "Crafted:HysteriaManaRegen",
+      "domain": "crafted",
+      "side": "suffix",
+      "groups": [
+        "ManaRegeneration"
+      ],
+      "level": 55,
+      "text": "50–59% increased Mana Regeneration Rate",
+      "stats": [
+        {
+          "id": "mana_regeneration_rate_+%",
+          "min": 50,
+          "max": 59
+        }
+      ],
+      "tags": [
+        "mana"
+      ],
+      "essence_only": true,
+      "synthetic_id": true
+    },
+    "Crafted:BreachMaxQuality": {
+      "id": "Crafted:BreachMaxQuality",
+      "domain": "crafted",
+      "side": "prefix",
+      "groups": [
+        "LocalMaximumQuality"
+      ],
+      "level": 72,
+      "text": "+20% to Maximum Quality",
+      "stats": [
+        {
+          "id": "local_maximum_quality_+",
+          "min": 20,
+          "max": 20
+        }
+      ],
+      "tags": [],
+      "essence_only": true,
+      "synthetic_id": true
+    },
+    "Crafted:RunicWard": {
+      "id": "Crafted:RunicWard",
+      "domain": "crafted",
+      "side": "prefix",
+      "groups": [
+        "BaseRunicWard"
+      ],
+      "level": 13,
+      "text": "+37–49 to maximum Runic Ward",
+      "stats": [
+        {
+          "id": "base_maximum_runic_ward",
+          "min": 37,
+          "max": 49
+        }
+      ],
+      "tags": [],
+      "essence_only": true,
+      "synthetic_id": true
+    },
+    "Crafted:SwiftAttackSpeed": {
+      "id": "Crafted:SwiftAttackSpeed",
+      "domain": "crafted",
+      "side": "suffix",
+      "groups": [
+        "IncreasedCastSpeed"
+      ],
+      "level": 45,
+      "text": "7–9% increased Attack Speed",
+      "stats": [
+        {
+          "id": "attack_speed_+%",
+          "min": 7,
+          "max": 9
+        }
+      ],
+      "tags": [
+        "attack",
+        "speed"
+      ],
+      "essence_only": true,
+      "synthetic_id": true
+    },
+    "Crafted:SovereignResist": {
+      "id": "Crafted:SovereignResist",
+      "domain": "crafted",
+      "side": "prefix",
+      "groups": [
+        "EnchantmentHeistArmour"
+      ],
+      "level": 65,
+      "text": "20–30% increased Explicit Resistance Modifier magnitudes",
+      "stats": [
+        {
+          "id": "explicit_resistance_modifier_magnitude_+%",
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "tags": [],
+      "essence_only": true,
+      "synthetic_id": true
+    },
+    "Crafted:AbyssMark:prefix": {
+      "id": "Crafted:AbyssMark:prefix",
+      "domain": "crafted",
+      "side": "prefix",
+      "groups": [
+        "EssenceAbyss"
+      ],
+      "level": 1,
+      "text": "Mark of the Abyssal Lord",
+      "stats": [],
+      "tags": [],
+      "essence_only": true,
+      "synthetic_id": true
+    },
+    "Crafted:AbyssMark:suffix": {
+      "id": "Crafted:AbyssMark:suffix",
+      "domain": "crafted",
+      "side": "suffix",
+      "groups": [
+        "EssenceAbyss"
+      ],
+      "level": 1,
+      "text": "Mark of the Abyssal Lord",
+      "stats": [],
+      "tags": [],
+      "essence_only": true,
+      "synthetic_id": true
+    }
+  }
+}
