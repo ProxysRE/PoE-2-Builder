@@ -6,7 +6,7 @@ from .economics import market_example
 from .purchase import example as purchase_example
 from .request import run_request
 from .stats import brimstone_example
-p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.7 armour release")
+p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.8 weapons and offhands")
 p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case"])
 p.add_argument("--item-class",choices=ITEM_CLASSES,default="rings")
 p.add_argument("--trials",type=int,default=10000)

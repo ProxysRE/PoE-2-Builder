@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.7 — Armour weights, guaranteed crafting and quality
+# Craft optimizer DEV0.8 — Weapons and offhands
 
 Assistant-operated Python module in the same repository as the build optimizer.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
@@ -17,6 +17,16 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.8 (2026-12-26)
+
+- 24 new weapon/offhand classes (full list in `weapon_classes.py`): 781 released raw base records, 3,479 natural class-tier records, 1,966 numeric community estimates (56.5%), 713 class/currency rule pairs. Per-base spawn-tag pools, e.g. six distinct wand/staff pools; restricted spell-element outcomes are not proposed on incompatible natural bases. Raw records include unique-exclusive and special variants, not a verified list of buyable ordinary bases. Weapon packs are deterministic gzip/base64 JSON, five packs indexed by class. No runtime network needed.
+- Source: [PoE2Crafting modifier index](https://poe2crafting.com/modifiers), [RePoE](https://repoe-fork.github.io/poe2/). Source tables lack numerical weights for swords, axes, claws, flails, traps and some shield families. They are explicitly unknown, not uniform by default. Some tables provide placeholder 1 or inconsistent descriptions (e.g. Warcry count or grenade cooldown uses); unmatched source rows are recorded. Class-level observed weights are used for eligible base pools within the class (not measured per-base rates). Source lacks claw essence/alloy table; no claw guaranteed recipes inferred. Importer: `python -m crafting.import_weapons BASES_JSON MODS_JSON HTML_DIRECTORY crafting/data`.
+- Weapon/offhand essence and alloy recipes matched by exact stat lines/side against raw IDs; class-specific quantities preserved (e.g. Perfect Battle +3 attack skill levels on two-hand sword, +2 on dagger/bow). Natural aliases respect base pool except explicitly documented multi-attribute guarantee; no guessing a missing source. Recipe odds follow existing modeled removal rules, not independently measured game probabilities. Some special currency restrictions beyond class are still not verified.
+- Weapon sheet targets `weapon_aps`, `weapon_crit`, `weapon_avg_hit`, `weapon_pdps`, `weapon_edps`, `weapon_chaos_dps`, `weapon_dps`, and `weapon_<element>_avg`: base native damage typing, local flat damage, local physical percent, local AS and crit, ordinary martial quality (+1% more physical damage per quality). Unrounded additive/base projections, NOT character DPS, no conditional global effects, gain-as-extra, attack sequences/reload, multi-hit, skill level scaling, runes or unique modifier scaling. Native cold base of Runemastered Vampiric Longsword is supported, but not Agnar's unique per-level cold scaling. Offhand defence/ordinary armour quality projection now supported. Spell weapon quality and socket effects not modeled.
+- Class-specific Abyss bone gating (jawbone weapons/quivers, rib armour/offhands, collarbone jewellery). Sources [Crafting](https://poe2db.tw/Crafting), [quality](https://poe2db.tw/us/Quality).
+- Tested dagger example: Ornate Knife ilvl82 rare with highest local increased physical damage tier, directional prefix exalt, goal highest flat physical tier. Community weight probabilities 0.2446% / 0.5562% / 0.8865% (normal/greater/perfect), conditional on that state/side; no implicit material pricing. Greatsword three selected top tiers (flat phys, local increased phys, AS) with 20 quality: projected unrounded 741–874 pDPS, theoretical not a predicted craft probability.
+- 95 tests passing. Next: jewels and other remaining classes; socket augment effects, special corruption/runeforging and currency costs, build score integration.
 
 ## DEV0.7 (2026-12-26)
 

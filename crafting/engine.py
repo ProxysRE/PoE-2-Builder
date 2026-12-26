@@ -5,6 +5,7 @@ from pathlib import Path
 from functools import lru_cache
 import json
 import gzip, base64
+from .weapon_classes import PACK_INDEX, OFFHAND_CLASSES, MARTIAL_CLASSES, WEAPON_CLASSES
 import random
 from math import isfinite
 
@@ -53,22 +54,31 @@ FLOORS = {
     "exalt": {"normal": 0, "greater": 35, "perfect": 50},
     "chaos": {"normal": 0, "greater": 35, "perfect": 50},
 }
-ITEM_CLASSES=("rings","amulets","belts","body_armours","helmets","gloves","boots")
+ITEM_CLASSES=("rings","amulets","belts","body_armours","helmets","gloves","boots",*PACK_INDEX)
 ARMOUR_CLASSES={"body_armours","helmets","gloves","boots"}
+DEFENCE_CLASSES=ARMOUR_CLASSES|OFFHAND_CLASSES
+
+@lru_cache(maxsize=5)
+def load_weapon_pack(index):
+    return json.loads(gzip.decompress(base64.b64decode((DATA/f"weapon_pack_{index}.json.gz.b64").read_text())))
 
 class Catalog:
     def __init__(self,kind="rings"):
         if kind not in ITEM_CLASSES: raise InvalidOperation("unsupported item class")
         self.kind=kind
-        path=DATA/(kind+".json")
-        d=json.loads(path.read_text() if path.exists() else gzip.decompress(base64.b64decode((DATA/(kind+".json.gz.b64")).read_text())))
+        if kind in PACK_INDEX:
+            entry=load_weapon_pack(PACK_INDEX[kind])["classes"][kind]
+            d=entry["catalog"];guaranteed=entry["guaranteed"];wd=entry["weights"]
+        else:
+            path=DATA/(kind+".json")
+            d=json.loads(path.read_text() if path.exists() else gzip.decompress(base64.b64decode((DATA/(kind+".json.gz.b64")).read_text())))
+            guaranteed=json.loads((DATA/("guaranteed_"+kind+".json")).read_text())
+            wd=json.loads((DATA/("weights_"+kind+".json")).read_text())
         self.pools={k:frozenset(v) for k,v in d.get("pools",{}).items()}
         self.bases = {b["id"]: b for b in d["bases"]}
         self.mods = {m["id"]: m for m in d["mods"]}
-        guaranteed = json.loads((DATA / ("guaranteed_"+kind+".json")).read_text())
         self.mods.update(guaranteed["special_mods"])
         self.guaranteed = guaranteed["rules"]
-        wd=json.loads((DATA / ("weights_"+kind+".json")).read_text())
         self.weights=wd["weights"]
         self.pool_weights=wd.get("pool_weights",{})
         self.natural = tuple(m["id"] for m in d["mods"] if m["domain"] == "item" and not m["essence_only"])
@@ -115,7 +125,7 @@ class Engine:
             seen.update(m["groups"]); occupied[m["side"]]+=1
             if a.origin not in {"natural","essence","desecrated","special"}: raise InvalidOperation("unknown origin")
             if a.origin=="natural" and (a.id not in self.cat.weights or m["level"]>item.ilvl): raise InvalidOperation("illegal natural affix")
-            if a.origin=="essence" and (m["domain"] not in {"item","crafted"} or (self.cat.kind in ARMOUR_CLASSES and not self.cat.essence_allowed(item.base,a.id))): raise InvalidOperation("illegal essence affix")
+            if a.origin=="essence" and (m["domain"] not in {"item","crafted"} or (self.cat.kind in (ARMOUR_CLASSES|set(PACK_INDEX)) and not self.cat.essence_allowed(item.base,a.id))): raise InvalidOperation("illegal essence affix")
             if a.origin=="natural" and m["domain"]!="item": raise InvalidOperation("special mod cannot roll naturally")
             if a.origin=="desecrated" and m["domain"] not in {"item","desecrated"}: raise InvalidOperation("invalid desecrated mod")
         if any(occupied[s]>n for s,n in self.limits(item).items()): raise InvalidOperation("too many affixes")
@@ -125,9 +135,10 @@ class Engine:
         if any(a.id.startswith("Crafted:AbyssMark:") for a in item.affixes) and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("mark conflicts with desecrated modifier")
         if any(a.id=="Crafted:BreachMaxQuality" and not a.fractured for a in item.affixes): raise InvalidOperation("Breach essence mod must be fractured")
         from .quality import CATALYSTS, max_quality
-        if self.cat.kind in ARMOUR_CLASSES:
-            if item.quality>max_quality(self,item) or (item.quality and item.quality_type!="armour"):
-                raise InvalidOperation("invalid armour quality cap/type")
+        if self.cat.kind in (DEFENCE_CLASSES|MARTIAL_CLASSES):
+            expected="armour" if self.cat.kind in DEFENCE_CLASSES else "martial"
+            if item.quality>max_quality(self,item) or (item.quality and item.quality_type!=expected):
+                raise InvalidOperation("invalid equipment quality cap/type")
         elif item.quality and (self.cat.kind not in {"rings","amulets"} or item.quality>max_quality(self,item) or item.quality_type not in CATALYSTS):
             raise InvalidOperation("invalid quality cap/type")
         return item

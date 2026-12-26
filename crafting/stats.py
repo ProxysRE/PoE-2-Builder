@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from math import isfinite
 from .engine import Engine,InvalidOperation
+from .weapon_stats import WEAPON_STAT_KEYS,weapon_sheet
 
 ALIASES={
     'strength':('additional_strength','additional_all_attributes'),
@@ -64,6 +65,7 @@ def local_defence_bounds(engine,item,stat):
     return (min(vals)*q,max(vals)*q)
 
 def bounds(engine,item,stat):
+    if stat in WEAPON_STAT_KEYS:return weapon_sheet(engine,item)["stats"][stat]
     if stat in LOCAL_DEFENCES:return local_defence_bounds(engine,item,stat)
     # Explicit aliases avoid double counting or equating maximum resist with flat resist.
     totals=dict(raw_totals(engine,item))
@@ -80,7 +82,7 @@ class StatRequirement:
     def __post_init__(self):
         if self.mode not in ('guaranteed','possible') or not isfinite(self.minimum):
             raise ValueError('invalid numerical goal')
-        if self.stat not in ALIASES and self.stat not in LOCAL_DEFENCES and not any(s['id']==self.stat for b in self.engine.cat.bases.values() for s in b['implicit_stats']) and not any(s['id']==self.stat for m in self.engine.cat.mods.values() for s in m['stats']):
+        if self.stat not in ALIASES and self.stat not in LOCAL_DEFENCES and self.stat not in WEAPON_STAT_KEYS and not any(s['id']==self.stat for b in self.engine.cat.bases.values() for s in b['implicit_stats']) and not any(s['id']==self.stat for m in self.engine.cat.mods.values() for s in m['stats']):
             raise ValueError('unknown raw stat: '+self.stat)
     def reached(self,item):
         lo,hi=bounds(self.engine,item,self.stat)

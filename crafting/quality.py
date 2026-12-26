@@ -3,7 +3,7 @@ No invented price per catalyst or game rounding: quality is supplied as observed
 Implicit modifiers require separate tag data and are not scaled here.
 """
 from dataclasses import replace
-from .engine import Item, Engine, InvalidOperation, ARMOUR_CLASSES
+from .engine import Item, Engine, InvalidOperation, DEFENCE_CLASSES, MARTIAL_CLASSES
 
 CATALYSTS={
  "Flesh Catalyst":{"life"}, "Neural Catalyst":{"mana"},
@@ -29,9 +29,16 @@ def set_observed_quality(engine:Engine,item:Item,catalyst:str,quality:int):
 def set_observed_armour_quality(engine:Engine,item:Item,quality:int):
     """Observed or planned ordinary quality; no assumption about scrap count."""
     engine.validate(item)
-    if engine.cat.kind not in ARMOUR_CLASSES or item.corrupted or not isinstance(quality,int) or not item.quality<=quality<=max_quality(engine,item):
+    if engine.cat.kind not in DEFENCE_CLASSES or item.corrupted or not isinstance(quality,int) or not item.quality<=quality<=max_quality(engine,item):
         raise InvalidOperation("unsupported armour quality application")
     return engine.validate(replace(item,quality=quality,quality_type="armour" if quality else None))
+
+def set_observed_weapon_quality(engine:Engine,item:Item,quality:int):
+    """Known final ordinary martial weapon quality; applies only to physical damage."""
+    engine.validate(item)
+    if engine.cat.kind not in MARTIAL_CLASSES or item.corrupted or not isinstance(quality,int) or not item.quality<=quality<=max_quality(engine,item):
+        raise InvalidOperation("unsupported martial quality application")
+    return engine.validate(replace(item,quality=quality,quality_type="martial" if quality else None))
 
 def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
     engine.validate(item)
