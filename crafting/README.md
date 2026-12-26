@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.4 — Entry-state economics, resistance fluxes and reveal scenarios
+# Craft optimizer DEV0.5 — Amulets and numerical item requirements
 
 Assistant-operated Python module in the same repository as the build optimizer.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
@@ -7,6 +7,9 @@ Run from repository root:
 
 ```sh
 python -m crafting catalog
+python -m crafting catalog --item-class amulets
+python -m crafting ring-case
+python -m crafting compare --request crafting/data/example_amulet_request.json
 python -m crafting demo --trials 10000
 python -m crafting adaptive
 python -m crafting market
@@ -26,6 +29,19 @@ python -m unittest discover -s crafting -p "test_*.py" -v
 - `adaptive.py`: finite-budget exact search over caller-selected actions, with adaptive decisions and optional hard protection of good affixes. Maximizes success chance for budget and horizon; ties favor lower expected spend. Explicit state cap and no dropped branches. No global optimum beyond input action list.
 - `quality.py`: known final catalyst state, cap 20/40/45 (+20 with Breach essence), explicit-mod unrounded magnitude ranges and additive/multiplicative sensitivity for Sovereign Alloy stacking. No assumed number of catalysts per operation, no implicit scaling.
 - `test_engine.py`, `test_dev02.py`, `test_dev03.py`: 44 deterministic regression tests (including DEV0.3).
+
+## DEV0.5 changes (2026-12-26)
+
+- Class-scoped `Catalog("rings")` (default) or `Catalog("amulets")`; one shared engine, no mixing incompatible mod pools. 28 released amulet bases, 212 natural tiers (81 prefixes / 131 suffixes, 34 types / 30 mutually exclusive group sets), 31 named desecrated and 9 Bloodforged mods. Raw RePoE 1.0.1.2.2 [datamined data](https://repoe-fork.github.io/poe2/) and [community weights](https://poe2crafting.com/modifiers/amulets). 210 estimated weights; two unknown Cast Speed weights, source placeholder 1 rejected. Six spell-damage ranges disagree with the older table: match by type/level, retain the exact RePoE range and flag weight join. Source hash in dataset. Three Runemastered Veridical Chain variants are distinct IDs; ambiguous name is rejected. Lament/Portent/Absent base affix caps implemented; granted skill variant not modeled. No runeforging process, anoint or corruption-feature calculations yet.
+- `import_jewellery.py`: reproducible offline raw-base/mod extractor and strict tier-table join. It checks every base's actual spawn-tag eligibility; refuses a class-wide pool if a base's pool differs. Raw spawn weight is eligibility only. Inputs: RePoE base_items.min.json, mods.min.json, and structured community rows (side, level, text, weight, family, tier). Example: `python -m crafting.import_jewellery bases.json mods.json rows.json crafting/data`. Source rows are numerical tier records, not a live feed.
+- 31 amulet-compatible guaranteed currency rules; 24 magic-upgrade rules, 7 distinct rare-replacement currencies. Reuse shared attribute/resistance/life/mana rules, add Greater Essence of the Body, class-specific Perfect Essence of Enhancement, Perfect Essence of the Infinite, Hysteria life recoup and Runic Alloy percentage ward. No ring-specific Swift Alloy or Perfect Mind on amulets. See [amulet essence table](https://poe2crafting.com/modifiers/amulets), [Hysteria](https://poe2db.tw/us/Essence_of_Hysteria), [Runic Alloy](https://poe2db.tw/us/Runic_Alloy).
+- Fixed minimum-modifier-level fallback and upgrading Forgemark family identity: separate mod type and shared exclusion group matter (e.g. all ordinary amulet skill level types mutually exclusive, but each has its own tier progression).
+- `Affix.rolls` and `Item.implicit_rolls`: optional observed **raw pre-quality** values, validated against game-data ranges and preserved when an unrelated affix changes or a fracture is applied. New rolls remain unresolved intervals. Quality projection now respects observed raw explicit rolls (unrounded; implicit scaling still not modeled).
+- `stats.py`: additive raw-stat ranges, known-roll exact values, aliases for individual resistances (includes all-elemental and dual-resistance), attributes (includes all attributes), life/mana/spirit, evasion/ES, melee skill levels, rarity and cold damage. `StatRequirement` works with all existing planners. Guaranteed means the entire possible tier range meets the requirement; possible means its upper bound reaches the target. Neither implies an exact probability of rolling a specific value. All calculations raw, before catalysts, percentage attribute scaling, final character multipliers/caps. Unknown effects and implicit skill grants require separate modeling.
+- JSON request supports `item_class`, numeric `goal` entries such as `{"stat":"spirit","minimum":60,"mode":"guaranteed"}`, numerical protection, `other_gear` contributions and `character_targets` (subtract supplied additive contributions excluding candidate item), observed `rolls` and `implicit_rolls` dictionaries. Existing tier-ID goals and files remain compatible.
+- User ring Brimstone Turn control (`python -m crafting ring-case`): ilvl82, Prismatic +8 all res, +38% cold, +27% chaos, +26 strength. Strength assumed crafted from Greater Infinite but not confirmed. Target raw +20 to each elemental resistance and preservation of other rolls: 1.937%, 3.922%, 5.614% on modeled directed normal/greater/perfect exalt respectively. Target +24 to each: modeled perfect suffix gives 0% guaranteed tier success and 2.807% possible tier success; exact within-tier chance unknown. No spending recommendation or item price quote.
+- Amulet demo: illustrative +3 melee, >=100 life, >=60 spirit contribution, with 100 Spirit from other gear (hypothetical, not the current character export). Solar base with actual +13 implicit and 47–50 explicit spirit guarantees 60–63. If implicit is +10 it guarantees only 57, even if the same tier. With hypothetical base 12 div and Greater Body 3 div, 15 div guaranteed conditional on starting quote vs 25 div finished. A cheaper blue base with +10 spirit fails guarantee within this recipe horizon. This is a functional test, not market pricing.
+- 68 regression tests (12 new). Next: belts, armor/weapon-specific affix and crafting rules; measured reveal odds / Otherworldly; quantitative character integration and actual quotes.
 
 ## DEV0.4 changes (2026-12-26)
 
