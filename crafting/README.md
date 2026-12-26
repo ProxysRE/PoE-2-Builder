@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.3 — Conquerors reforging and economics
+# Craft optimizer DEV0.4 — Entry-state economics, resistance fluxes and reveal scenarios
 
 Assistant-operated Python module in the same repository as the build optimizer.
 No frontend and no automatic trade actions. Python 3.10+; standard library only.
@@ -10,6 +10,8 @@ python -m crafting catalog
 python -m crafting demo --trials 10000
 python -m crafting adaptive
 python -m crafting market
+python -m crafting purchase
+python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
 
@@ -24,6 +26,16 @@ python -m unittest discover -s crafting -p "test_*.py" -v
 - `adaptive.py`: finite-budget exact search over caller-selected actions, with adaptive decisions and optional hard protection of good affixes. Maximizes success chance for budget and horizon; ties favor lower expected spend. Explicit state cap and no dropped branches. No global optimum beyond input action list.
 - `quality.py`: known final catalyst state, cap 20/40/45 (+20 with Breach essence), explicit-mod unrounded magnitude ranges and additive/multiplicative sensitivity for Sovereign Alloy stacking. No assumed number of catalysts per operation, no implicit scaling.
 - `test_engine.py`, `test_dev02.py`, `test_dev03.py`: 44 deterministic regression tests (including DEV0.3).
+
+## DEV0.4 changes (2026-12-26)
+
+- `purchase.py`: compare several independently quoted white, blue, rare and finished starts. A fixed recipe can be included for a cheap white start while adaptive search handles the other entries. Rank expected repeat cost per successful item and Pareto frontier against single-attempt success probability. Given a finished-item quote, calculate the maximum price for an adaptive start by maximizing completion value minus expected crafting expense. This ceiling assumes fixed failed resale, repurchasable equivalents and the listed actions/horizon. No automatic purchasing or market scraping. Hard protection filters unavailable starting states. Unknown weights/state limit are reported as unresolved, not as impossible.
+- `request.py`, `data/example_purchase_request.json`: assistant-operated JSON input, explicit league/realm/unit, target tier sets, per-offer source and observation time, positive material counts, dated currency book or explicitly sourced price. Offers can include fracture flags, corruption and known quality. Fixed recipes have separate named prices and are not compared as globally optimized.
+- `flux.py`: current 1.0 rules convert one randomly selected eligible natural elemental resistance to another, no duplicate target group, no alteration of fractured affixes. Ordinary elemental same-tier mapping only; equal selection among eligible mods is an assumption. If hybrid, crafted or unverified tier mapping is involved, do not claim exact odds. Void Flux observed result only (different chaos tier ladder). Integrated with exact/draw and both planners for supported operations. [1.0 published notes mirror](https://cadiro.app/patches/poe2-1-0-0-conquerors-of-wraeclast/), [updated guide](https://github.com/S-Borkowski/ExilePact2/blob/main/docs/crafting-helper/crafting-mechanics.md). Do not use the older all-resistance conversion text in 0.5 wiki.
+- `abyss.py`: build an eligible reveal pool for a specified side and optionally an observed removal/Mark, ordinary + named mods, three bone types and three faction omens. Faction-only pool is a scenario based on faction omen descriptions, not an experimentally verified 1.0 draw algorithm. Caller supplies every eligible weight; exact conditional goal-hit probability under independent or distinct-id draws. Echoes scenario models an independent full redraw after a miss; reports reroll usage, not assumed currency consumption. No default real odds, no full-item removal probability, no automatic integration into economic planner yet. [Bone levels](https://poe2db.tw/Item_Rarity), [desecrations](https://poe2db.tw/us/Desecrated_Modifiers), [faction omen](https://www.poe2wiki.net/wiki/Omen_of_the_Liege), [Echoes](https://www.poe2wiki.net/wiki/Omen_of_Abyssal_Echoes). Altered Collarbone and its [16 otherworldly ring options](https://poe2db.tw/us/Altered_Collarbone) explicitly unresolved; need group/level/relative probability verification.
+- Regression tests: 56 passing including 12 added DEV0.4 cases. Standard Python CLI checked.
+- Demonstration (all item and action prices hypothetical, not market recommendations): white 1 div start fixed recipe ~7646.13 div per expected success; rare 6 div start ~201.09; magic 12 div start + guaranteed essence 3 div = 15 div; ready item 25 div. The maximum blue base price against that finished alternative is 22 div. Different recipe choices or real prices may change the result.
+- Example Abyss sensitivity: for an 82-ilvl rare ring with flat cold/fire resist, conditional Kurgal suffix pool contains six options including cold+chaos resist. Equal weights, three draws: 42.13% with replacement or 50% distinct; independent Echoes retry: 66.51% or 75%. These are **hypothetical scenarios**, not measured odds, and omit the random side/removal and any actual price.
 
 ## DEV0.3 changes and external tool research
 
@@ -50,10 +62,11 @@ python -m unittest discover -s crafting -p "test_*.py" -v
 | Lesser/normal/greater ring essences | 23 named currencies. Fire, cold, lightning, chaos resistance, rarity, life, mana and attribute outcomes (Greater Body is not ring-compatible); multi-attribute odds require opt-in scenario |
 | Perfect/Corrupted Essences & alloys | Mind, Hysteria, Breach, Abyss Mark, Runic, Swift and Sovereign: rare replacement, Crystallisation restrictions, full target side handling, existing group blocks, Breach fractured |
 | Catalysts | Known final quality, cap and explicit range projection only |
-| Desecration | Conditional on observed options only; Mark replaced on same side, mutually exclusive with desecrated mod; Omen of Light removal |
+| Desecration | Observed choice and scenario reveal odds; Mark replaced on same side, Omen of Light removal; no exact actual weights or full-item removal probability |
+| Resistance Fluxes | Single ordinary elemental conversion, no duplicate target, Void observed only |
 | Forgemarks | Normal/Greater/Perfect ring gold, conditional upgrading, multi-fracture; Bloodvial observed only |
 | Recombination | Disabled in current league; not offered |
-| Otherworldly/reveal odds, runeforging, fluxes, corrosion/corruption, other activity-specific currency | Further mechanics/probabilities needed; not proposed as executable recipes |
+| Otherworldly/reveal odds, runeforging, hybrid/Void flux mapping, corrosion/corruption, other activity-specific currency | Further mechanics/probabilities needed; not proposed as executable recipes |
 
 All generic removal weights and unforced prefix/suffix choice are model assumptions. The two explicit side models (weighted over all eligible tiers vs equal side split) and the missing weight scenarios (250/1000/2000) are sensitivity tests, not claims about the game. Default missing-weight policy refuses calculation. No guarantee of exact rolls within tier; dated currency snapshots and user-quoted salvage are now supported by the economic solver; no live trade integration, item import or build-score bridge yet. Adaptive bounded search is now available; full combinatorial search, automatic price updates, item price estimation and build integration remain pending. Normal essence aliases use natural item-tier levels for Whittling; true essence-specific item-level restrictions not established. Character required level is not treated as minimum item level. Multi-output essence probabilities are conditional on legal applications, not probability of an error/failed application; same-group exclusions and uniform removal are assumptions. Special stat keys in the new registry are semantic, not verified client keys. Exact within-tier rolls, catalyst consumption, combined quality/Sovereign formula and rounding need validation.
 
@@ -71,8 +84,8 @@ All generic removal weights and unforced prefix/suffix choice are model assumpti
 ## Next milestones
 
 1. Verify remaining essence-specific item levels and attribute probability, abyss reveal tiers/weights, otherworldly outcomes, catalysts and other activity currency.
-2. Expand adaptive/economic search with cross-base purchase comparison, conditional reveal, fluxes, fracturing and quantitative within-tier thresholds.
-3. Expand dated exchange quotes into refreshable snapshots; item import and user trade prices; compare completed-item price with economic craft/restart risk.
+2. Expand adaptive/economic search with quantitative within-tier thresholds, integrate scenario reveal into adaptive policy and support additional starting states.
+3. Expand dated exchange quotes into refreshable snapshots; item import and automatic trade listing ingestion; extend the existing manual completed-item comparison.
 4. Integration with the build audit: translate attribute/resistance/attack targets and score alternative rings; expand to amulets then armour and weapons.
 
 The demo illustrates a target (T1/T2 flat cold attack damage, >=31% fire resist tier, >=12% all-elemental resist tier) and four candidate routes. Its currency costs are deliberately hypothetical, not a recommendation to craft or a current economic estimate.
