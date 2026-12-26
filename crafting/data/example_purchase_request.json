@@ -1,0 +1,19 @@
+{
+  "league": "Conquerors of Wraeclast",
+  "realm": "PC softcore trade",
+  "unit": "Divine Orb",
+  "quote_basis": "Currency book is dated; all item offer prices and fixed recipe quotes are hypothetical.",
+  "weights": {"missing_weight": 1000},
+  "price_book": "prices_cow_2026-12-25.json",
+  "goal": [["AddedColdDamage8","AddedColdDamage9"],["FireResist6","FireResist7","FireResist8"],["AllResistances4","AllResistances5"]],
+  "actions": [
+    {"name": "Greater Essence of Insulation", "operation": {"kind":"essence","force":"Greater Essence of Insulation"}, "price":3, "source":"hypothetical"},
+    {"name": "Perfect Exalted Orb", "operation": {"kind":"exalt","tier":"perfect"}, "materials":[["Perfect Exalted Orb",1]]}
+  ],
+  "horizon":1,
+  "offers":[
+    {"label":"blue candidate","base":"Sapphire Ring","ilvl":82,"rarity":"magic","affixes":["AddedColdDamage8","AllResistances5"],"price":12,"source":"hypothetical","observed_at":"not a market quote"},
+    {"label":"rare candidate","base":"Sapphire Ring","ilvl":82,"rarity":"rare","affixes":["AddedColdDamage8","FireResist6"],"price":6,"source":"hypothetical","observed_at":"not a market quote"},
+    {"label":"finished","base":"Sapphire Ring","ilvl":82,"rarity":"rare","affixes":["AddedColdDamage8","FireResist6","AllResistances5"],"price":25,"source":"hypothetical","observed_at":"not a market quote"}
+  ]
+}
