@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.12 — Adaptive observed-state finishing
+# Craft optimizer DEV0.13 — Multi-mark planning and buy fallback
 
 Assistant-operated Python module in the same repository as the build optimizer.
 Independent crafting tool; build-optimizer integration is optional, not a release requirement.
@@ -12,6 +12,8 @@ python -m crafting catalog --item-class amulets
 python -m crafting ring-case
 python -m crafting vest-case
 python -m crafting vest-finishing
+python -m crafting vest-multi
+python -m crafting finish --request crafting/data/example_buy_fallback_request.json
 python -m crafting finish --request crafting/data/example_finish_request.json
 python -m crafting amulet-cases
 python -m crafting compare --request crafting/data/example_amulet_request.json
@@ -22,6 +24,13 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.13 (2026-12-26)
+
+- `multi_marks.candidates` enumerates 1–3 ordinary random Forgemarks on distinct eligible natural modifiers, combinations of tiers, hard protected IDs and summed material costs. Existing fractures, wrong item family, corrupted state and non-natural targets are excluded or rejected; candidate cap aborts. Atomic reveal only (not multiple reforge attempts). `finish` JSON fields `max_marks`, `mark_order` canonical/reverse, `mark_action_cap`. Default remains one mark; two or three opt-in. Server order is unknown, canonical/reverse are assumptions, not selectable in-game advantages. `order_sensitivity` enumerates distinct side/material permutations for up to three marked modifiers and shows chance plus failed-with-fracture mass. | [PoE2DB](https://poe2db.tw/us/Forgemarks), [guide](https://pathofexile.gg/conquerors-of-wraeclast-reforging-guide/).
+- `purchase_fallback`: owned item versus independently quoted finished item. Verify finished item meets goal and explicit purchase requirements (exact craft locks are not automatically imposed on purchased gear). Reserve the full purchase price from gross budget; optimize a single adaptive craft attempt, then buy on failure (liquidation credit not used to finance future craft). Expected gross/net spend, chance of fallback purchase, expected sale proceeds, difference vs buy immediately and action alternatives. JSON `finished_offer` (item, price, source, observed_at, optional requirements) and `terminal_quotes.fallback` (explicit zero when no resale assumed; optional ordered `rules`). No live offers or guaranteed sale execution. Target ends the attempt. Example `example_buy_fallback_request.json` has explicitly synthetic 20-div finished/1-div salvage quotes, not real market prices.
+- `vest-multi`: actual two T1 initial mods and added hypothetical Ruin suffix protected; hypothetical low flat evasion + thorns, goal 2000 local evasion at 20% quality. Dec 26 material quotes: one greater hide on thorns 0.328 div, 5.13%; two greater hides 0.656 div, 9.38%; mixed 4.998 div, 11.28–11.31%; two perfect hides 9.34 div, 13.17%. All failed results of these atomic repairs still have a fracture. Equal failed/current resale assumption: break-even finished price minus current resale is cost / success probability (6.40 / 6.99 / 44.18–44.30 / 70.93 div respectively). These model conditional thresholds are NOT market valuations. Quality/socket costs and full six-mod target excluded. No new in-game operations.
+- Regression: 138 tests passing (10 added). Future scope: within-tier observations and import, uncertain reveal weight calibration, real trade quote requests. Generic multi-mark permutations up to three, not exhaustive 4–6 mark global search.
 
 ## DEV0.12 (2026-12-26)
 

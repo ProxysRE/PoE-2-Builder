@@ -28,8 +28,10 @@ def run_finish_request(path):
         return Requirement(frozenset(x))
     goal=Goal(tuple(req(x) for x in d['goal']))
     if not goal.requirements:raise ValueError('empty goal')
-    a=d['item'];i=c.make(a['base'],a['ilvl'],a['rarity'],tuple(Affix(**{**x,'rolls':tuple(sorted(x.get('rolls',{}).items()))}) if isinstance(x,dict) else Affix(x) for x in a['affixes']))
-    i=e.validate(replace(i,quality=a.get('quality',0),quality_type=a.get('quality_type'),corrupted=a.get('corrupted',False),implicit_rolls=tuple(sorted(a.get('implicit_rolls',{}).items()))))
+    def read_item(a):
+        i=c.make(a['base'],a['ilvl'],a['rarity'],tuple(Affix(**{**x,'rolls':tuple(sorted(x.get('rolls',{}).items()))}) if isinstance(x,dict) else Affix(x) for x in a['affixes']))
+        return e.validate(replace(i,quality=a.get('quality',0),quality_type=a.get('quality_type'),corrupted=a.get('corrupted',False),implicit_rolls=tuple(sorted(a.get('implicit_rolls',{}).items()))))
+    i=read_item(d['item'])
     ids=set(d.get('protect_exact',[]));selected=tuple(x for x in i.affixes if x.id in ids)
     if ids!={x.id for x in selected}:raise ValueError('missing protected affix')
     protect=(ExactProtection(selected),*tuple(req(x) for x in d.get('protect',[])))
@@ -50,26 +52,29 @@ def run_finish_request(path):
             mark=spec['mark_each'];side=mark.get('side')
             if side not in (None,'prefix','suffix'):raise ValueError('invalid mark side')
             marks.append((name,price,mark['material'],side))
+    from .multi_marks import candidates
+    max_marks=d.get('max_marks',1);mark_order=d.get('mark_order','canonical')
     def actions(state):
         yield from static
-        if not any(a.fractured for a in state.affixes):
-            for name,price,material,side in marks:
-                for a in state.affixes:
-                    if a.id in ids or a.origin!='natural' or (side and c.mods[a.id]['side']!=side):continue
-                    yield Action(f'{name}: {a.id}',Operation('reforge',marks=((a.id,material),)),price)
-    value=None
+        yield from candidates(e,state,marks,ids,max_marks,mark_order,d.get('mark_action_cap',2000))
+    value=None;liquidation=None;offer=d.get('finished_offer')
+    def checked(record,rounding=ROUND_FLOOR):
+        if not record.get('source') or not record.get('observed_at'):raise ValueError('terminal/offer quote provenance required')
+        return units(record['price'],rounding)
     if 'terminal_quotes' in d:
-        # User-defined quote buckets; first matching rule wins. Target has a separate quote.
-        q=d['terminal_quotes']
-        def checked(record):
-            if not record.get('source') or not record.get('observed_at'):raise ValueError('terminal quote provenance required')
-            return units(record['price'],ROUND_FLOOR)
-        target=checked(q['target']);fallback=checked(q['fallback'])
+        q=d['terminal_quotes'];fallback=checked(q['fallback'])
         rules=[(Goal(tuple(req(x) for x in r['when'])),checked(r)) for r in q.get('rules',[])]
         if any(not r.requirements for r,_ in rules):raise ValueError('empty quote rule')
-        def value(state):
-            if goal.reached(state):return target
-            return next((v for r,v in rules if r.reached(state)),fallback)
-    f=Finisher(e,goal,actions,protect,value,state_cap=d.get('state_cap',100000))
-    r=f.optimize(i,units(d['budget'],ROUND_FLOOR),d['horizon'])
-    return {'units_per_divine':UNITS,'league':d['league'],'realm':d['realm'],'item_class':c.kind,'exactly_protected':sorted(ids),'snapshot':book.data['retrieved_on'] if book else None,'terminal_quotes':d.get('terminal_quotes'),'weight_profile':d.get('weights',{}),'result':r}
+        def liquidation(state):return next((v for r,v in rules if r.reached(state)),fallback)
+        if offer is None:
+            target=checked(q['target'])
+            def value(state):return target if goal.reached(state) else liquidation(state)
+    budget=units(d['budget'],ROUND_FLOOR);cap=d.get('state_cap',100000)
+    if offer is not None:
+        from .purchase_fallback import compare_buy_fallback
+        if liquidation is None:raise ValueError('explicit fallback resale quote required, use zero if no sale assumed')
+        r=compare_buy_fallback(e,goal,i,read_item(offer['item']),checked(offer,ROUND_CEILING),actions,liquidation,budget,d['horizon'],protect,tuple(req(x) for x in offer.get('requirements',[])),cap)
+    else:
+        f=Finisher(e,goal,actions,protect,value,state_cap=cap)
+        r=f.optimize(i,budget,d['horizon'])
+    return {'units_per_divine':UNITS,'league':d['league'],'realm':d['realm'],'item_class':c.kind,'exactly_protected':sorted(ids),'max_marks':max_marks,'mark_order_scenario':mark_order,'snapshot':book.data['retrieved_on'] if book else None,'terminal_quotes':d.get('terminal_quotes'),'finished_offer':offer,'weight_profile':d.get('weights',{}),'result':r}
