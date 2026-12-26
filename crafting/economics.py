@@ -24,6 +24,8 @@ class PriceBook:
         if not isfinite(v) or v<0: raise ValueError("invalid currency price")
         return float(v)
     def cost(self,materials):
+        materials=tuple(materials)
+        if any(not isinstance(n,int) or isinstance(n,bool) or n<=0 for _,n in materials): raise ValueError("material counts must be positive integers")
         return sum(self.price(k)*n for k,n in materials)
 
 @dataclass(frozen=True)
