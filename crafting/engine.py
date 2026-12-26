@@ -251,6 +251,9 @@ class Engine:
         if op.kind in {"annul","annul_light"}:
             a=self._remove_probs(item,op)
             return {self.remove(item,x):1/len(a) for x in a}
+        if op.kind=="flux":
+            from .flux import exact_flux
+            return exact_flux(self,item,op.force)
         if op.kind=="reforge":
             from .forging import exact_reforge
             return exact_reforge(self,item,op.marks)
@@ -277,7 +280,7 @@ class Engine:
         if op.kind=="reforge":
             from .forging import draw_reforge
             return draw_reforge(self,item,op.marks,rng)
-        if op.kind in {"essence","alloy"}:
+        if op.kind in {"essence","alloy","flux"}:
             d=self.exact(item,op)
             return rng.choices(list(d),weights=list(d.values()),k=1)[0]
         if op.kind in {"annul","annul_light"}:
