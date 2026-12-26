@@ -25,12 +25,14 @@ class Item:
     affixes: tuple[Affix, ...] = ()
     corrupted: bool = False
     quality: int = 0
+    quality_type: str | None = None
 
 @dataclass(frozen=True)
 class WeightProfile:
     # None = refuse to fabricate missing weights.
     missing_weight: float | None = None
     side_model: str = "weighted"  # alternative: equal available sides
+    uniform_multi_essence: bool = False  # explicit assumption for attribute/Mark outcomes
 
 @dataclass(frozen=True)
 class Operation:
@@ -46,18 +48,14 @@ FLOORS = {
     "exalt": {"normal": 0, "greater": 35, "perfect": 50},
     "chaos": {"normal": 0, "greater": 35, "perfect": 50},
 }
-# Ring-specific outcomes verified by displayed magnitude, not essence name.
-# The ordinary tier's natural ilvl is not used as an essence requirement.
-ESSENCES = {
-    "Essence of Insulation": ("FireResist4", 28),
-    "Greater Essence of Insulation": ("FireResist6", 48),
-}
-
 class Catalog:
     def __init__(self):
         d = json.loads((DATA / "rings.json").read_text())
         self.bases = {b["id"]: b for b in d["bases"]}
         self.mods = {m["id"]: m for m in d["mods"]}
+        guaranteed = json.loads((DATA / "guaranteed_rings.json").read_text())
+        self.mods.update(guaranteed["special_mods"])
+        self.guaranteed = guaranteed["rules"]
         self.weights = json.loads((DATA / "weights_rings.json").read_text())["weights"]
         self.natural = tuple(m["id"] for m in d["mods"] if m["domain"] == "item" and not m["essence_only"])
     def base_id(self, name):
@@ -83,6 +81,7 @@ class Engine:
     @lru_cache(maxsize=16384)
     def validate(self,item):
         if item.base not in self.cat.bases or not 1 <= item.ilvl <= 100: raise InvalidOperation("invalid base/ilvl")
+        if not isinstance(item.quality,int) or item.quality<0: raise InvalidOperation("invalid quality")
         if item.ilvl < self.cat.bases[item.base]["drop_level"]: raise InvalidOperation("ilvl below base drop level")
         seen=set(); occupied={"prefix":0,"suffix":0}
         for a in item.affixes:
@@ -92,9 +91,15 @@ class Engine:
             seen.update(m["groups"]); occupied[m["side"]]+=1
             if a.origin not in {"natural","essence","desecrated","special"}: raise InvalidOperation("unknown origin")
             if a.origin=="natural" and (a.id not in self.cat.weights or m["level"]>item.ilvl): raise InvalidOperation("illegal natural affix")
-            if a.origin=="essence" and m["domain"]!="item": raise InvalidOperation("illegal essence affix")
+            if a.origin=="essence" and m["domain"] not in {"item","crafted"}: raise InvalidOperation("illegal essence affix")
+            if a.origin=="natural" and m["domain"]!="item": raise InvalidOperation("special mod cannot roll naturally")
+            if a.origin=="desecrated" and m["domain"] not in {"item","desecrated"}: raise InvalidOperation("invalid desecrated mod")
         if any(occupied[s]>n for s,n in self.limits(item).items()): raise InvalidOperation("too many affixes")
         if sum(a.fractured for a in item.affixes)>1 or sum(a.origin=="desecrated" for a in item.affixes)>1: raise InvalidOperation("multiple fractures/desecrations")
+        if any(a.id.startswith("Crafted:AbyssMark:") for a in item.affixes) and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("mark conflicts with desecrated modifier")
+        if any(a.id=="Crafted:BreachMaxQuality" and not a.fractured for a in item.affixes): raise InvalidOperation("Breach essence mod must be fractured")
+        from .quality import CATALYSTS, max_quality
+        if item.quality > max_quality(self,item) or (item.quality and item.quality_type not in CATALYSTS): raise InvalidOperation("invalid quality cap/type")
         return item
     def add(self,item,a):
         return self.validate(replace(item,affixes=tuple(sorted((*item.affixes,a)))))
@@ -133,14 +138,16 @@ class Engine:
     def prepare(self,item,op):
         self.validate(item)
         if item.corrupted: raise InvalidOperation("corrupted item")
-        if op.kind not in FLOORS or op.tier not in FLOORS[op.kind]: raise InvalidOperation("unsupported operation/tier")
+        kind="chaos" if op.kind=="whittle" else op.kind
+        if kind not in FLOORS or op.tier not in FLOORS[kind]: raise InvalidOperation("unsupported operation/tier")
+        if op.kind=="whittle" and op.side: raise InvalidOperation("combined whittling/direction not modeled")
         required={"transmute":"normal","augment":"magic","regal":"magic","exalt":"rare","chaos":"rare"}
-        if item.rarity!=required[op.kind]: raise InvalidOperation("wrong rarity")
+        if item.rarity!=required[kind]: raise InvalidOperation("wrong rarity")
         if op.kind in {"transmute","regal"}:
             item=replace(item,rarity="magic" if op.kind=="transmute" else "rare")
         if op.kind in {"transmute","augment","regal"} and op.side is not None:
             raise InvalidOperation("unverified directional restriction for this currency")
-        return item,FLOORS[op.kind][op.tier]
+        return item,FLOORS[kind][op.tier]
     def removable(self,item,side=None,origin=None,lowest=False):
         if side not in {None,"prefix","suffix"}: raise InvalidOperation("invalid side")
         a=[a for a in item.affixes if not a.fractured and (side is None or self.cat.mods[a.id]["side"]==side) and (origin is None or a.origin==origin)]
@@ -153,12 +160,47 @@ class Engine:
         if item.corrupted or item.rarity not in {"magic","rare"}: raise InvalidOperation("cannot remove")
         if op.kind=="annul_light" and op.side: raise InvalidOperation("Light + direction not modeled")
         return self.removable(item,op.side,origin="desecrated" if op.kind=="annul_light" else None,lowest=op.kind=="whittle")
-    def essence(self,item,name):
+    def guaranteed_distribution(self,item,name,side=None):
+        """Conditional outcomes for verified ring-specific essences/alloys.
+        A full target side forces removal from that side; an omen restricts removal.
+        Multi-output relative weights are unknown unless caller enables scenario.
+        """
         self.validate(item)
-        if item.corrupted or item.rarity!="magic" or name not in ESSENCES: raise InvalidOperation("unsupported essence or item")
-        k,level=ESSENCES[name]
-        if item.ilvl<level: raise InvalidOperation("below modeled essence minimum")
-        return self.add(replace(item,rarity="rare"),Affix(k,"essence"))
+        rule=self.cat.guaranteed.get(name)
+        if item.corrupted or not rule or side not in {None,"prefix","suffix"}: raise InvalidOperation("unsupported guaranteed operation")
+        if rule["kind"]=="upgrade" and (item.rarity!="magic" or side): raise InvalidOperation("requires magic item without crystallisation")
+        if rule["kind"]=="replace" and item.rarity!="rare": raise InvalidOperation("requires rare item")
+        if rule.get("fractured") and any(a.fractured for a in item.affixes): raise InvalidOperation("existing fracture")
+        if name=="Essence of the Abyss" and any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("desecrated item")
+        existing={g for a in item.affixes for g in self.cat.mods[a.id]["groups"]}
+        options=[]
+        for k in rule["mods"]:
+            m=self.cat.mods[k]
+            # Do not let a perfect essence replace its own existing mod group.
+            if existing.intersection(m["groups"]): continue
+            a=Affix(k,"essence",rule.get("fractured",False))
+            if rule["kind"]=="upgrade":
+                try: branches=[self.add(replace(item,rarity="rare"),a)]
+                except InvalidOperation: continue
+            else:
+                try: removable=self.removable(item,side)
+                except InvalidOperation: continue
+                branches=[]
+                for rem in removable:
+                    try: branches.append(self.add(self.remove(item,rem),a))
+                    except InvalidOperation: continue
+            if branches: options.append(branches)
+        if not options: raise InvalidOperation("guaranteed modifier blocked or no legal removal")
+        if len(options)>1 and not self.profile.uniform_multi_essence:
+            raise UnknownWeights("multi-output guaranteed currency: "+name)
+        result={}
+        for branches in options:
+            for t in branches: result[t]=result.get(t,0)+1/(len(options)*len(branches))
+        return result
+    def essence(self,item,name):
+        d=self.guaranteed_distribution(item,name)
+        if len(d)!=1: raise InvalidOperation("non-deterministic essence: use exact/draw")
+        return next(iter(d))
     def observed_desecration(self,item,offered,chosen):
         """Conditional operation; no probability assigned to acquiring offered options."""
         self.validate(item)
@@ -166,13 +208,19 @@ class Engine:
         if any(a.origin=="desecrated" for a in item.affixes): raise InvalidOperation("already desecrated")
         m=self.cat.mods.get(chosen)
         if not m or m["domain"] not in {"item","desecrated"} or m["level"]>item.ilvl: raise InvalidOperation("unsupported revealed mod")
+        marks=[a for a in item.affixes if a.id.startswith("Crafted:AbyssMark:")]
+        if marks:
+            if self.cat.mods[marks[0].id]["side"]!=m["side"]: raise InvalidOperation("reveal must replace Mark on its side")
+            item=self.remove(item,marks[0])
         return self.add(item,Affix(chosen,"desecrated"))
     def exact(self,item,op):
         """Distribution for one atomic operation. No hidden defaults for weights."""
         self.validate(item)
         if item.corrupted: raise InvalidOperation("corrupted item")
-        if op.kind=="essence": return {self.essence(item,op.force):1.0}
-        if op.kind in {"annul","annul_light","whittle"}:
+        if op.kind in {"essence","alloy"}:
+            if not op.force or (op.kind=="alloy") != op.force.endswith(" Alloy"): raise InvalidOperation("wrong guaranteed currency family")
+            return self.guaranteed_distribution(item,op.force,op.side)
+        if op.kind in {"annul","annul_light"}:
             a=self._remove_probs(item,op)
             return {self.remove(item,x):1/len(a) for x in a}
         if op.kind=="fracture":
@@ -180,9 +228,9 @@ class Engine:
             return {replace(item,affixes=tuple(sorted(replace(x,fractured=True) if x==a else x for x in item.affixes))):1/len(item.affixes) for a in item.affixes}
         state,floor=self.prepare(item,op)
         result={}
-        if op.kind=="chaos":
+        if op.kind in {"chaos","whittle"}:
             # Direction refers to removal only; directional addition needs separate evidence.
-            a=self.removable(state,op.side)
+            a=self.removable(state,op.side,lowest=op.kind=="whittle")
             branches=[(self.remove(state,x),1/len(a)) for x in a]
             side=None
         else: branches=[(state,1.)]; side=op.side
@@ -192,8 +240,10 @@ class Engine:
                 result[nxt]=result.get(nxt,0.)+p*q
         return result
     def draw(self,item,op,rng):
-        if op.kind=="essence": return self.essence(item,op.force)
-        if op.kind in {"annul","annul_light","whittle"}:
+        if op.kind in {"essence","alloy"}:
+            d=self.exact(item,op)
+            return rng.choices(list(d),weights=list(d.values()),k=1)[0]
+        if op.kind in {"annul","annul_light"}:
             return self.remove(item,rng.choice(self._remove_probs(item,op)))
         if op.kind=="fracture":
             d=self.exact(item,op)
@@ -212,8 +262,8 @@ class Engine:
             return self._draw_add(self._draw_add(s,None,f,rng),None,f,rng)
         s,f=self.prepare(item,op)
         side=op.side
-        if op.kind=="chaos":
-            s=self.remove(s,rng.choice(self.removable(s,side)))
+        if op.kind in {"chaos","whittle"}:
+            s=self.remove(s,rng.choice(self.removable(s,side,lowest=op.kind=="whittle")))
             side=None
         return self._draw_add(s,side,f,rng)
     def _draw_add(self,s,side,floor,rng):
