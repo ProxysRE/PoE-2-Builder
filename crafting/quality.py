@@ -29,7 +29,10 @@ def set_observed_quality(engine:Engine,item:Item,catalyst:str,quality:int):
 def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
     engine.validate(item)
     if stacking not in ("additive","multiplicative"): raise ValueError("sensitivity scenario")
-    has_sovereign=any(a.id=="Crafted:SovereignResist" for a in item.affixes)
+    sovereign=next((a for a in item.affixes if a.id=="Crafted:SovereignResist"),None)
+    has_sovereign=sovereign is not None
+    sr=dict(sovereign.rolls).get("explicit_resistance_modifier_magnitude_+%") if sovereign else None
+    sr_range=(sr/100,sr/100) if sr is not None else (.2,.3)
     tags=CATALYSTS.get(item.quality_type,set())
     out=[]
     for a in item.affixes:
@@ -38,11 +41,13 @@ def explicit_ranges(engine:Engine,item:Item,stacking="additive"):
         q=item.quality/100 if matched else 0
         # Sovereign applies to explicit resistance mods. Combined scaling is unverified;
         # return explicit scenario. These are unrounded mechanical ranges, not exact tooltips.
-        r=(.2,.3) if has_sovereign and any("resistance" in t for t in m["tags"]) else (0.,0.)
+        r=sr_range if has_sovereign and any("resistance" in t for t in m["tags"]) else (0.,0.)
         scale=lambda x:(1+q+x) if stacking=="additive" else (1+q)*(1+x)
         stats=[]
         for stat in m["stats"]:
-            v=[x*scale(y) for x in (stat["min"],stat["max"]) for y in r]
+            observed=dict(a.rolls).get(stat["id"])
+            base=(observed,observed) if observed is not None else (stat["min"],stat["max"])
+            v=[x*scale(y) for x in base for y in r]
             stats.append({"id":stat["id"],"min":round(min(v),4),"max":round(max(v),4)})
         out.append({"mod":a.id,"quality_matched":matched,"sovereign_matched":r!=(0.,0.),"stats":stats})
     return {"quality":item.quality,"quality_type":item.quality_type,"cap":max_quality(engine,item),
