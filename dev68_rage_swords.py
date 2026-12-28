@@ -20,6 +20,9 @@ def feature(n,titan=False):
  # Direct strike not area: strip parser credit for generic AoE damage.
  for raw in n['stats']:
   s=norm(raw)
+  if 'physical' in s:
+   phys_inc=parse_node({**n,'stats':[raw]})['inc']
+   f['inc']-=phys_inc;f['physical']+=phys_inc
   if re.fullmatch(r'\d+% increased (?:attack area damage|area damage)',s): f['inc']-=int(s.split('%')[0])
   m=re.fullmatch(r'\+(\d+) to maximum rage',s)
   if m: f['ragecap']+=int(m[1])
@@ -47,7 +50,7 @@ def add(fs, ids):
 def objective(f,style):
  # heuristic, not damage or EHP; equal point budget.
  rage=30+f['ragecap']+.5*f['gloryrage']
- off=math.log(1+(f['inc']+f['chaos']+.65*f['frenzy_inc'])/220)+.55*math.log(1+f['speed']/70)+.9*math.log(1+rage*.01)+.80*math.log(1+rage*1.5/310)
+ off=math.log(1+(f['inc']+f['chaos']+.25*f['physical']+.65*f['frenzy_inc'])/220)+.55*math.log(1+f['speed']/70)+.9*math.log(1+rage*.01)+.80*math.log(1+rage*1.5/310)
  charges=.14*f['cap']+.002*f['extra_charge']
  defence=(.65*math.log(1+min(f['deflect'],70)/35)+math.log(1+(f['evasion']+f['armour']+f['es'])/180)+math.log(1+f['life_pct']/45+f['life']/500)+.006*f['res_chaos']+.002*f['flex_attr']+.002*f['eff']+.002*f['regen']+.001*f['accuracy']+.02*f['jewels'])
  return off+charges+style*defence
@@ -114,6 +117,10 @@ def sequence(n):return n+.05*n*(n-1)/2
 def damage_pair(tier,rage):
  # Mean T2/T1 flat rolls per sword; 0% quality. Betrayal conversion assumed
  # legal and obtained. No credit for the bonded chaos increase or extra runes.
+ if tier.startswith('P'):
+  # Mean phys flat, % physical and hybrid physical/accuracy. No weapon quality.
+  ph={'P2':(35.25,1.62,.70),'P1':(43.75,1.745,.77)}[tier]
+  return 2*(51+ph[0])*(1+ph[1]+ph[2]),3*rage
  flat={'T3':196.,'T2':263.5,'T1':327.75}[tier]
  return 102.,2*(flat+1.5*rage)
 
@@ -162,7 +169,7 @@ def cycle(*,cls,f,tier,berserk,cap_policy,glory,gear_rage,curse,frozen,gen_mode,
   physical,chaos=damage_pair(tier,rbar)
   # Chaos Attunement +20% extra Chaos, no old 50% penalty in 1.0.
   chaos+=(.20+(.04 if cls=='Acolyte of Chayula' else 0))*(physical+chaos)
-  flat=physical*inc*(1-.30)+chaos*(inc+f['chaos']/100)*(1-.25+curse)*(1+(.25 if curse else 0)*bool(f['wither_hit']))
+  flat=physical*(inc+f['physical']/100+f['rage_phys']/100*rbar/10)*(1-.30)+chaos*(inc+f['chaos']/100)*(1-.25+curse)*(1+(.25 if curse else 0)*bool(f['wither_hit']))
  # matched level 25 base; optional rare gloves level advantage from same cap not automatic
  gem_ratio={0:1,1:4.15/3.85,2:4.47/3.85}[extra_level]
  more=1+.01*rbar*effect
@@ -189,7 +196,7 @@ def run(export):
   for b in (False,True):
    bases[i,b]=max((cycle(cls='Deadeye',f=ref['features'],tier='T2',berserk=b,cap_policy=policy,glory=False,gear_rage=0,curse=0,frozen=frozen,gen_mode=mode,delay=delay,nonweapon=gearinc,baseline=True,high=high) for policy in ('full','three')),key=lambda x:x['rate'])
  for pi,p in enumerate(plans):
-  for tier,b,pol,glory,gr,lv in product(('T3','T2','T1'),(False,True),('three','full'),(False,True),(4,10),(0,2)):
+  for tier,b,pol,glory,gr,lv in product(('T3','T2','T1','P2','P1'),(False,True),('three','full'),(False,True),(4,10),(0,2)):
    vals=[];bursts=[]; vs=[]; times=[]; risks=[]; rages=[]
    for i,(frozen,curse,mode,delay,gearinc,high) in enumerate(scenarios):
     v=cycle(cls=p['cls'],f=p['features'],tier=tier,berserk=b,cap_policy=pol,glory=glory,gear_rage=gr,curse=curse,frozen=frozen,gen_mode=mode,delay=delay,nonweapon=gearinc,high=high,extra_level=lv)
