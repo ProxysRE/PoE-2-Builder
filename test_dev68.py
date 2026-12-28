@@ -1,5 +1,5 @@
 import unittest, math
-from dev68_rage_swords import generator, sequence, strikes, damage_pair, cycle, tree, CLASSES, BUDGET
+from dev68_rage_swords import generator, sequence, strikes, damage_pair, cycle, tree, CLASSES, BUDGET, feature
 from tree_plan import class_tree, validate
 class RageSwordTest(unittest.TestCase):
  def test_generator_probability_and_cap(self):
@@ -14,6 +14,11 @@ class RageSwordTest(unittest.TestCase):
   self.assertAlmostEqual(sequence(20),29.5)
  def test_rage_scaling_two_hands(self):
   self.assertEqual(damage_pair('T2',60)[1]-damage_pair('T2',30)[1],90)
+ def test_damage_types_not_mixed(self):
+  f=feature(dict(stats=["20% increased Physical Damage","10% increased Attack Damage","15% increased Chaos Damage"]))
+  self.assertEqual(f["inc"],10)
+  self.assertEqual(f["physical"],20)
+  self.assertEqual(f["chaos"],15)
  def test_berserk_life_and_spirit(self):
   kwargs=dict(cls='Deadeye',f={},tier='T2',cap_policy='full',glory=False,gear_rage=4,curse=0,frozen=.75,gen_mode='event',delay=.05,nonweapon=120)
   a=cycle(**kwargs,berserk=False);b=cycle(**kwargs,berserk=True)
