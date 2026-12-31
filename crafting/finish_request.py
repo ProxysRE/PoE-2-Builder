@@ -4,6 +4,7 @@ No automatic trade actions. Caller supplies a limited, auditable candidate set.
 from dataclasses import replace
 from pathlib import Path
 import json
+from .availability import check_declared, check_action_omens
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from .engine import Catalog,Engine,Affix,Operation,WeightProfile
 from .planner import Goal,Requirement
@@ -18,7 +19,7 @@ def units(x,rounding):
     return int(n.to_integral_value(rounding=rounding))
 
 def run_finish_request(path):
-    p=Path(path);d=json.loads(p.read_text());c=Catalog(d['item_class']);e=Engine(c,WeightProfile(**d.get('weights',{})))
+    p=Path(path);d=json.loads(p.read_text());c=Catalog(d['item_class']);e=Engine(c,WeightProfile(**d.get('weights',{})),league=d['league'])
     if d['unit']!='Divine Orb':raise ValueError('invalid unit')
     book=PriceBook(p.parent/d['price_book'],d['league']) if 'price_book' in d else None
     if book and book.data['realm']!=d['realm']:raise ValueError('price realm mismatch')
@@ -35,8 +36,10 @@ def run_finish_request(path):
     ids=set(d.get('protect_exact',[]));selected=tuple(x for x in i.affixes if x.id in ids)
     if ids!={x.id for x in selected}:raise ValueError('missing protected affix')
     protect=(ExactProtection(selected),*tuple(req(x) for x in d.get('protect',[])))
-    static=[];marks=[];labels=set()
+    static=[];marks=[];labels=set();availability={}
     for spec in d['actions']:
+        materials=[k for k,_ in spec.get('materials',[])]+spec.get('currencies',[])
+        availability[spec['name']]=check_declared(materials,d['league'])
         name=spec['name']
         if not name or name in labels:raise ValueError('duplicate/empty action name')
         labels.add(name)
@@ -47,7 +50,8 @@ def run_finish_request(path):
         if price<=0:raise ValueError('positive action cost required')
         if ('operation' in spec)==('mark_each' in spec):raise ValueError('exactly one action type required')
         if 'operation' in spec:
-            op=spec['operation'];static.append(Action(name,Operation(**{**op,'marks':tuple(tuple(m) for m in op.get('marks',[]))}),price))
+            v=spec['operation'];op=Operation(**{**v,'marks':tuple(tuple(m) for m in v.get('marks',[])),'omens':tuple(v.get('omens',[]))})
+            e.check_operation_currency(op);check_action_omens(op,materials,d["league"]);static.append(Action(name,op,price))
         else:
             mark=spec['mark_each'];side=mark.get('side')
             if side not in (None,'prefix','suffix'):raise ValueError('invalid mark side')
@@ -77,4 +81,4 @@ def run_finish_request(path):
     else:
         f=Finisher(e,goal,actions,protect,value,state_cap=cap)
         r=f.optimize(i,budget,d['horizon'])
-    return {'units_per_divine':UNITS,'league':d['league'],'realm':d['realm'],'item_class':c.kind,'exactly_protected':sorted(ids),'max_marks':max_marks,'mark_order_scenario':mark_order,'snapshot':book.data['retrieved_on'] if book else None,'terminal_quotes':d.get('terminal_quotes'),'finished_offer':offer,'weight_profile':d.get('weights',{}),'result':r}
+    return {'units_per_divine':UNITS,'currency_availability':availability,'league':d['league'],'realm':d['realm'],'item_class':c.kind,'exactly_protected':sorted(ids),'max_marks':max_marks,'mark_order_scenario':mark_order,'snapshot':book.data['retrieved_on'] if book else None,'terminal_quotes':d.get('terminal_quotes'),'finished_offer':offer,'weight_profile':d.get('weights',{}),'result':r}

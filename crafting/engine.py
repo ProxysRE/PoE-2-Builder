@@ -9,6 +9,7 @@ from .weapon_classes import PACK_INDEX, OFFHAND_CLASSES, MARTIAL_CLASSES, WEAPON
 from .jewel_classes import JEWEL_CLASSES
 import random
 from math import isfinite
+from .availability import CURRENT_LEAGUE, CurrencyUnavailable, require_not_blocked, modeled_omens
 
 DATA = Path(__file__).parent / "data"
 
@@ -47,6 +48,7 @@ class Operation:
     side: str | None = None
     force: str | None = None
     marks: tuple[tuple[str,str], ...] = ()  # (affix ID, material); one bench reveal
+    omens: tuple[str, ...] = ()  # explicit extras; unsupported mechanics must not silently become ordinary rolls
 
 FLOORS = {
     "transmute": {"normal": 0, "greater": 44, "perfect": 70},
@@ -106,11 +108,22 @@ class Catalog:
         return Item(self.base_id(base), ilvl, rarity, tuple(sorted(affixes)))
 
 class Engine:
-    def __init__(self, catalog=None, profile=WeightProfile()):
+    def __init__(self, catalog=None, profile=WeightProfile(), *, league=CURRENT_LEAGUE):
         self.cat = catalog or Catalog()
         self.profile = profile
+        self.league = league
         if profile.side_model not in {"weighted","equal"}: raise ValueError("side_model")
         if profile.missing_weight is not None and profile.missing_weight <= 0: raise ValueError("missing_weight")
+    def check_operation_currency(self, op):
+        try:
+            for name in (*modeled_omens(op), *op.omens, *(m for _, m in op.marks), *((op.force,) if op.force else ())):
+                require_not_blocked(name, self.league)
+        except CurrencyUnavailable as ex:
+            raise InvalidOperation(str(ex)) from ex
+        if op.omens:
+            raise UnknownWeights("explicit extra omen effects not modeled; use the supported kind/side operation instead")
+        if op.force and op.kind not in {"essence","alloy","flux","liquid"}:
+            raise InvalidOperation("unexpected forced currency for operation")
     def limits(self, item):
         b = self.cat.bases[item.base]
         if item.rarity == "normal": return {"prefix":0,"suffix":0}
@@ -318,6 +331,7 @@ class Engine:
         return state,floor
     def exact(self,item,op):
         """Distribution for one atomic operation. No hidden defaults for weights."""
+        self.check_operation_currency(op)
         self.validate(item)
         if item.corrupted: raise InvalidOperation("corrupted item")
         if op.kind=="double_exalt":
@@ -362,6 +376,7 @@ class Engine:
                 result[nxt]=result.get(nxt,0.)+p*q
         return result
     def draw(self,item,op,rng):
+        self.check_operation_currency(op)
         self.validate(item)
         if item.corrupted: raise InvalidOperation("corrupted item")
         if op.kind=="reforge":

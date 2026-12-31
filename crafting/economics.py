@@ -7,6 +7,7 @@ from functools import lru_cache
 from math import isfinite, isclose
 from pathlib import Path
 import json
+from .availability import require_not_blocked
 from .engine import Engine, Item, Operation, InvalidOperation, Catalog, Affix, WeightProfile
 from .planner import Goal, Requirement
 
@@ -16,8 +17,9 @@ class PriceBook:
     def __init__(self,path,league="Conquerors of Wraeclast",overrides=None):
         d=json.loads(Path(path).read_text())
         if d["league"]!=league or d["unit"]!="Divine Orb": raise ValueError("quote league/units mismatch")
-        self.data=d; self.overrides=overrides or {}
+        self.data=d; self.overrides=overrides or {}; self.league=league
     def price(self,name):
+        require_not_blocked(name,self.league)
         if name in self.overrides: v=self.overrides[name]
         elif name in self.data["quotes"]: v=self.data["quotes"][name]["value"]
         else: raise MissingPrice(name)

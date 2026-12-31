@@ -1,4 +1,4 @@
-# Craft optimizer DEV0.14 — Abyss repeat planning and Siphoner projections
+# Craft optimizer DEV0.15 — League-aware currency availability
 
 Assistant-operated Python module in the same repository as the build optimizer.
 Independent crafting tool; build-optimizer integration is optional, not a release requirement.
@@ -8,6 +8,8 @@ Run from repository root:
 
 ```sh
 python -m crafting catalog
+python -m crafting availability --currency "Omen of Homogenising Exaltation" --currency "Omen of Catalysing Exaltation"
+python -m crafting availability --league Standard
 python -m crafting catalog --item-class amulets
 python -m crafting ring-case
 python -m crafting vest-case
@@ -26,6 +28,14 @@ python -m crafting purchase
 python -m crafting compare --request crafting/data/example_purchase_request.json
 python -m unittest discover -s crafting -p "test_*.py" -v
 ```
+
+## DEV0.15 (2027-01-01) — league availability guard
+
+- The raw currency index is not evidence that currency drops or can be bought in a temporary league. `availability.status` / CLI `availability` distinguishes blocked, Standard-only legacy, dated observed availability and unverified. Default league is Conquerors of Wraeclast; Standard must be explicit. Homogenising Exaltation, Homogenising Coronation and Omen of Corruption are unavailable in temporary leagues, based on [0.4.0](https://poe2db.tw/us/Version_0.4.0) and [0.5.0](https://poe2db.tw/us/Version_0.5.0) restrictions. An observed exchange quote is dated evidence, not proof of present supply or drop eligibility. Unknown currencies require verification for practical recommendations (`require_verified`); historical/synthetic mechanical scenarios can still run using unverified ordinary materials.
+- Explicit material names and optional `currencies` arrays for inline-price actions are checked before the compare/finish searches; responses report the supplied material availability. Price overrides cannot authorize blocked currency. Explicit extra `Operation.omens` cannot be silently ignored: legacy currency is blocked and mechanically unimplemented extras are refused even in an eligible league. A declared Omen in an action must match its encoded operation kind/side. Catalysing Exaltation is observed available, but its exact weight multiplier and catalyst consumption transitions are not implemented; no invented odds.
+- Historical Omen of Corruption branch retained only for explicitly selected Standard scenarios; socket comparison no longer recommends an impossible temporary-league route. Existing old DEV0.10 numerical example is a legacy Standard sensitivity case, not a current-league instruction.
+- Availability is a curated restriction registry with archived quote evidence; it does not automatically scrape the live market or provide exhaustive verified coverage. Unknown names do not become verified merely because they occur in raw game data.
+- Regression: 152 tests passing (7 new); compare and finish CLI examples pass.
 
 ## DEV0.14 (2026-12-26)
 

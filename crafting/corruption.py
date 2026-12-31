@@ -50,9 +50,14 @@ def fourth_branch(t):
     if t.category in ('rings','amulets','belts','quivers','sceptres','traps'):return 'ineffective'
     return 'extra_socket'
 
-def distribution(target,method='vaal',omen=False,*,assume_categories=False):
+from .availability import CURRENT_LEAGUE, require_not_blocked, CurrencyUnavailable
+
+def distribution(target,method='vaal',omen=False,*,assume_categories=False,league=CURRENT_LEAGUE):
     """Branch probabilities; not odds for individual affixes or exact numeric rolls."""
     t=target.validate()
+    if omen:
+        try:require_not_blocked("Omen of Corruption",league)
+        except CurrencyUnavailable as ex:raise InvalidOperation(str(ex)) from ex
     if method=='architect':
         if t.corrupted!=1 or omen:raise InvalidOperation('Architect requires once-corrupted item; no Omen')
         return {'destroy':.5,'enchant':.5}
@@ -111,12 +116,16 @@ def economics(probabilities,success,failed_resale,base_price,currency_price,budg
         result.update(gross_attempts=attempts,success_within_gross_budget=1-(1-p)**attempts)
     return result
 
-def socket_comparison(target,base_price,vaal_price,omen_price,resale,budget=None):
+def socket_comparison(target,base_price,vaal_price,omen_price,resale,budget=None,*,league=CURRENT_LEAGUE):
     """Compare obtaining +1 socket only. Prices must be supplied, not fetched.
     The Omen may be economically worse even though it improves chance per attempt."""
     result={}
     for use_omen in (False,True):
-        d=distribution(target,omen=use_omen,assume_categories=True)
+        if use_omen:
+            try:require_not_blocked('Omen of Corruption',league)
+            except CurrencyUnavailable as ex:
+                result['omen_unavailable']=str(ex);continue
+        d=distribution(target,omen=use_omen,assume_categories=True,league=league)
         if 'extra_socket' not in d:raise InvalidOperation('target has no modeled extra socket branch')
         result['omen' if use_omen else 'plain']=economics(d,{k:float(k=='extra_socket') for k in d},{k:resale[k] for k in d},base_price,vaal_price+(omen_price if use_omen else 0),budget)
     return result

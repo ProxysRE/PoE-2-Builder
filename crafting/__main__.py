@@ -6,13 +6,18 @@ from .economics import market_example
 from .purchase import example as purchase_example
 from .request import run_request
 from .stats import brimstone_example
-p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.14 abyss repeat planning and corruption projections")
-p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case","vest-case","amulet-cases","vest-finishing","finish","vest-multi","vest-abyss","siphoner-example"])
+p=argparse.ArgumentParser(description="PoE2 crafting engine: DEV0.15 league-aware crafting")
+p.add_argument("command",choices=["demo","catalog","adaptive","market","purchase","compare","ring-case","vest-case","amulet-cases","vest-finishing","finish","vest-multi","vest-abyss","siphoner-example","availability"])
 p.add_argument("--item-class",choices=ITEM_CLASSES,default="rings")
 p.add_argument("--trials",type=int,default=10000)
 p.add_argument("--request",help="JSON input for compare")
+p.add_argument("--league",default="Conquerors of Wraeclast")
+p.add_argument("--currency",action="append",help="Currency name to check; repeat for multiple names")
 a=p.parse_args()
-if a.command=="demo": print(json.dumps(example(a.trials),indent=2))
+if a.command=="availability":
+ from .availability import status,catalogue
+ print(json.dumps([status(n,a.league) for n in a.currency] if a.currency else catalogue(a.league),indent=2))
+elif a.command=="demo": print(json.dumps(example(a.trials),indent=2))
 elif a.command=="finish":
  if not a.request: p.error("finish requires --request")
  from .finish_request import run_finish_request

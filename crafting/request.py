@@ -1,5 +1,6 @@
 """Machine-readable inputs for assistant-driven trade and crafting comparisons."""
 import json
+from .availability import check_declared, check_action_omens
 from pathlib import Path
 from .engine import Catalog, Engine, WeightProfile, Affix, Operation
 from .planner import Goal, Requirement, Policy, Step
@@ -9,7 +10,7 @@ from .stats import StatRequirement, deficit_requirements
 
 def run_request(path):
     d=json.loads(Path(path).read_text())
-    c=Catalog(d.get("item_class","rings")); e=Engine(c,WeightProfile(**d.get("weights",{})))
+    c=Catalog(d.get("item_class","rings")); e=Engine(c,WeightProfile(**d.get("weights",{})),league=d["league"])
     if d.get("unit")!="Divine Orb": raise ValueError("quote unit must be Divine Orb")
     def req(ids):
         if isinstance(ids,dict):return StatRequirement(e,ids["stat"],ids["minimum"],ids.get("mode","guaranteed"))
@@ -24,14 +25,19 @@ def run_request(path):
         book=PriceBook(Path(path).parent/d["price_book"],d["league"])
         if book.data.get("realm")!=d["realm"]: raise ValueError("price realm mismatch")
     def operation(v):
-        return Operation(**{**v,"marks":tuple(tuple(m) for m in v.get("marks",[]))})
-    actions=[]
+        op=Operation(**{**v,"marks":tuple(tuple(m) for m in v.get("marks",[])),"omens":tuple(v.get("omens",[]))})
+        e.check_operation_currency(op)
+        return op
+    actions=[];availability={}
     for a in d["actions"]:
+        check_declared([k for k,_ in a.get("materials",[])]+a.get("currencies",[]),d["league"])
         if ("price" in a)==("materials" in a): raise ValueError("supply either a price or a material list")
         if "materials" in a and book is None: raise ValueError("material list requires priced book")
         if "price" in a and not a.get("source"):raise ValueError("explicit currency price needs provenance")
         cost=a["price"] if "price" in a else book.cost(a["materials"])
-        actions.append(QuoteAction(a["name"],operation(a["operation"]),cost))
+        op=operation(a["operation"])
+        availability[a["name"]]=check_action_omens(op,[k for k,_ in a.get("materials",[])]+a.get("currencies",[]),d["league"])
+        actions.append(QuoteAction(a["name"],op,cost))
     offers=[]
     for a in d["offers"]:
         i=c.make(a["base"],a["ilvl"],a["rarity"],tuple(Affix(**{**x,"rolls":tuple(sorted(x.get("rolls",{}).items()))}) if isinstance(x,dict) else Affix(x) for x in a.get("affixes",[])))
@@ -42,4 +48,4 @@ def run_request(path):
             recipe=Policy(a["label"],i,"base",tuple(Step(operation(x["operation"]),x["price_key"],req(x["require"]) if "require" in x else None) for x in a["recipe"]))
         offers.append(Offer(a["label"],i,a["price"],a["source"],a["observed_at"],a.get("salvage",0.),recipe))
     result=compare_offers(e,goal,offers,actions,d["horizon"],protect,d.get("recipe_prices"),d.get("state_cap",100000))
-    return {"item_class":c.kind,"numerical_goal_scope":"raw pre-quality additive contributions or unrounded local defence/weapon sheet including ordinary equipment quality; guaranteed/possible bounds, not within-tier odds","league":d["league"],"realm":d["realm"],"unit":d["unit"],"weight_profile":d.get("weights",{}),"quote_basis":d.get("quote_basis","caller supplied"),"currency_sources":{a["name"]:a.get("source",a.get("materials")) for a in d["actions"]},"snapshot":book.data.get("retrieved_on") if book else None,**result}
+    return {"item_class":c.kind,"numerical_goal_scope":"raw pre-quality additive contributions or unrounded local defence/weapon sheet including ordinary equipment quality; guaranteed/possible bounds, not within-tier odds","league":d["league"],"realm":d["realm"],"unit":d["unit"],"weight_profile":d.get("weights",{}),"quote_basis":d.get("quote_basis","caller supplied"),"currency_availability":availability,"currency_sources":{a["name"]:a.get("source",a.get("materials")) for a in d["actions"]},"snapshot":book.data.get("retrieved_on") if book else None,**result}

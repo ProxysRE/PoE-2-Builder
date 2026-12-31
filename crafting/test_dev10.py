@@ -51,11 +51,11 @@ class Dev10(unittest.TestCase):
         t=Target('two-hand-swords','unique',82,2)
         with self.assertRaises(UnknownWeights):distribution(t)
         self.assertEqual(distribution(t,assume_categories=True)['extra_socket'],.25)
-        self.assertEqual(distribution(t,omen=True,assume_categories=True)['extra_socket'],1/3)
+        self.assertEqual(distribution(t,omen=True,assume_categories=True,league="Standard")['extra_socket'],1/3)
         j=Target('ruby','unique',82)
         self.assertEqual(distribution(j,assume_categories=True)['ineffective'],.25)
-        self.assertEqual(distribution(j,omen=True,assume_categories=True)['ineffective'],1/3)
-        self.assertNotIn('no_change',distribution(j,omen=True,assume_categories=True))
+        self.assertEqual(distribution(j,omen=True,assume_categories=True,league="Standard")['ineffective'],1/3)
+        self.assertNotIn('no_change',distribution(j,omen=True,assume_categories=True,league="Standard"))
     def test_architect(self):
         t=Target('rings','rare',82,corrupted=1,enchants=('CorruptionAllResistances1',))
         self.assertEqual(distribution(t,'architect'),{'destroy':.5,'enchant':.5})
@@ -64,7 +64,7 @@ class Dev10(unittest.TestCase):
         with self.assertRaises(UnknownWeights):enchant_chance(t,{'CorruptionIncreasedMana1'},'architect')
     def test_economics(self):
         t=Target('two-hand-swords','unique',82,2)
-        r=socket_comparison(t,5,.05,1,{'no_change':3,'unique_reroll':2,'enchant':4,'extra_socket':0},30)
+        r=socket_comparison(t,5,.05,1,{'no_change':3,'unique_reroll':2,'enchant':4,'extra_socket':0},30,league='Standard')
         self.assertAlmostEqual(r['plain']['net_cost_per_success'],11.2);self.assertAlmostEqual(r['omen']['net_cost_per_success'],12.15)
         self.assertGreater(r['omen']['success_probability'],r['plain']['success_probability'])
         x=economics({'destroy':.5,'enchant':.5},{'destroy':0,'enchant':1},{'destroy':0,'enchant':0},10,1,22)
